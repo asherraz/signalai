@@ -1,0 +1,172 @@
+{
+  "outcome": "evidence_gap",
+  "rejected_recommendation": {
+    "evidence_assessment": "MISEV2023 is a high-quality consensus framework that justifies requiring orthogonal analytics, transparent production reporting, and fit-for-purpose assay validation prior to lot/formulation comparisons. However, because only the guideline-level evidence is available, program-level assertions about SGL-001 (MCB/WCB existence, validated intact-EV assays, reproducible GMP-like manufacturing, formulation compatibility, or cross-species biodistribution) are not supported by the supplied evidence. Overall confidence in program-specific claims is low.",
+    "findings": [
+      "Only the MISEV2023 consensus guideline (ev-misev2023-quality-framework) was provided; it establishes best-practice expectations but contains no program-specific data for SGL-001.",
+      "No program-specific MCB/WCB generation or characterization records were supplied; therefore identity and adventitious-agent documentation for source cells is not verifiable.",
+      "No intact-EV release or potency assay validation reports (LLOQ, specificity, precision, robustness) were provided; assay performance for SGL-001 is unconfirmed.",
+      "No representative GMP-like batch records, release/stability data, or head-to-head potency/identity comparability reports were provided; lot-to-lot reproducibility is unsupported.",
+      "No formulation/device compatibility recovery studies or rodent-to-large-animal biodistribution bridging data with orthogonal intact-EV analytics were supplied; cross-species CNS exposure and delivery comparability are unsubstantiated."
+    ],
+    "matter_id": "matter-potency-identity-characterization",
+    "objections": [
+      "The only available evidence is the MISEV2023 consensus guideline; it does not demonstrate any program-specific CMC, assay validation, batch comparability, formulation compatibility, or cross-species biodistribution data for SGL-001. Therefore the dossier's program-level claims that MCB/WCB exist, intact-EV release/potency assays are validated, or that scalable reproducible manufacturing has been demonstrated are unsupported."
+    ],
+    "proposed_changes": {
+      "claim_updates": [
+        {
+          "claim_id": "claim-ev-cmc-requirements",
+          "created_at": "2026-11-28T00:00:00Z",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "program_id": "SGL-001",
+          "rationale": "Only guideline-level evidence was supplied; no SGL-001-specific MCB/WCB or assay validation data were provided to support this claim.",
+          "statement": "SGL-001 meets program-level CMC identity and intact-EV assay validation requirements.",
+          "status": "disputed"
+        },
+        {
+          "claim_id": "claim-source-cell-scalability",
+          "created_at": "2026-11-28T00:00:00Z",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "program_id": "SGL-001",
+          "rationale": "No GMP-like batch records, process characterization, or comparability data were supplied to verify scalability or reproducibility.",
+          "statement": "Source-cell banks and manufacturing demonstrate scalable, reproducible production for SGL-001.",
+          "status": "disputed"
+        },
+        {
+          "claim_id": "claim-rodent-cns-delivery",
+          "created_at": "2026-11-28T00:00:00Z",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "program_id": "SGL-001",
+          "rationale": "MISEV recommends orthogonal analytics and bridging controls; no program-specific cross-species bridging data with orthogonal intact-EV analytics were provided.",
+          "statement": "Rodent biodistribution data alone sufficiently predict large-animal/human CNS exposure for SGL-001.",
+          "status": "disputed"
+        }
+      ],
+      "decision_update": {
+        "approval_status": "pending",
+        "approved_at": null,
+        "approved_by": null,
+        "decision_id": "decision-sgl001-run-biodistribution-package",
+        "evidence_ids": [
+          "ev-misev2023-quality-framework"
+        ],
+        "outcome": null,
+        "program_id": "SGL-001",
+        "question": "Is the current evidence package sufficient to accept lot/formulation comparability and proceed with cross-species biodistribution claims for SGL-001?",
+        "rationale": "Only the MISEV2023 guideline was provided; no program-specific CMC, assay validation, batch comparability, formulation compatibility, or cross-species biodistribution data were submitted to support advancement.",
+        "requires_human_approval": true,
+        "risk_ids": [
+          "risk-cmc-identity-potency",
+          "risk-cross-species-cns-delivery",
+          "risk-model-efficacy-generalizability"
+        ],
+        "supporting_claim_ids": [
+          "claim-ev-cmc-requirements",
+          "claim-source-cell-scalability",
+          "claim-rodent-cns-delivery"
+        ]
+      },
+      "editorial_clarification": "Review limited to evidence supplied (ev-misev2023-quality-framework); no program-specific primary data were provided for SGL-001.",
+      "evidence_confidence_update": "low",
+      "hypothesis_update": {
+        "contradicting_claim_ids": [],
+        "created_at": "2026-11-28T00:00:00Z",
+        "evidence_ids": [
+          "ev-misev2023-quality-framework"
+        ],
+        "hypothesis_id": "hypothesis-sgl001-biodistribution-gate",
+        "program_id": "SGL-001",
+        "rationale": "Guidance (MISEV2023) recommends orthogonal characterization and controls; absence of program-specific assay validation and bridging data prevents supporting the hypothesis that rodent data alone are predictive.",
+        "statement": "Orthogonal intact-EV analytics and validated assays are required before accepting rodent biodistribution as predictive of large-animal/human CNS exposure for SGL-001.",
+        "status": "inconclusive",
+        "supporting_claim_ids": [
+          "claim-ev-cmc-requirements",
+          "claim-rodent-cns-delivery"
+        ],
+        "test_plan": null
+      },
+      "next_action": "Assemble and submit the Stage-1 CMC/analytics package per the program test plan, prioritizing the five item groups listed in the recommendation. Do not schedule regulatory engagement until Stage-1 is complete and internally reviewed.",
+      "program_status_update": null,
+      "risk_updates": [
+        {
+          "description": "Lack of MCB/WCB records, fit-for-purpose intact-EV assay validation, and batch comparability data increases risk of uncontrolled product variability and misinterpretation of biological readouts.",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "likelihood": "high",
+          "mitigation": "Assemble MCB/WCB documentation, perform and document assay qualification/validation, and produce at least three GMP-like batches with comparability data; perform stability-indicating potency assays.",
+          "owner": null,
+          "program_id": "SGL-001",
+          "risk_id": "risk-cmc-identity-potency",
+          "severity": "high",
+          "status": "open",
+          "title": "Insufficient identity and potency characterization"
+        },
+        {
+          "description": "Absence of bridging biodistribution studies with orthogonal intact-EV analytics risks incorrect inference of human CNS exposure from rodent data.",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "likelihood": "high",
+          "mitigation": "Design and run rodent-to-large-animal bridging biodistribution studies using orthogonal intact-EV analytics and include appropriate controls; validate analytics across matrices.",
+          "owner": null,
+          "program_id": "SGL-001",
+          "risk_id": "risk-cross-species-cns-delivery",
+          "severity": "high",
+          "status": "open",
+          "title": "Unverified cross-species CNS delivery"
+        },
+        {
+          "description": "Without standardized identity/potency measures and cross-species exposure data, efficacy signals may not translate across species or manufacturing lots.",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "likelihood": "moderate",
+          "mitigation": "Harmonize QC panel and potency assays across batches and species; include bridging controls in efficacy studies; require batch-release comparability prior to efficacy interpretation.",
+          "owner": null,
+          "program_id": "SGL-001",
+          "risk_id": "risk-model-efficacy-generalizability",
+          "severity": "moderate",
+          "status": "open",
+          "title": "Limited generalizability of preclinical efficacy models"
+        }
+      ]
+    },
+    "recommendation": "Do not advance lot or formulation comparability assessments, nor proceed to regulatory interactions (e.g., pre-IND/Scientific Advice), until a complete Stage-1 CMC/analytics package is assembled and reviewed. Stage-1 should minimally include: (1) MCB/WCB generation and characterization records; (2) definition and fit-for-purpose validation reports for an orthogonal QC panel and intact-EV release/potency assays (LLOQ, specificity, intra/inter-assay precision, robustness or formal justification of fit-for-purpose qualification); (3) at least three representative GMP-like batch records with release, stability, and potency/identity comparability; (4) formulation and device compatibility recovery studies; and (5) rodent-to-large-animal biodistribution bridging studies using orthogonal intact-EV analytics and bridging controls. Begin acquiring these documents immediately and complete the Stage-1 package before regulatory briefing. Major therapeutic advancement or dosing decisions require human approval and should remain pending.",
+    "supporting_evidence_ids": [
+      "ev-misev2023-quality-framework"
+    ]
+  },
+  "unsupported_conclusions": [
+    {
+      "conclusion": "MISEV2023 provides a relevant, consensus-quality framework that supports requiring orthogonal characterization and transparency in production reporting prior to advancing formulations. However, the provided evidence set (only ev-misev2023-quality-framework available) does not include program-specific MCB/WCB, validated intact-EV assays, LLOQ/specificity/precision data, or batch reproducibility to confirm SGL-001 meets those expectations. Therefore program-level CMC claims about having characterized source-cell banks, validated assays, or scalable reproducible production are unsupported by the available evidence.",
+      "evidence_gap": "No SGL-001-specific MCB/WCB documentation, assay validation (fit-for-purpose intact-EV assays with LLOQ/specificity/precision), stability/potency batch comparability reports, or formulation-recovery compatibility data are present.",
+      "reviewer_role": "cmc"
+    },
+    {
+      "conclusion": "Per MISEV2023, orthogonal analytics and transparent production controls are necessary to de-risk identity/potency claims before scale-up or lot comparisons. The program lacks evidence in the provided record to demonstrate scalable, reproducible manufacturing (no batch comparability, no MCB/WCB, no process characterization). Thus claims that current materials demonstrate characterized source-cell MCB/WCB or scalable reproducible production are not supported by the available evidence.",
+      "evidence_gap": "Absence of manufacturing lot data, MCB/WCB records, and process qualification reports prevents confirmation of scalability and reproducibility.",
+      "reviewer_role": "manufacturing"
+    },
+    {
+      "conclusion": "The ISEV/MISEV2023 guideline explicitly recommends orthogonal characterization and appropriate controls to separate vesicular from non-vesicular signals; this supports the general requirement for orthogonal QC panels and validated intact-EV assays before progressing formulation comparability or cross-species claims. The available evidence set, however, contains only the guideline and does not include program-specific analytical validation or in vivo bridging controls needed to fully support program hypotheses. Therefore the claim that program-level intact-EV assay validation and bridging biodistribution data exist is unsupported by the supplied evidence.",
+      "evidence_gap": "No program-specific intact-EV assay performance data or cross-species biodistribution bridging studies are present in the supplied evidence set.",
+      "reviewer_role": "evidence"
+    }
+  ],
+  "verification_objections": [
+    "SGL-001 has a characterized MCB/WCB (master/working cell bank) documented in the supplied evidence.",
+    "SGL-001 has validated intact\u2011EV release and potency assays with reported LLOQ, specificity, precision, and robustness in the supplied evidence.",
+    "Three representative GMP\u2011like batches with release, stability, and potency comparability data for SGL-001 are present in the supplied evidence.",
+    "Formulation and device compatibility recovery studies for SGL-001 are present in the supplied evidence.",
+    "Rodent\u2011to\u2011large\u2011animal biodistribution bridging studies for SGL-001 using orthogonal intact\u2011EV analytics are present in the supplied evidence."
+  ],
+  "verification_supports_state_change": false
+}

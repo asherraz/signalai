@@ -1,0 +1,22 @@
+{
+  "evidence_ids": [
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-misev2023-quality-framework",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-kodali-2017-status-epilepticus",
+    "ev-zhuang-2011-intranasal-exosome"
+  ],
+  "failure_modes": [
+    "Assay sensitivity (LOD/LOQ) too high for low-biomass lavage/CSF/tissue samples \u2192 capture and particle-count readouts are frequently below detection, producing false negatives and breaking the planned correlation with ex vivo cytokine readouts.",
+    "Spike-in tracer non\u2011equivalence: tracer(s) used to assess recovery behave differently from native EVs in mucus/CSF matrices (adhesion, aggregation, differential protease susceptibility) \u2192 recovery controls do not validate capture assay performance for native material.",
+    "Capture-reagent non-specificity or matrix interference: antibodies/lectins or capture surfaces bind soluble co-isolates or non-vesicular particles (lipoproteins, protein aggregates) in low-biomass samples \u2192 co-localization with particle peaks reflects contaminants, not intact EVs, producing false attribution of activity to EVs.",
+    "Incomplete or artifactual membrane-disruption controls: detergent/protease treatment may incompletely inactivate cargo or may remove non-vesicular bioactive components differentially, so abolition (or persistence) of activity is not a definitive test of membrane protection.",
+    "Particle-count artifacts and labeling/measurement bias: particle-count methods (NTA/TRPS) and fractionation can be confounded by salt, protein, or label aggregates in lavage/CSF, producing misleading particle-peak co-localizations.",
+    "Manufacturing-induced membrane damage: concentration or fractionation steps (TFF, capture/release, SEC) may shear or disrupt membranes, causing administered material to be functionally different from the characterized drug-substance and invalidating the in vivo\u2192ex vivo bridge.",
+    "Species and administration confounds: large-animal/primate data show strong nasal retention and negligible brain uptake after intranasal dosing, so a negative orthogonal recovery in short-interval samples could reflect species/delivery limitations rather than absence of an EV mechanism (i.e., Driedonks-style confound).",
+    "Functional co-isolate effects: secretome components co-isolated or remaining in particle-matched, capture-negative fractions could mediate the ex vivo cytokine modulation, so absence of a capture signal does not prove absence of the active moiety.",
+    "Sample collection/artifact timing: very short or suboptimally chosen post-dose intervals may miss peak exposure windows or capture only degraded material, breaking correlation with downstream ex vivo assays.",
+    "Statistical/reproducibility limits: low signal, high variability in both in vivo recovery and ex vivo cytokine assays across conditioned-medium lots and animals may prevent establishing the required qualitative pass/fail potency gate across replicates."
+  ],
+  "strongest_objection": "The single strongest, bounded failure mode is that the proposed in vivo\u2192ex vivo bridge will produce false or uninterpretable negatives (or false positives) because short-interval recovered material from nasal lavage/CSF/olfactory tissues will be below the orthogonal assays\u2019 practical limits of detection or will not faithfully represent the biologically active species. This can arise from (a) intranasal delivery and species-specific clearance/retention that prevent intact-EV exposure at detectable levels despite biological activity in rodents, (b) spike-in tracers and capture reagents that do not recapitulate the recovery or membrane-protection behavior of native EVs in low-biomass matrices, and (c) manufacturing or handling steps that alter membrane integrity (loss during concentration/formulation) so that the in vivo recovered signal no longer matches the administered product. Together these issues can make the proposed capture+particle co\u2011localization and detergent/protease sensitivity criteria unmeasurable or misleading as indicators of an intact\u2011EV\u2013mediated mechanism."
+}
