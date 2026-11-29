@@ -1,0 +1,17 @@
+{
+  "evidence_ids": [
+    "ev-misev2023-quality-framework",
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-hermann-2023-neonatal-hi"
+  ],
+  "failure_modes": [
+    "Assay cross-reactivity or formulation interference: capture antibodies or detection reagents bind soluble/formulation-associated proteins or aggregates produced or concentrated by device/formulation exposure, producing capture signal that co-localizes with particle peaks but is not membrane-protected EV cargo (false positive).",
+    "Non-vesicular particle co-fractionation: lipoproteins, protein aggregates, or detergent-resistant secreted complexes co-fractionate with particle-count peaks and display partial sensitivity to detergent/protease under the chosen conditions, confounding membrane-protection interpretation.",
+    "Spike-in behavior not representative: the exogenous tracer is recovered and behaves as expected, validating assay mechanics, while endogenous EVs are below detection limits after device/formulation passage (false reassurance from spike-in despite endogenous loss).",
+    "Low-biomass sensitivity floor: capture and readout limits in device-exposed, dilute fractions yield irreproducible endogenous signals across lots (inconclusive or non-reproducible pass/fail calls).",
+    "Detergent/protease conditions insufficient or artifactual: chosen concentrations/incubation conditions fail to fully disrupt certain non-EV complexes or alternatively disrupt capture epitopes on bona fide EVs without releasing cargo, yielding misclassified outcomes.",
+    "Reagent-buffer incompatibility restricted to tested envelope: capture compatibility panels may miss real-world excipient variants or stressors present in clinical formulations or devices, so an in-assay \u2018\u2018pass\u2019\u2019 does not generalize to all intended product conditions.",
+    "Translational delivery confound: even reproducible in vitro preservation of the surface phenotype may not predict in vivo intranasal biodistribution or brain exposure (e.g., macaque data showing negligible brain uptake), leading to misleading advancement decisions based on an identity gate that lacks exposure relevance."
+  ],
+  "strongest_objection": "Even with spike-in controls and detergent/protease checks, a preserved multi-epitope \u2018\u2018capture+particle-peak\u2019\u2019 signature after device/formulation passage can be produced by non-vesicular, membrane-associated or assay-interfering material (protein-lipid complexes, lipoproteins, or formulation-driven reagent binding) that (a) co-fractionates with particle peaks, (b) resists or mimics detergent/protease readouts under the tested conditions, and (c) survives device shear/rinse\u2014yielding a false positive identity gate. This risk is amplified by low-biomass, device-contact matrices that reduce endogenous signal-to-noise and by translational delivery uncertainty (non-human-primate intranasal studies showing negligible brain uptake) such that a \u2018\u2018pass\u2019\u2019 on the proposed in vitro assay may not predict any in vivo relevance and a \u2018\u2018fail\u2019\u2019 may reflect assay limitations rather than true absence of EVs."
+}

@@ -1,0 +1,180 @@
+{
+  "assumptions": [
+    "Capture reagents and spike-in tracer can be validated for buffer and device rinse compatibility prior to interpretation.",
+    "Sufficient material yield exists to run device/formulation passage and fraction-level capture/protection assays in replicates (n \u2265 3).",
+    "This proposal does not assert potency\u2014only product-identity gating for manufacturing and comparability decisions."
+  ],
+  "biological_rationale": "MISEV2023 highlights that immuno-capture of surface markers on intact material that co-localizes with particle peaks and shows membrane protection behavior discriminates membrane-protected EVs from soluble co-isolates. A spike-in control rules out assay failure and buffer-induced artifact. Demonstrating that this multi-epitope surface phenotype survives realistic device/formulation passage is required before treating intranasal SGL-001 materials as EV-enriched for manufacturing and bridging studies.",
+  "candidate_quality_attributes": [
+    {
+      "attribute_id": "design-signature-run-20261129T142208Z-87a8b8b51474-1",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "group": "surface_phenotype",
+      "human_approved": false,
+      "measurement_concept": "Qualitative pass/fail per lot after spike-in validation, multi-epitope intact-capture co-localization with particle-peak fractions, and detergent+protease sensitivity check.",
+      "name": "Spike-in\u2013validated multi-epitope intact-surface phenotype (qualitative gate)",
+      "rationale": "Non-numeric, spike-in\u2013validated intact-surface marker phenotype preserved after device/formulation passage would enable EV-enriched product identity gating distinct from bulk particle metrics.",
+      "role": "exploratory_characterization_candidate",
+      "source_hypothesis_id": "design-hypothesis-run-20261129T142208Z-87a8b8b51474",
+      "source_hypothesis_ids": [
+        "design-hypothesis-run-20261129T142208Z-87a8b8b51474"
+      ],
+      "uncertainty": "Moderate: depends on capture reagent compatibility and assay sensitivity in low-biomass fractions; requires replication across source lots."
+    }
+  ],
+  "causal_chain": {
+    "edges": [
+      {
+        "competing_explanation": "Preserved capture signal after device/formulation passage could reflect selective survival of a non-vesicular complex that binds capture reagents or capture-reagent compatibility rather than genuine EV membrane preservation.",
+        "edge_id": "e1",
+        "evidence_ids": [
+          "ev-misev2023-quality-framework",
+          "ev-hermann-2023-neonatal-hi"
+        ],
+        "evidence_state": "indirect_support",
+        "missing_experiment": "Spike-in\u2013controlled device/formulation passage with detergent/protease protection and capture-compatibility controls.",
+        "model_or_species": null,
+        "relation_type": "inference",
+        "source_node_id": "n1",
+        "target_node_id": "n2",
+        "uncertainty": "Moderate: literature and consensus guidance support using orthogonal capture + protection to identify membrane-protected EVs, but program-specific device/formulation effects on capture preservation are untested."
+      },
+      {
+        "competing_explanation": "Loss of in vivo detectability may result from administration, labeling, or species clearance rather than device/formulation-induced identity loss.",
+        "edge_id": "e2",
+        "evidence_ids": [
+          "ev-driedonks-2022-macaque-biodistribution"
+        ],
+        "evidence_state": "indirect_support",
+        "missing_experiment": "Short-interval in vivo recoverability pilot using materials that pass or fail the device/formulation surface-phenotype gate.",
+        "model_or_species": null,
+        "relation_type": "inference",
+        "source_node_id": "n2",
+        "target_node_id": "n3",
+        "uncertainty": "Moderate-to-high: large-animal intranasal detectability concerns increase the need for identity preservation before bridging studies, but cross-species delivery limitations may still prevent in vivo exposure despite preserved in vitro identity."
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "n1",
+        "stage": "product_attribute",
+        "statement": "An intact-material multi-epitope surface-phenotype (CD63/CD9/CD81 \u00b1 TIM4/AnxA5) that co-localizes with particle-count peaks and is detergent/protease-sensitive identifies a membrane-protected EV population distinct from secretome co-isolates."
+      },
+      {
+        "node_id": "n2",
+        "stage": "product_attribute",
+        "statement": "If the multi-epitope surface-phenotype is preserved after passage through intended device geometries and contact with candidate nasal formulation buffers (with spike-in validation of assay recovery), then the preparation retains an operational EV identity attribute compatible with intranasal deployment and downstream CMC comparability."
+      },
+      {
+        "node_id": "n3",
+        "stage": "product_attribute",
+        "statement": "If the surface-phenotype is lost after device/formulation passage despite validated spike-in recovery, then marker signal likely reflects soluble/assay artifacts and the material should be treated as secretome-like for identity gating and not advanced as an EV-enriched drug-substance."
+      }
+    ]
+  },
+  "competing_explanations": [
+    "Apparent preservation of capture signal could reflect survival of non-vesicular complexes that bind capture reagents or assay interference from formulation buffers, not intact EVs.",
+    "Even if surface phenotype is preserved, species- and route-specific delivery barriers may still prevent in vivo recoverable exposure."
+  ],
+  "contradicting_evidence_ids": [
+    "ev-driedonks-2022-macaque-biodistribution"
+  ],
+  "dependencies": [
+    "Validation of capture-reagent buffer compatibility panels and spike-in tracer recovery in device/formulation matrices prior to interpretation",
+    "Availability of \u22653 independent conditioned-medium production lots",
+    "Access to device/formulation prototypes or simulation rigs that replicate intended clinical device shear and rinse conditions"
+  ],
+  "design_question": "After passage through the intended intranasal device and contact with candidate nasal formulation buffers, can a spike-in\u2013controlled, multi-epitope intact-EV surface-phenotype assay (intact immuno-capture for CD63/CD9/CD81 \u00b1 TIM4/AnxA5 + particle-peak co-localization + detergent/protease sensitivity) reproducibly classify bounded conditioned-medium-derived fractions as 'EV-enriched (pass)' versus 'secretome-like (fail)' (qualitative pass/fail) without implying potency?",
+  "distinguished_from_hypothesis_ids": [
+    "design-hypothesis-run-20260929T112607Z-b48027db5ada",
+    "design-hypothesis-run-20261018T094239Z-961ba88b3ab9",
+    "design-hypothesis-run-20261031T105904Z-fe3c5bc57145",
+    "design-hypothesis-run-20261115T124944Z-d746587f8171"
+  ],
+  "expected_measurable_effect": "Qualitative pass/fail calls per lot/condition: 'pass' only when (A) spike-in is recovered in capture-positive, particle-peak fractions after device/formulation passage and is lost after detergent+protease, and (B) endogenous multi-epitope capture signal co-localizes with particle peaks and is detergent-sensitive; 'fail' otherwise.",
+  "experiment": {
+    "assay": "Workflow: (1) spike-in addition \u2192 device/formulation passage \u2192 fractionation to identify particle peaks; (2) intact multi-epitope immuno-capture on fractions with separate readouts for spike-in tracer and endogenous markers; (3) detergent + protease/RNase protection testing on captured material; (4) particle counts per fraction (NTA/TRPS) and total protein to compute protein:particle ratio; (5) qualitative pass/fail call per lot/condition.",
+    "comparator": "Paired within-lot comparisons: baseline (no device/formulation passage) versus each device/formulation condition for EV-enriched bounded fraction and secretome-retaining concentrate; include detergent+protease-treated aliquots and buffer-only controls. Spike-in added identically to all samples.",
+    "complexity": "moderate",
+    "control": "Positive control: characterized small-EV preparation spiked and processed in parallel; Negative control: buffer-only and detergent-disrupted samples. Per-condition capture-compatibility buffer checks and spike-in recovery required to validate assays.",
+    "dependencies": [
+      "Validated capture reagents and spike-in tracer with documented buffer compatibility",
+      "Sufficient conditioned-medium yields from \u22653 independent lots",
+      "Device/formulation prototypes or device-shear rigs that realistically simulate intended clinical exposures",
+      "Analytical capacity for low-biomass fraction-level capture and sensitivity to detect endogenous capture signal"
+    ],
+    "evidence_ids": [
+      "ev-misev2023-quality-framework",
+      "ev-driedonks-2022-macaque-biodistribution",
+      "ev-hermann-2023-neonatal-hi"
+    ],
+    "execution_status": "proposed",
+    "experiment_id": "design-experiment-run-20261129T142208Z-87a8b8b51474",
+    "failure_criterion": "Validated spike-in recovery but no reproducible endogenous multi-epitope co-localization with particle peaks in bounded fractions after device/formulation passage across independent lots, or endogenous capture signal is detergent/protease-insensitive, or spike-in recovery inconsistent across replicates.",
+    "falsification_outcome": "If the failure criterion is met (and assays validated), the hypothesis is falsified: the spike-in\u2013controlled multi-epitope surface-phenotype workflow cannot reliably discriminate EV-enriched bounded fractions from secretome after device/formulation passage; the program should not adopt this as an identity gate and must prioritize alternative attributes (protected-cargo fingerprint, spike-in fractionation gates) or reformulation/device remediation.",
+    "human_approval_state": "pending",
+    "hypothesis_tested": "A multi-epitope intact-surface phenotype (CD63/CD9/CD81 \u00b1 TIM4/AnxA5) that co-localizes with particle-count peaks and is detergent/protease-sensitive will be preserved in EV-enriched bounded fractions after representative device and formulation passage and will be absent or detergent-insensitive in secretome-retaining concentrates when per-sample spike-in recovery validates assay performance.",
+    "primary_readout": "Qualitative pass/fail per lot/condition: PASS requires (A) spike-in recovery in capture-positive, particle-peak fractions that is lost after detergent + protease/RNase, and (B) endogenous multi-epitope capture signal co-localized with particle-count peaks that is substantially reduced/abolished after detergent + protease/RNase; otherwise FAIL.",
+    "question": "After device/formulation passage, does a spike-in\u2013validated intact multi-epitope surface-phenotype co-localize with particle-count peaks and remain detergent/protease-sensitive in bounded fractions versus secretome controls?",
+    "required_material": [
+      "MSC-conditioned medium (same source-cell lot) processed into: (A) EV-enriched bounded fraction and (B) concentrated conditioned medium (secretome-retaining) from the same lot (\u22653 independent lots recommended)",
+      "Exogenous characterized intact-EV spike-in tracer (orthogonal species or isotope-labeled) added to each sample prior to device/formulation passage",
+      "Representative intranasal device(s) or device-shear simulation rig and candidate formulation buffers/excipient panel (matrix across pH, ionic strength, low-level non-ionic surfactant presence/absence)",
+      "Density/size fractionation materials (iodixanol or SEC) and fraction collectors",
+      "Immuno-capture reagents for canonical EV surface markers (anti-CD63, anti-CD9, anti-CD81 and/or TIM4/AnxA5) with separate tracer detection reagents",
+      "Particle counter (NTA or TRPS) and reagents",
+      "Protease (proteinase K), RNase reagents and detergent (Triton X-100 or equivalent) for membrane-disruption/protection controls",
+      "Total protein assay reagents and consumables",
+      "Buffer-only negative controls and characterized small-EV positive control material processed in parallel"
+    ],
+    "secondary_readouts": [
+      "Protein:particle ratio per fraction",
+      "Capture-compatibility panel results per formulation buffer (evidence of assay interference vs true signal loss)",
+      "Spike-in recovery percentage per fraction",
+      "Reproducibility across independent biological replicates (n \u2265 3 conditioned-medium lots)"
+    ],
+    "success_criterion": "For at least one formulation/device condition representative of intended use, across \u22653 independent conditioned-medium lots, the bounded EV-enriched fraction after device/formulation passage: (1) shows spike-in recovery in capture-positive particle-peak fractions with detergent/protease-sensitive behavior, and (2) shows endogenous multi-epitope capture co-localization with particle peaks that is substantially reduced after detergent + protease/RNase, while secretome-retaining controls processed identically lack co-localized, detergent-sensitive capture signal. Capture-compatibility controls must exclude assay interference."
+  },
+  "explicit_inferences": [
+    "Spike-in recovery is necessary to attribute loss of endogenous capture signal to true identity loss rather than assay failure.",
+    "Surface-phenotype preservation after device/formulation passage is a necessary (but not sufficient) precondition for proceeding to short-interval in vivo bridging studies."
+  ],
+  "falsification_criteria": [
+    "Validated spike-in recovery and capture-compatibility controls demonstrate assay function, but endogenous multi-epitope intact-capture signal does not reproducibly co-localize with particle-count peaks after device/formulation passage across independent lots (n \u2265 3).",
+    "Endogenous multi-epitope capture signal after device/formulation passage is detergent/protease-insensitive (i.e., not membrane-protected) despite spike-in validation.",
+    "Preserved surface-phenotype is not reproducible across biological replicates or is explained by capture-reagent / buffer interference per controls."
+  ],
+  "human_decisions_required": [
+    "Select canonical capture epitope panel (CD63/CD9/CD81 \u00b1 TIM4/AnxA5) and spike-in tracer format (orthogonal species or isotope label).",
+    "Define representative formulation/device envelope(s) to test (prioritize realistic clinical candidate conditions).",
+    "Approve replication plan (n \u2265 3 independent lots) and resource allocation for per-sample spike-in and capture-compatibility controls."
+  ],
+  "manufacturability_assessment": "Feasible at pilot scale: requires available immuno-capture reagents, spike-in tracer, particle counting, and fractionation capability. Device/formulation passage rigs and capture-compatibility testing will be needed; no numeric yield targets are asserted at this stage.",
+  "manufacturing_rationale": "A qualitative, spike-in\u2013validated surface-phenotype gate that is robust to device and formulation exposures provides a non-numeric manufacturability/comparability decision rule without premature numeric release limits. It enables selection of compatible formulation/device envelopes and defines process acceptance for downstream scale-up and stability work.",
+  "measurement_strategy": "Per-lot matrixed testing with per-sample exogenous intact-EV spike-in, device/formulation passage simulation, density/size fractionation to identify particle peaks, intact multi-epitope immuno-capture on fractions, detergent+protease protection on captured material, particle counts (NTA/TRPS), and qualitative pass/fail scoring across \u22653 independent conditioned-medium lots.",
+  "novelty_statement": "This hypothesis is novel because it demands a spike-in\u2013controlled, multi-epitope intact-surface phenotype be demonstrated to survive realistic device/formulation passage and be scored as a qualitative pass/fail identity gate. Prior program hypotheses proposed capture/protection or surface-phenotype measurements in isolation or without an explicit device/formulation passage and spike-in control; this proposal uniquely combines (A) per-sample spike-in recovery, (B) multi-epitope intact capture, (C) detergent/protease membrane-protection testing, and (D) realistic device/formulation passage into a single discriminating experiment that directly answers whether surface phenotype can be used operationally for intranasal SGL-001 identity gating.",
+  "primary_domain": "product_identity",
+  "principal_risks": [
+    "Apparent preserved capture signal may be due to assay or buffer artifacts rather than genuine EV membrane preservation.",
+    "Spike-in tracer or capture reagents may fail in low-biomass, device-exposed matrices, producing inconclusive results.",
+    "Even if identity is preserved, intranasal delivery across species may still fail, making downstream bridging costly."
+  ],
+  "proposed_potency_relationship": "No potency is asserted. Preservation of the surface-phenotype is proposed only as a manufacturing/product-identity gate; if supported, it will be used to select materials for subsequent potency linkage experiments (orthogonal in vivo\u2192ex vivo bridges).",
+  "proposed_product_change_or_attribute": "Adopt a spike-in\u2013validated surface-phenotype identity gate: (A) intact-material multi-epitope immuno-capture positive signal (CD63/CD9/CD81 \u00b1 TIM4/AnxA5) that co-localizes with particle-count peaks in density/size-bounded fractions after device/formulation passage, and (B) loss or marked reduction of that capture signal after detergent + protease/RNase treatment (detergent sensitivity). Use preservation of this composite as a qualitative pass/fail identity attribute (non-numeric) to classify preparations as EV-enriched for downstream CMC and comparability decisions.",
+  "secondary_domains": [
+    "manufacturing",
+    "formulation",
+    "reproducibility"
+  ],
+  "sequence_within_theme": 5,
+  "supporting_evidence_ids": [
+    "ev-misev2023-quality-framework",
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-hermann-2023-neonatal-hi"
+  ],
+  "theme_id": "design-gap-surface-phenotype",
+  "title": "Spike-in\u2013controlled, multi-epitope intact-surface phenotype preserved after device/formulation passage as a qualitative product-identity gate for SGL-001"
+}
