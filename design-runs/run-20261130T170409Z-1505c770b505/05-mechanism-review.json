@@ -1,0 +1,21 @@
+{
+  "concerns": [
+    "Assay interference by formulation excipients or device rinse buffers could produce false negatives (loss of apparent capture) or false positives (apparent protected signal) unless capture-compatibility controls and reagent-only panels are comprehensive (ev-misev2023-quality-framework).",
+    "Spike-in fidelity risk: an exogenous spike-in that is not matched in surface properties, size, or detergent sensitivity to the endogenous candidate EVs could pass capture/recovery checks while failing to report true membrane disruption of the endogenous material, or vice versa (requires well-characterized orthogonal spike-in).",
+    "Detergent/protease resistance is not an absolute discriminator: mucin-stabilized soluble protein-RNA complexes or other non-vesicular assemblies can sometimes resist or partially resist protease/detergent under suboptimal conditions, leading to misattribution of preserved \u201cmembrane-protected\u201d activity to intact EVs (competing explanation supported indirectly by rodent functional studies that do not resolve protection linkage).",
+    "Bioassay sensitivity and yield: captured eluates after realistic device/mucin stresses may be very low biomass; lack of detectable activity could reflect assay sensitivity limits rather than true loss of biologic activity (false-negative risk).",
+    "Even if the composite in vitro gate is passed, Driedonks et al. indicate that intranasal delivery can fail at the organismal level (negligible brain uptake in macaques), so preserved in vitro identity/activity does not guarantee effective in vivo brain delivery or therapeutic relevance in larger species (ev-driedonks-2022-macaque-biodistribution).",
+    "The experimental plan hinges on detergent+protease as the sole protection discriminator; without additional orthogonal protection assays (e.g., membrane-impermeant labeling, density-shift of protected cargo, or electron microscopy on captured fractions) residual ambiguity will remain (ev-misev2023-quality-framework).",
+    "Matrix effects from mucin mimics or device materials could differentially affect capture reagent binding versus particle detection (particle counts), complicating co-localization interpretations unless multiple orthogonal detection methods (NTA/TRPS + immuno-capture ELISA + Western/density profiling) are used."
+  ],
+  "conclusion": "The proposed compatibility-gate experiment is a plausible, well-rationalized approach to reduce risk before intranasal bridging: it aligns with ISEV recommendations for orthogonal identity and membrane-protection controls, and it directly addresses a key translational failure mode\u2014loss of intact-EV identity during formulation/device passage\u2014that large-animal biodistribution data suggest could limit intranasal translation. However, the proposal depends on several high-risk technical assumptions (capture-compatibility, spike-in fidelity, and bioassay sensitivity) and does not remove the need for eventual in vivo delivery/biodistribution testing; alternative explanations (assay interference, detergent-resistant non-EV complexes, or spike-in mismatch) could still account for preserved signals. The experiment discriminates useful competing explanations if the planned spike-in and capture-compatibility controls are executed rigorously, but additional orthogonal checks will be needed to rule out mucin-stabilized soluble complexes and to link in vitro preserved bioactivity to in vivo delivery potential.",
+  "evidence_gap": "Key gaps: (1) large-animal intranasal biodistribution showing functional delivery of preserved EVs after realistic device/formulation passage is lacking; (2) direct demonstration that detergent/protease-sensitive in vitro anti-inflammatory activity on captured eluates cannot be recapitulated by detergent-resistant soluble/mucin-stabilized complexes under the same assay conditions; (3) validated, buffer-compatible exogenous intact-EV spike-in tracers for the exact formulation/device matrices are required but not yet demonstrated.",
+  "evidence_ids": [
+    "ev-misev2023-quality-framework",
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-kodali-2017-status-epilepticus",
+    "ev-zhuang-2011-intranasal-exosome"
+  ],
+  "supported": true
+}

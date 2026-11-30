@@ -1,0 +1,18 @@
+{
+  "evidence_ids": [
+    "ev-misev2023-quality-framework",
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-kodali-2017-status-epilepticus",
+    "ev-zhuang-2011-intranasal-exosome"
+  ],
+  "failure_modes": [
+    "Capture-reagent or detection interference by formulation excipients or mucin-mimic leads to false negatives (apparent loss of intact-EV signature) or false positives (apparent preserved signal from reagent-excipient complexes) despite spike-in controls not fully capturing all interference modes (ev-misev2023-quality-framework).",
+    "Spike-in tracer mismatch: the exogenous tracer is mechanically/biochemically more resistant (or more labile) than the endogenous MSC-derived EVs, so spike-in recovery misrepresents endogenous-EV fate after device/formulation stresses, producing misleading pass/fail calls (ev-misev2023-quality-framework; ev-hermann-2023-neonatal-hi).",
+    "Detergent+protease/RNase conditions inadequately discriminate mucin- or excipient-stabilized soluble complexes from membrane-protected cargo in the chosen assay matrix, allowing non-EV complexes to mimic 'membrane-protected' bioactivity and produce false-positive linkage of identity to function (ev-kodali-2017-status-epilepticus; ev-zhuang-2011-intranasal-exosome).",
+    "Assay sensitivity and low biomass: capture yields and eluate mass after realistic device/formulation passage may be below functional assay detection limits, producing reproducible false negatives that are interpreted as incompatibility rather than limited analytical sensitivity (ev-misev2023-quality-framework).",
+    "Cross-species and scale translational failure: even if the compatibility gate passes in vitro and in small-animal models, intranasal administration may not deliver EVs effectively in larger animals or humans (strong negative biodistribution in macaques), so the gate would not predict clinical delivery success (ev-driedonks-2022-macaque-biodistribution).",
+    "Lot-to-lot source variability: biological variability across conditioned-medium lots could cause inconsistent pass/fail outcomes that reflect upstream production heterogeneity rather than true formulation/device compatibility, undermining the gate's reproducibility (ev-misev2023-quality-framework; ev-hermann-2023-neonatal-hi)."
+  ],
+  "strongest_objection": "The strongest bounded objection is that the proposed composite in vitro compatibility gate can be systematically misleading because (A) formulation excipients, mucin-mimics, or device residues may interfere with capture reagents, spike-in detection, or the bioassay (producing false passes or false failures), (B) the exogenous spike-in tracer and capture panel may not model the physicochemical diversity of endogenous therapeutic EVs (producing false negatives if spike-in is more robust than the endogenous population), and (C) even if the gate is satisfied in vitro, realistic intranasal delivery in larger species or humans may still fail due to mucociliary clearance and species-specific barriers, as seen in macaque biodistribution, making the gate insufficient to de-risk downstream in vivo bridging."
+}
