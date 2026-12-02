@@ -1,0 +1,21 @@
+{
+  "evidence_ids": [
+    "ev-misev2023-quality-framework",
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-zhuang-2011-intranasal-exosome",
+    "ev-kodali-2017-status-epilepticus"
+  ],
+  "failure_modes": [
+    "Insufficient analytic sensitivity: Raman signal and permeability-dye fluorescence from capture-eluted EVs are below detection limits or dominated by background noise, so true membrane-chemistry changes are missed (false negatives).",
+    "Poor specificity / matrix interference: formulation buffers, excipients, or elution reagents produce Raman bands or dye uptake that mimic oxidized-lipid signatures or membrane permeability (false positives).",
+    "Capture-elution incompatibility: immuno-capture elution buffers required for downstream capture recovery chemically alter lipids or quenches dyes/Raman signals, making readouts artifactual or unmeasurable.",
+    "Spike-in control failure: the exogenous tracer behaves differently from endogenous EV subpopulations (different capture efficiency or resilience), so spike-normalization masks real lot-to-lot differences or introduces bias.",
+    "Non-correlative mechanism: loss of capture/protected-cargo signals is driven by epitope masking, selective loss of a subpopulation, or aggregation rather than lipid peroxidation/permeability, so chemistry/permeability flags do not predict downstream analytic/functional loss. (This is a central competing explanation cited in the proposal.)",
+    "Inter-lot / source-cell variability: different MSC lots or EV subtypes show divergent chemistry\u2013function relationships, preventing a single qualitative threshold from generalizing across production lots.",
+    "Limited orthogonal confirmation: material limits prevent TBARS/LC-MS confirmation for many samples, leaving Raman/permeability calls unvalidated and prone to misclassification.",
+    "Scale and process context mismatch: inline/at-line Raman measured in small-flow cells may not sample the same population that reaches fill/finish or device-contact steps, producing misleading pass/fail gating for production-scale runs.",
+    "Species/translation confounds in downstream validation: in vivo or functional relevance of chemistry flags is uncertain\u2014preclinical delivery/effect may persist despite detectable chemistry changes (or vice versa), complicating interpretation for product decisions."
+  ],
+  "strongest_objection": "The single strongest bounded reason this proposal could fail or be misleading is assay insensitivity and lack of specificity at the low biomass and complex matrix of capture-eluted EV fractions, producing false positives/negatives and a poor predictive correlation with downstream capture-protection or protected-cargo loss. Raman oxidized-lipid bands and permeability dyes are vulnerable to matrix/excipient spectral overlap, capture-elution reagent interference, and limited signal-to-noise at the tiny amounts recovered from immuno-capture; even with spike-in controls, these analytical limits can prevent robust, reproducible detection across lots and formulations and therefore decouple the chemistry flags from actual analytic/functional failure."
+}

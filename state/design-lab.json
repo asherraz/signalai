@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "program_id": "SGL-001",
-  "current_design_question": "Which intranasal formulation excipient classes and realistic device-shear exposures preserve a spike-in–validated intact-EV surface-phenotype (multi-epitope capture co-localized with particle peaks and detergent/protease sensitivity) and the matched membrane-protected anti-inflammatory activity in capture-positive fractions after simulated mucin incubation and device passage?",
+  "current_design_question": "Daily question: Can an inline, low-biomass Raman-based lipid-oxidation sensor combined with a matched membrane-permeability dye assay on captured fractions detect early chemical membrane damage during clinically relevant downstream exposures (freeze-thaw, formulation contact, device-shear) and predict subsequent loss of orthogonal intact-EV capture + detergent/protease protection signatures?",
   "reviewed_hypotheses": [
     {
       "hypothesis_id": "design-hypothesis-run-20260917T100510Z-4fa4f7f74ec7",
@@ -14607,6 +14607,228 @@
       ],
       "theme_id": "design-gap-intranasal-compatibility",
       "sequence_within_theme": 5
+    },
+    {
+      "hypothesis_id": "design-hypothesis-run-20261202T000012Z-c0eb348a4485",
+      "program_id": "SGL-001",
+      "run_id": "run-20261202T000012Z-c0eb348a4485",
+      "created_at": "2026-12-02T00:00:12.862789Z",
+      "title": "Hypothesis SGL-001-STAB-001: Inline chemical lipid-oxidation and membrane-permeability sensing during controlled downstream exposures will detect early loss of intact-EV membrane integrity and predict downstream loss of orthogonal capture/protection signatures",
+      "design_question": "Daily question: Can an inline, low-biomass Raman-based lipid-oxidation sensor combined with a matched membrane-permeability dye assay on captured fractions detect early chemical membrane damage during clinically relevant downstream exposures (freeze-thaw, formulation contact, device-shear) and predict subsequent loss of orthogonal intact-EV capture + detergent/protease protection signatures?",
+      "primary_domain": "stability",
+      "secondary_domains": [
+        "manufacturing",
+        "product_identity",
+        "manufacturing"
+      ],
+      "selected_gap_id": "design-gap-stability",
+      "proposed_product_change_or_attribute": "If supported, adopt chemistry- and permeability-based early-failure indicators (non-numeric qualitative flags: 'peroxidation_detected' and 'increased_permeability_detected') measured inline or at-process and required to remain negative for materials to be treated as intact-EV-preserving for downstream CMC comparability and shelf-life decisions.",
+      "biological_rationale": "Chemical oxidation of membrane lipids and increased membrane permeability are mechanistically upstream events that would render EV luminal cargo unprotected and reduce intact-membrane capture signal; detecting these chemistry changes earlier and in-process gives an earlier stability indicator than waiting for loss of capture-protection or functional assays.",
+      "manufacturing_rationale": "An inline or at-line chemical readout (Raman-based peroxidation fingerprint) paired with a low-biomass membrane-permeability dye on capture eluates enables rapid, process-proximal decision-making during fill/finish, formulation contact testing, and device-compatibility runs; this reduces wasteful downstream bridging on lots that have chemically compromised membranes despite preserved particle counts.",
+      "causal_chain": {
+        "nodes": [
+          {
+            "node_id": "n1",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "Downstream exposures (freeze-thaw, contact with certain formulation excipients, device-shear) can induce membrane chemical damage (lipid peroxidation) and increase membrane permeability in EVs without large changes in bulk particle counts."
+          },
+          {
+            "node_id": "n2",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "If membrane lipid peroxidation or increased permeability is detected in process-proximal samples, then orthogonal intact-EV capture + detergent/protease-protection signatures and protected-cargo signals will be lost in later fraction-level assays."
+          },
+          {
+            "node_id": "n3",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "Using early chemistry/permeability flags as a gate will avoid advancing process-mishandled lots into costly bridging studies and support a stability-indicating acceptance gate for formulation and fill/finish."
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "e1",
+            "source_node_id": "n1",
+            "target_node_id": "n2",
+            "evidence_state": "indirect_support",
+            "evidence_ids": [
+              "ev-misev2023-quality-framework",
+              "ev-hermann-2023-neonatal-hi",
+              "ev-driedonks-2022-macaque-biodistribution"
+            ],
+            "relation_type": "inference",
+            "model_or_species": null,
+            "uncertainty": "Moderate: MISEV2023 and program-level concerns link membrane integrity to identity/potency loss, but the specific predictive chemistry signal and thresholds for SGL-001 are not established.",
+            "competing_explanation": "Apparent capture-signal loss could reflect epitope masking or assay interference rather than chemical membrane damage; chemistry signals must be shown to correlate with functional/protection loss.",
+            "missing_experiment": "Paired chemistry/permeability readout and orthogonal capture-protection + protected-cargo assays across the same exposure matrix and independent lots."
+          }
+        ]
+      },
+      "expected_measurable_effect": "Early, qualitative detection of increased lipid-oxidation Raman fingerprints and positive membrane-permeability dye uptake in process-proximal samples will qualitatively predict later loss of capture-positive co-localization with particle peaks and loss of detergent/protease-sensitive protected-cargo signals in fraction-level assays.",
+      "supporting_evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "contradicting_evidence_ids": [
+        "ev-zhuang-2011-intranasal-exosome",
+        "ev-kodali-2017-status-epilepticus"
+      ],
+      "explicit_inferences": [
+        "Chemical membrane damage (lipid peroxidation) is upstream of loss of capture-protection signatures and protected-cargo detectability (inference)."
+      ],
+      "assumptions": [
+        "Raman-based peroxidation signatures and permeability dye assays can be adapted to low-biomass, capture-eluted EV fractions and yield qualitative, interpretable signals.",
+        "Process-proximal sampling (post-fill/finish, post-device rinse) captures the chemically relevant state predictive of downstream analytical loss.",
+        "Spike-in controls and capture-compatibility panels will be used to exclude assay interference and validate per-sample recovery."
+      ],
+      "competing_explanations": [
+        "Loss of downstream capture/protection could be caused by epitope masking or selective loss of EV subpopulations rather than measurable lipid peroxidation; single-case chemistry readouts may not capture such mechanisms.",
+        "Apparent peroxidation signals could arise from buffer/excipient artifacts; orthogonal confirmation (TBARS/LC-MS) is necessary to exclude artifacts."
+      ],
+      "manufacturability_assessment": "Inline Raman sensing and low-biomass permeability readouts can be integrated as at-line tests in pilot-scale fill/finish and formulation compatibility runs. Instrumentation and assay transfer will require method development (sensitivity, matrix effects) and qualification but is feasible at pilot GMP-like scales. Readouts are qualitative and intended as pass/fail gates rather than numeric release tests.",
+      "measurement_strategy": "Two-tier measurement: (A) at-line Raman spectroscopy of small-volume aliquots (or flow cell) to detect oxidized-lipid Raman bands (qualitative presence/absence) during controlled exposures; (B) matched intact-capture eluate membrane-permeability dye uptake assay (qualitative positive/negative) and orthogonal TBARS spot-check or targeted oxidized-phospholipid LC-MS on material-permitting fractions. All runs include exogenous intact-EV spike-in recovery and capture-compatibility buffer controls.",
+      "candidate_quality_attributes_affected": [
+        "design-signature-run-20261202T000012Z-c0eb348a4485-1",
+        "design-signature-run-20261202T000012Z-c0eb348a4485-2"
+      ],
+      "proposed_potency_relationship": "These attributes are not potency assays. If peroxidation/permeability flags are present, downstream protected-cargo and capture-protection assays and functional bioassays (in vitro cytokine modulation) are expected to fail; absence of chemistry/permeability flags supports preservation but does not prove potency.",
+      "principal_risks": [
+        "Assay interference from formulation buffers or capture/elution reagents may produce false positives/negatives; requires rigorous compatibility controls.",
+        "Sensitivity limits: Raman and permeability dye assays may not be sufficiently sensitive at low biomass typical of capture eluates.",
+        "Correlation risk: chemistry/permeability flags may not perfectly predict loss of downstream functional assays in all lots or across source-cell variability."
+      ],
+      "falsification_criteria": [
+        "Validated spike-in recovery and capture-compatibility controls are in place, but peroxidation (Raman/TBARS/LC-MS) and permeability readouts do not reproducibly differ between baseline and failure-condition exposures across >=3 independent lots, OR",
+        "Peroxidation/permeability readouts change but do not correlate with subsequent loss of orthogonal capture-protection signatures or protected-cargo signals (i.e., chemistry flags do not predict analytic/functional failure)."
+      ],
+      "minimum_discriminating_experiment": {
+        "experiment_id": "design-experiment-run-20261202T000012Z-c0eb348a4485",
+        "question": "Can an inline Raman peroxidation fingerprint and a matched capture-eluate permeability dye assay detect early membrane chemical damage during downstream exposures and predict later loss of orthogonal capture + detergent/protease protection signatures?",
+        "hypothesis_tested": "Controlled downstream exposures that produce increased EV membrane lipid-oxidation and increased membrane permeability (detected inline or at-line) will predict loss of capture-positive co-localization with particle peaks and loss of detergent/protease-sensitive protected-cargo signals in later fraction-level assays.",
+        "required_material": [
+          "MSC-conditioned medium from >=3 independent production lots (same source-cell bank/passage range)",
+          "Process-proximal sampling fixtures or flow cells for inline Raman measurement; Raman spectrometer with pre-validated oxidized-lipid band detection",
+          "Exogenous characterized intact-EV spike-in tracer for per-sample recovery control",
+          "Immuno-capture reagents for intact-capture of canonical EV markers (anti-CD63/CD9/CD81 or TIM4/AnxA5) and elution compatible with Raman/permeability assays",
+          "Membrane-permeability dye reagents validated for low-biomass capture eluates (adapted dye protocol)",
+          "Particle counter (NTA or TRPS) and density/SEC fractionation materials (iodixanol) and fraction collectors",
+          "TBARS kits and targeted oxidized-phospholipid LC-MS capacity for orthogonal confirmation (material permitting)",
+          "Protease (proteinase K), RNase reagents and detergent (Triton X-100 or equivalent) for capture-protection assays",
+          "Candidate formulation buffers/excipient classes, device-shear simulation rigs, and controlled freeze-thaw capability to apply the exposure matrix"
+        ],
+        "comparator": "Matched within-lot arms: (A) baseline handling (no stress) versus (B) controlled freeze-thaw (1 and 3 cycles), (C) short contact with formulation-buffer A (no surfactant) plus device-shear, (D) short contact with formulation-buffer B (low non-ionic surfactant) plus device-shear, and combinations thereof. All arms spiked identically with exogenous tracer prior to exposures.",
+        "control": "Positive controls: detergent-disrupted captured eluates and intentionally oxidized EV preparations to confirm Raman/TBARS/permeability assay responsiveness. Spike-in tracer recovery per sample is required to validate capture and downstream chemistry readouts. Capture-compatibility buffer-only controls to exclude reagent interference.",
+        "assay": "At-line Raman peroxidation read (qualitative present/absent) on process-proximal aliquots or flow cell; matched intact-immuno-capture eluate tested for membrane-permeability dye uptake (qualitative positive/negative); orthogonal TBARS and LC-MS support where material allows; downstream fractionation to verify capture-protection co-localization with particle peaks and protected-cargo presence (+/- detergent/protease).",
+        "primary_readout": "Qualitative detection (present/absent) of Raman oxidized-lipid band(s) and positive membrane-permeability dye uptake in capture-positive eluates after defined exposures, together with concordant later loss of capture-positive co-localization with particle peaks and loss of detergent/protease-sensitive protected-cargo signals in fraction-level assays.",
+        "secondary_readouts": [
+          "TBARS orthogonal positive/negative calls and targeted oxidized-phospholipid LC-MS confirmation if sufficient material",
+          "Protein:particle ratio per fraction",
+          "Spike-in recovery percentage per sample confirming assay validity",
+          "Reproducibility across >=3 independent lots"
+        ],
+        "success_criterion": "Qualitative success: Across >=3 independent production lots, at least one defined downstream exposure condition (for example: 3 freeze-thaw cycles or short contact with selected non-ionic surfactant + device-shear) reproducibly yields (A) a positive Raman oxidized-lipid fingerprint and (B) a positive membrane-permeability dye uptake in capture-positive eluates (spike-in validated), and (C) the same arms show concurrent loss of capture-positive co-localization with particle peaks and loss of detergent/protease-sensitive protected-cargo signals in fraction-level assays. This pattern supports using the chemistry/permeability flags as early stability indicators.",
+        "failure_criterion": "As listed in falsification_criteria.",
+        "falsification_outcome": "If falsified, carbohydrate/epitope-masking or other non-chemical mechanisms likely explain capture-protection loss; deprioritize lipid-chemistry/permeability gating and focus on alternate identity/stability attributes (protected-cargo fingerprint, capture compatibility remediation, or source-cell/process controls).",
+        "dependencies": [
+          "Method development for Raman and permeability assays on low-biomass capture eluates",
+          "Validated spike-in tracer and capture-elution buffers compatible with chemical assays",
+          "Access to targeted oxidized-lipid LC-MS for orthogonal confirmation (material permitting)"
+        ],
+        "evidence_ids": [
+          "ev-misev2023-quality-framework",
+          "ev-hermann-2023-neonatal-hi",
+          "ev-driedonks-2022-macaque-biodistribution"
+        ],
+        "complexity": "moderate",
+        "human_approval_state": "pending",
+        "execution_status": "proposed"
+      },
+      "dependencies": [
+        "Assay development resources for Raman peroxidation and permeability dye adaptation to low-biomass capture eluates",
+        "Access to spike-in tracer material and capture reagents with elution compatible with chemical assays",
+        "Pilot-scale conditioned-medium lots (>=3) and device/formulation simulation rigs"
+      ],
+      "human_decisions_required": [
+        "Select Raman instrumentation and define oxidized-lipid spectral bands to use as qualitative flags",
+        "Choose membrane-permeability dye and validate compatibility with capture-elution buffers",
+        "Prioritize which downstream exposure combinations to test first (freeze-thaw, surfactant classes, device shear levels)"
+      ],
+      "reviewer_findings": [
+        {
+          "role": "evidence_verifier",
+          "conclusion": "The proposal is plausible and grounded in EV-quality/characterization guidance (MISEV2023) and program-level translational observations, but it is not supported by direct experimental evidence that the proposed inline Raman lipid-peroxidation fingerprint and low-biomass capture-eluate permeability-dye readout (as implemented for SGL-001) are sensitive, specific, and predictive of later loss of capture-protection/protected-cargo signatures. Key attribution and inference labels are appropriate (the authors mark the chemistry→capture-protection link as an inference and list relevant limiting/contradicting literature), but an explicit evidence gap remains: no paired, low-biomass validation data or cross-lot correlation demonstrating that the chemistry/permeability flags predict downstream analytic or functional failure for SGL-001.",
+          "supported": false,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-driedonks-2022-macaque-biodistribution",
+            "ev-hermann-2023-neonatal-hi"
+          ],
+          "evidence_gap": "No direct experimental evidence (paired within-lot experiments) showing that Raman-detected oxidized-lipid signals and adapted permeability-dye uptake on low-biomass capture eluates are sensitive/specific at the biomass levels expected for SGL-001, and that these readouts reproducibly predict later loss of orthogonal intact-EV capture + detergent/protease-protected-cargo signatures across ≥3 independent production lots.",
+          "concerns": [
+            "No cited evidence demonstrates Raman peroxidation band detection or permeability-dye responsiveness in low-biomass, capture-eluted EV samples — assay sensitivity and matrix effects are unproven.",
+            "Proposal assumes capture-elution chemistry is fully compatible with Raman and dye assays; MISEV2023 warns about separation/characterization and the need for orthogonal controls — capture/elution reagent interference is a realistic risk.",
+            "Correlation risk: the causal inference (chemical membrane damage upstream of loss of capture-protection) is plausible but unproven for SGL-001; competing explanations (epitope masking, selective subpopulation loss) are acknowledged but require the proposed paired experiments to be excluded.",
+            "Spike-in tracer and capture-recovery are required but their implementation and potential to perturb chemistry readouts are not experimentally documented.",
+            "Generalisability: supporting evidence includes preclinical intranasal efficacy studies (ev-hermann-2023, ev-kodali-2017) and a NHP biodistribution negative study (ev-driedonks-2022); these inform translational uncertainty but do not provide direct support for inline Raman/permeability assay performance.",
+            "No orthogonal demonstration (TBARS/targeted LC-MS) data are provided for low-biomass eluates — the plan lists them as material-permitting, but absence of such orthogonal confirmation would weaken claim of chemical specificity."
+          ]
+        },
+        {
+          "role": "cmc_manufacturing",
+          "conclusion": "Not supported by existing evidence as a validated CMC gate. The proposal is plausible and aligns with ISEV recommendations for orthogonal, chemistry-aware characterization and with program-level concerns about source-cell consistency, but critical technical and translational gaps remain. Key unknowns are (1) whether Raman spectral lipid-oxidation signatures and permeability-dye uptake are sufficiently sensitive and specific on low-biomass, capture-eluted EV fractions, and (2) whether those early chemistry/permeability flags reproducibly predict downstream loss of capture-protection and protected-cargo signals across independent production lots and process-relevant stresses. Significant method development, orthogonal confirmation, and multi-lot bridging studies are required before these readouts can be used as process gates or stability attributes.",
+          "supported": false,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "evidence_gap": "No direct experimental evidence showing (A) Raman and low-biomass permeability assays perform with adequate sensitivity/specificity on immuno-capture eluates, and (B) those readouts quantitatively or qualitatively predict later loss of orthogonal capture-protection and protected-cargo signals across >=3 independent production lots and across the proposed downstream exposure matrix.",
+          "concerns": [
+            "Assay sensitivity and matrix effects: Raman and permeability-dye assays may not detect relevant lipid-oxidation or permeability changes at the low biomass typical of capture-eluates; MISEV2023 emphasizes rigorous orthogonal characterization and matrix controls.",
+            "Assay interference and false signals: formulation buffers, capture/elution reagents, or spike-in tracers can produce Raman or dye artifacts; compatibility controls and orthogonal chemistries (TBARS/LC-MS) are required but may be material-limited.",
+            "Correlation and predictivity risk: existing guidance (MISEV2023) supports measuring membrane integrity, but there is no direct evidence that the proposed chemistry/permeability flags will reproducibly predict downstream analytic or functional failure across lots—this is an open validation requirement.",
+            "Scale-up and process integration risk: implementing inline/at-line Raman plus capture-eluate permeability assays in pilot/GMP workflows requires method transfer, instrument qualification, and validated capture/elution chemistries compatible with chemical assays; these are non-trivial and introduce schedule and resource risk.",
+            "Lot comparability and reproducibility: the proposal depends on reproducible behavior across >=3 production lots; Hermann et al. notes source-cell/clonal consistency is a translational consideration, but empirical multi-lot bridging is needed.",
+            "Stability-attribute relevance limit: even if chemistries detect membrane damage, the proposal acknowledges these flags are not potency assays and absence of flags does not guarantee preserved potency—risk of false reassurance if used alone.",
+            "Material and orthogonal assay constraints: TBARS and targeted oxidized-phospholipid LC-MS are listed as orthogonal confirmations but may be limited by available material, limiting confidence in Raman/dye findings."
+          ]
+        },
+        {
+          "role": "mechanism",
+          "conclusion": "The proposed chemistry-first gating hypothesis is biologically plausible and experimentally tractable as an exploratory, process-proximal stability indicator, but it is not yet sufficiently validated to serve as a definitive release/stability gate. The experiment as designed has several strengths (mechanistic rationale linking membrane lipid oxidation → permeability → loss of protected cargo; paired chemistry/permeability readouts; spike-in and detergent/oxidized positive controls) and would discriminate chemical-membrane-damage explanations from some alternatives. Key uncertainties remain: assay sensitivity and matrix/interference risks for low-biomass capture eluates, the absence of prior demonstration of inline Raman peroxidation for EV capture-eluates at relevant biomass, potential confounding by epitope-masking or selective subpopulation loss, and limited cross-species/scale generalizability. I recommend proceeding with the proposed paired experiment but with prespecified orthogonal confirmation (TBARS/targeted LC-MS where material permits), systematic tests for epitope masking and subpopulation-selective loss, defined decision thresholds, and reproducibility across ≥3 independent lots before using flags as an acceptance gate.",
+          "supported": true,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-driedonks-2022-macaque-biodistribution",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus"
+          ],
+          "evidence_gap": "Direct, paired data are missing that show (A) Raman and low-biomass permeability dye readouts reliably detect lipid peroxidation/permeability in capture-eluates at the expected biomass and matrix, and (B) those chemistry/permeability flags quantitatively predict later loss of capture-protection and protected-cargo signals across ≥3 independent production lots. Orthogonal LC-MS/TBARS confirmation and experiments that explicitly rule out epitope-masking or selective subpopulation loss are also lacking.",
+          "concerns": [
+            "Assay sensitivity and matrix effects: Raman detection and permeability dyes may lack sensitivity at the low particle/protein biomass of capture-eluates; matrix components or elution buffers can suppress signals or create artifacts (MISEV2023 highlights characterization and assay controls are required) (ev-misev2023-quality-framework).",
+            "False positives/negatives from formulation or capture reagents: oxidized-lipid Raman bands or TBARS-like signals could arise from excipient chemistry or capture/elution reagents; the design must include buffer-only and capture-compatibility controls and orthogonal chemistry confirmation (TBARS/LC-MS) to exclude artifacts (ev-misev2023-quality-framework).",
+            "Alternative mechanisms not excluded: loss of capture/protection can arise from epitope masking, selective loss/enrichment of EV subpopulations, or aggregation that alters capture behavior without primary lipid peroxidation. The proposal acknowledges this, but the current experiment must include direct tests (e.g., epitope accessibility assays, subpopulation-resolved particle profiling) to discriminate these possibilities (ev-misev2023-quality-framework; ev-driedonks-2022-macaque-biodistribution).",
+            "Translatability and species/format differences: non-human-primate data showed poor intranasal EV brain delivery and strong retention in nasal lavage, illustrating that source, formulation, labeling, and species affect generalizability; similarly, the detectability and consequences of lipid peroxidation may differ by EV source, scale, and downstream matrix (ev-driedonks-2022-macaque-biodistribution).",
+            "Correlation vs causation risk: detecting peroxidation/permeability that temporally precedes capture-protection loss does not prove causation; the experiment should include rescue/falsification arms (e.g., antioxidant pre-treatment, protease-protection without peroxidation) to strengthen causal inference (ev-misev2023-quality-framework).",
+            "Material needs and orthogonal confirmation: targeted oxidized-phospholipid LC-MS and TBARS require material; if capture eluate yields are too low, reliance on qualitative flags without molecular confirmation increases uncertainty (ev-misev2023-quality-framework).",
+            "Functional relevance: prior successful intranasal EV studies in rodents report delivery and functional benefit under specific formulations/models (ev-zhuang-2011-intranasal-exosome; ev-kodali-2017-status-epilepticus; ev-hermann-2023-neonatal-hi). Those efficacy readouts do not directly validate the proposed chemistry-first gate; absence of chemistry flags does not prove retained potency, and presence may not perfectly map to loss of therapeutic function across use-cases (ev-zhuang-2011-intranasal-exosome; ev-kodali-2017-status-epilepticus; ev-hermann-2023-neonatal-hi)."
+          ]
+        }
+      ],
+      "adversary_objection": "The single strongest bounded reason this proposal could fail or be misleading is assay insensitivity and lack of specificity at the low biomass and complex matrix of capture-eluted EV fractions, producing false positives/negatives and a poor predictive correlation with downstream capture-protection or protected-cargo loss. Raman oxidized-lipid bands and permeability dyes are vulnerable to matrix/excipient spectral overlap, capture-elution reagent interference, and limited signal-to-noise at the tiny amounts recovered from immuno-capture; even with spike-in controls, these analytical limits can prevent robust, reproducible detection across lots and formulations and therefore decouple the chemistry flags from actual analytic/functional failure.",
+      "chair_rationale": "Plausible and experimentally tractable as an exploratory, process-proximal stability indicator, and the reviewer explicitly recommends proceeding with the paired chemistry/permeability experiments. However, critical evidence gaps remain (insufficient demonstrated sensitivity/specificity on low-biomass immuno-eluates, capture-elution compatibility, need for orthogonal TBARS/LC‑MS confirmation, and reproducibility across ≥3 independent lots plus method transfer to manufacturing). Proceed to controlled validation studies addressing these gaps before any use as a CMC gate.",
+      "determination": "needs_evidence",
+      "status": "reviewed",
+      "promotion_human_approved": false,
+      "novelty_statement": "This hypothesis proposes an inline/at-line chemistry-first discriminating experiment (Raman-based lipid-peroxidation fingerprint plus matched capture-eluate membrane-permeability dye) as an early, process-proximal stability indicator for intact-EV integrity. Prior SGL-001 designs recommended protected-cargo and capture-protection workflows (density/particle co-localization, protease/RNase sensitivity, BODIPY/TBARS profiling). The novelty here is (A) an inline/at-line Raman peroxidation read that can flag chemical membrane damage during concentration/fill/finish and device/formulation contact (enabling rapid process gating), combined with (B) a matched intact-capture eluate permeability dye as a low-biomass functional confirmation before committing to downstream orthogonal fractionation and multi-omic assays. This upstream chemistry-first gating is materially different from prior experiments that measured peroxidation or BODIPY only as downstream fraction analyses; it prioritizes process-proximal detection to avoid wasted downstream testing and bridging studies.",
+      "distinguished_from_hypothesis_ids": [
+        "design-hypothesis-run-20261001T114105Z-e0f3300d4fdd",
+        "design-hypothesis-run-20261020T101049Z-139bd5efa636",
+        "design-hypothesis-run-20261104T130513Z-578d9e478677",
+        "design-hypothesis-run-20261117T143528Z-c38017ef66b8"
+      ],
+      "theme_id": "design-gap-stability",
+      "sequence_within_theme": 5
     }
   ],
   "proposed_experiments": [
@@ -17304,6 +17526,48 @@
       "complexity": "high",
       "human_approval_state": "pending",
       "execution_status": "proposed"
+    },
+    {
+      "experiment_id": "design-experiment-run-20261202T000012Z-c0eb348a4485",
+      "question": "Can an inline Raman peroxidation fingerprint and a matched capture-eluate permeability dye assay detect early membrane chemical damage during downstream exposures and predict later loss of orthogonal capture + detergent/protease protection signatures?",
+      "hypothesis_tested": "Controlled downstream exposures that produce increased EV membrane lipid-oxidation and increased membrane permeability (detected inline or at-line) will predict loss of capture-positive co-localization with particle peaks and loss of detergent/protease-sensitive protected-cargo signals in later fraction-level assays.",
+      "required_material": [
+        "MSC-conditioned medium from >=3 independent production lots (same source-cell bank/passage range)",
+        "Process-proximal sampling fixtures or flow cells for inline Raman measurement; Raman spectrometer with pre-validated oxidized-lipid band detection",
+        "Exogenous characterized intact-EV spike-in tracer for per-sample recovery control",
+        "Immuno-capture reagents for intact-capture of canonical EV markers (anti-CD63/CD9/CD81 or TIM4/AnxA5) and elution compatible with Raman/permeability assays",
+        "Membrane-permeability dye reagents validated for low-biomass capture eluates (adapted dye protocol)",
+        "Particle counter (NTA or TRPS) and density/SEC fractionation materials (iodixanol) and fraction collectors",
+        "TBARS kits and targeted oxidized-phospholipid LC-MS capacity for orthogonal confirmation (material permitting)",
+        "Protease (proteinase K), RNase reagents and detergent (Triton X-100 or equivalent) for capture-protection assays",
+        "Candidate formulation buffers/excipient classes, device-shear simulation rigs, and controlled freeze-thaw capability to apply the exposure matrix"
+      ],
+      "comparator": "Matched within-lot arms: (A) baseline handling (no stress) versus (B) controlled freeze-thaw (1 and 3 cycles), (C) short contact with formulation-buffer A (no surfactant) plus device-shear, (D) short contact with formulation-buffer B (low non-ionic surfactant) plus device-shear, and combinations thereof. All arms spiked identically with exogenous tracer prior to exposures.",
+      "control": "Positive controls: detergent-disrupted captured eluates and intentionally oxidized EV preparations to confirm Raman/TBARS/permeability assay responsiveness. Spike-in tracer recovery per sample is required to validate capture and downstream chemistry readouts. Capture-compatibility buffer-only controls to exclude reagent interference.",
+      "assay": "At-line Raman peroxidation read (qualitative present/absent) on process-proximal aliquots or flow cell; matched intact-immuno-capture eluate tested for membrane-permeability dye uptake (qualitative positive/negative); orthogonal TBARS and LC-MS support where material allows; downstream fractionation to verify capture-protection co-localization with particle peaks and protected-cargo presence (+/- detergent/protease).",
+      "primary_readout": "Qualitative detection (present/absent) of Raman oxidized-lipid band(s) and positive membrane-permeability dye uptake in capture-positive eluates after defined exposures, together with concordant later loss of capture-positive co-localization with particle peaks and loss of detergent/protease-sensitive protected-cargo signals in fraction-level assays.",
+      "secondary_readouts": [
+        "TBARS orthogonal positive/negative calls and targeted oxidized-phospholipid LC-MS confirmation if sufficient material",
+        "Protein:particle ratio per fraction",
+        "Spike-in recovery percentage per sample confirming assay validity",
+        "Reproducibility across >=3 independent lots"
+      ],
+      "success_criterion": "Qualitative success: Across >=3 independent production lots, at least one defined downstream exposure condition (for example: 3 freeze-thaw cycles or short contact with selected non-ionic surfactant + device-shear) reproducibly yields (A) a positive Raman oxidized-lipid fingerprint and (B) a positive membrane-permeability dye uptake in capture-positive eluates (spike-in validated), and (C) the same arms show concurrent loss of capture-positive co-localization with particle peaks and loss of detergent/protease-sensitive protected-cargo signals in fraction-level assays. This pattern supports using the chemistry/permeability flags as early stability indicators.",
+      "failure_criterion": "As listed in falsification_criteria.",
+      "falsification_outcome": "If falsified, carbohydrate/epitope-masking or other non-chemical mechanisms likely explain capture-protection loss; deprioritize lipid-chemistry/permeability gating and focus on alternate identity/stability attributes (protected-cargo fingerprint, capture compatibility remediation, or source-cell/process controls).",
+      "dependencies": [
+        "Method development for Raman and permeability assays on low-biomass capture eluates",
+        "Validated spike-in tracer and capture-elution buffers compatible with chemical assays",
+        "Access to targeted oxidized-lipid LC-MS for orthogonal confirmation (material permitting)"
+      ],
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "complexity": "moderate",
+      "human_approval_state": "pending",
+      "execution_status": "proposed"
     }
   ],
   "parked_hypothesis_ids": [],
@@ -18684,6 +18948,42 @@
       ],
       "measurement_concept": "Qualitative pass/fail: captured eluate reduces LPS-induced cytokine readouts and effect is abolished after detergent+protease; spike-in recovery confirms capture fidelity.",
       "human_approved": false
+    },
+    {
+      "attribute_id": "design-signature-run-20261202T000012Z-c0eb348a4485-1",
+      "name": "EV membrane lipid peroxidation (qualitative flag)",
+      "group": "stability_attributes",
+      "role": "exploratory_characterization_candidate",
+      "rationale": "Detects chemical oxidation of membrane lipids that would render luminal cargo unprotected and precede loss of capture-protection.",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "uncertainty": "Moderate: assay adaptation and thresholding are untested for SGL-001.",
+      "source_hypothesis_id": "design-hypothesis-run-20261202T000012Z-c0eb348a4485",
+      "source_hypothesis_ids": [
+        "design-hypothesis-run-20261202T000012Z-c0eb348a4485"
+      ],
+      "measurement_concept": "Inline Raman peroxidation fingerprint (qualitative present/absent).",
+      "human_approved": false
+    },
+    {
+      "attribute_id": "design-signature-run-20261202T000012Z-c0eb348a4485-2",
+      "name": "EV membrane permeability (qualitative flag)",
+      "group": "stability_attributes",
+      "role": "exploratory_characterization_candidate",
+      "rationale": "A direct functional readout indicating loss of membrane integrity that would allow luminal cargo exposure and protease/RNase sensitivity.",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi"
+      ],
+      "uncertainty": "Moderate: dye uptake assays adapted to capture eluates require validation.",
+      "source_hypothesis_id": "design-hypothesis-run-20261202T000012Z-c0eb348a4485",
+      "source_hypothesis_ids": [
+        "design-hypothesis-run-20261202T000012Z-c0eb348a4485"
+      ],
+      "measurement_concept": "Low-biomass permeability dye uptake on intact-capture eluates (qualitative positive/negative).",
+      "human_approved": false
     }
   ],
   "design_gaps": [
@@ -18949,14 +19249,15 @@
       "rationale": "No canonical SGL-001 stability program or verified shelf life exists.",
       "evidence_ids": [],
       "status": "open",
-      "times_explored": 4,
-      "last_explored_at": "2026-11-17T14:35:28.048965Z",
-      "latest_hypothesis_id": "design-hypothesis-run-20261117T143528Z-c38017ef66b8",
+      "times_explored": 5,
+      "last_explored_at": "2026-12-02T00:00:12.862789Z",
+      "latest_hypothesis_id": "design-hypothesis-run-20261202T000012Z-c0eb348a4485",
       "hypothesis_ids": [
         "design-hypothesis-run-20261001T114105Z-e0f3300d4fdd",
         "design-hypothesis-run-20261020T101049Z-139bd5efa636",
         "design-hypothesis-run-20261104T130513Z-578d9e478677",
-        "design-hypothesis-run-20261117T143528Z-c38017ef66b8"
+        "design-hypothesis-run-20261117T143528Z-c38017ef66b8",
+        "design-hypothesis-run-20261202T000012Z-c0eb348a4485"
       ],
       "open_questions": [
         "Which attributes are stability-indicating?"
@@ -19530,7 +19831,14 @@
       "gap_id": "design-gap-intranasal-compatibility",
       "determination": "human_decision_required",
       "created_at": "2026-11-30T17:04:09.176891Z"
+    },
+    {
+      "run_id": "run-20261202T000012Z-c0eb348a4485",
+      "hypothesis_id": "design-hypothesis-run-20261202T000012Z-c0eb348a4485",
+      "gap_id": "design-gap-stability",
+      "determination": "needs_evidence",
+      "created_at": "2026-12-02T00:00:12.862789Z"
     }
   ],
-  "updated_at": "2026-11-30T17:04:09.176891Z"
+  "updated_at": "2026-12-02T00:00:12.862789Z"
 }
