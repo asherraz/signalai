@@ -1,0 +1,174 @@
+{
+  "assumptions": [
+    "Analytical sites can implement harmonized SOPs for fractionation, intact immuno-capture, spike-in detection, and protected-cargo assays.",
+    "Sufficient material from pilot GMP-like lots will be available for split blinded testing and required omics assays.",
+    "Detergent + protease treatment abolishes membrane-protected signals, providing discrimination from non-vesicular co-isolates under the chosen assays."
+  ],
+  "biological_rationale": "MISEV2023 and multiple rodent studies indicate that orthogonal linkage of intact-EV identity (capture-positive, particle co-localization, membrane-protection) to protected cargo improves confidence that observed bioactivity reflects EV-associated material rather than soluble secretome co-isolates. A minimal, blinded, spike-in\u2013controlled fingerprint reduces assay complexity and the risk of premature numeric specifications while providing a reproducibility gate to avoid advancing non-comparable lots into costly bridging work.",
+  "candidate_quality_attributes": [
+    {
+      "attribute_id": "design-signature-run-20261203T051205Z-0916dff9faca-1",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi"
+      ],
+      "group": "manufacturing_fingerprint",
+      "human_approved": false,
+      "measurement_concept": "Qualitative presence/absence of composite fingerprint in capture-positive particle-peak fractions; spike-in recovery required per sample.",
+      "name": "Composite lot-comparability fingerprint (surface-phenotype + protected-cargo)",
+      "rationale": "Qualitative fingerprint combining spike-in-validated intact surface phenotype (multi-epitope capture co-localized with particle peaks and detergent/protease sensitivity) with a focused protected-cargo panel to support blinded comparability decisions without numeric specifications.",
+      "role": "exploratory_characterization_candidate",
+      "source_hypothesis_id": "design-hypothesis-run-20261203T051205Z-0916dff9faca",
+      "source_hypothesis_ids": [
+        "design-hypothesis-run-20261002T111032Z-1b44f84c42fb",
+        "design-hypothesis-run-20261105T131811Z-4cbbb3443d28"
+      ],
+      "uncertainty": "Moderate: assay harmonization and panel selection determine downstream reproducibility; protected-cargo selection is exploratory."
+    }
+  ],
+  "causal_chain": {
+    "edges": [
+      {
+        "competing_explanation": "Apparent surface-marker co-localization could reflect co-eluting non-vesicular particles or assay artifacts rather than membrane-protected EVs.",
+        "edge_id": "e1",
+        "evidence_ids": [
+          "ev-misev2023-quality-framework",
+          "ev-hermann-2023-neonatal-hi"
+        ],
+        "evidence_state": "indirect_support",
+        "missing_experiment": "Blinded per-lot split analysis with spike-in controls and detergent/protease protection to confirm membrane protection and rule out co-isolate explanations.",
+        "model_or_species": null,
+        "relation_type": "inference",
+        "source_node_id": "n1",
+        "target_node_id": "n2",
+        "uncertainty": "Moderate: literature recommends orthogonal linkage; protected cargo identity and which elements will be reproducible remain uncertain."
+      },
+      {
+        "competing_explanation": "A reproducible analytic fingerprint might reflect consistent co-isolation of non-EV cargo or lab harmonization rather than true lot-level biological consistency.",
+        "edge_id": "e2",
+        "evidence_ids": [
+          "ev-misev2023-quality-framework"
+        ],
+        "evidence_state": "indirect_support",
+        "missing_experiment": "Blinded multi-site reproducibility with spike-in controls plus subsequent targeted bridging on passing lots.",
+        "model_or_species": null,
+        "relation_type": "inference",
+        "source_node_id": "n2",
+        "target_node_id": "n3",
+        "uncertainty": "Moderate-to-high: even a reproducible fingerprint may not predict in vivo translation, but it reduces manufacturing uncertainty before bridging studies."
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "n1",
+        "stage": "proposed_therapeutic_relevance",
+        "statement": "If a bounded, capture-positive particle-peak fraction reproducibly shows a multi-epitope intact surface phenotype (capture-positive for canonical EV epitopes) that is detergent/protease-sensitive and co-localizes with particle-count peaks, then that fraction contains membrane-protected intact EVs distinguishable from secretome co-isolates."
+      },
+      {
+        "node_id": "n2",
+        "stage": "proposed_therapeutic_relevance",
+        "statement": "If the same capture-positive particle-peak fractions reproducibly contain a small protected-cargo panel (\u22653 protected miRNAs + \u22651 detergent-sensitive luminal protein) across independent lots, then that composite fingerprint provides an orthogonal, biologically plausible lot-consistency metric."
+      },
+      {
+        "node_id": "n3",
+        "stage": "proposed_therapeutic_relevance",
+        "statement": "If the composite fingerprint can be called reproducibly (binary present/absent) across blinded split lots and \u22652 analytical sites with per-sample spike-in recovery controls, then it can serve as a non-numeric comparability gate to decide which lots advance to bridging/potency studies."
+      }
+    ]
+  },
+  "competing_explanations": [
+    "Concordant fingerprint calls reflect harmonized assay artifacts rather than true lot consistency.",
+    "Protected cargo elements are low-abundance and assay sensitivity, not lot variability, will determine reproducibility."
+  ],
+  "contradicting_evidence_ids": [
+    "ev-driedonks-2022-macaque-biodistribution"
+  ],
+  "dependencies": [
+    "Generate >=3 pilot GMP-like lots and aliquot blinded splits for multi-site testing",
+    "Develop and distribute harmonized SOPs and training to participating analytical sites",
+    "Qualify and standardize an exogenous intact-EV spike-in tracer and ensure reagent/compatibility controls are available at each site"
+  ],
+  "design_question": "Can a blinded, multi-lot, multi-site orthogonal fingerprint restricted to (A) spike-in-validated intact-EV surface-phenotype co-localized with particle peaks (multi-epitope capture), plus (B) a small protected-cargo panel (3 protected miRNAs + \u22651 detergent-sensitive luminal protein) be measured reproducibly (binary pass/fail per lot) across pilot lots and sites so it can serve as a non-numeric lot-comparability gate?",
+  "distinguished_from_hypothesis_ids": [
+    "design-hypothesis-run-20261002T111032Z-1b44f84c42fb",
+    "design-hypothesis-run-20261021T101801Z-9bf777144e03",
+    "design-hypothesis-run-20261105T131811Z-4cbbb3443d28"
+  ],
+  "expected_measurable_effect": "Concordant binary fingerprint calls (present/absent) for each lot across \u22652 analytical sites for \u22652 of 3 pilot lots, with per-sample spike-in recovery confirmed and detergent/protease sensitivity demonstrating membrane protection.",
+  "experiment": {
+    "assay": "Blinded orthogonal workflow at each site: fractionate aliquots to identify particle-peak fractions; perform intact immuno-capture for canonical surface markers and test detergent/protease sensitivity; perform protected-cargo targeted assays (small-RNA panel + targeted proteomics) on capture-positive fractions; measure total protein and compute particle:protein context; report a binary fingerprint-present/fingerprint-absent call per lot plus raw data and spike-in recovery metrics.",
+    "comparator": "Blinded inter-site concordance: per-lot qualitative fingerprint-present vs fingerprint-absent calls across sites. Positive control: characterized small-EV reference material included blinded at each site. Negative control: detergent-disrupted aliquots.",
+    "complexity": "high",
+    "control": "Per-site: (1) spike-in recovery metrics per fraction (must be recovered and detergent/protease-sensitive), (2) blinded positive and negative controls, (3) capture-compatibility buffer checks.",
+    "dependencies": [
+      "Production and blinded aliquoting of >=3 pilot GMP-like lots with cold-chain documentation",
+      "Two or more analytical labs with required orthogonal assay capabilities and harmonized SOPs",
+      "Availability of characterized exogenous intact-EV spike-in tracer and harmonized data-reporting template"
+    ],
+    "evidence_ids": [
+      "ev-misev2023-quality-framework",
+      "ev-hermann-2023-neonatal-hi"
+    ],
+    "execution_status": "proposed",
+    "experiment_id": "design-experiment-run-20261203T051205Z-0916dff9faca",
+    "failure_criterion": "Discordant fingerprint calls across sites for the same lot despite validated spike-in recovery and capture-compatibility controls, or findings showing apparent concordance is driven solely by spike-in signals with absent endogenous fingerprint signals.",
+    "falsification_outcome": "If falsified, the composite fingerprint is not robust enough across sites/lots to serve as a non-numeric comparability gate. The program should avoid using this fingerprint for lot advancement, investigate assay harmonization or alternative attributes (tighten fractionation, protected-cargo panels), or consider secretome-centric strategies.",
+    "human_approval_state": "pending",
+    "hypothesis_tested": "A composite orthogonal fingerprint (capture-positive detergent-sensitive surface phenotype co-localized with particle peaks; protected-cargo panel in capture-positive fractions; and particle:protein context) will be reproducibly observed across \u22653 pilot lots and \u22652 analytical sites under blinded conditions when assays include per-sample exogenous intact-EV spike-in recovery and capture-compatibility checks, enabling a qualitative comparability pass/fail decision.",
+    "primary_readout": "Per-lot concordant qualitative fingerprint call across sites (yes/no) with validated spike-in recovery and capture-compatibility controls. Success defined as concordant calls for >=2 of 3 pilot lots (preferably all 3).",
+    "question": "Can a blinded, multi-lot, multi-site orthogonal fingerprint (spike-in-validated multi-epitope surface-phenotype co-localized with particle peaks + focused protected-cargo panel) be measured reproducibly (binary pass/fail per lot) across pilot lots and analytical sites?",
+    "required_material": [
+      "Split, blinded aliquots from >=3 pilot GMP-like production lots (cold-chain tracked)",
+      "Exogenous characterized intact-EV spike-in tracer (orthogonal species or isotope-labeled) to add to each aliquot pre-shipment",
+      "Harmonized SOPs for fractionation (SEC or iodixanol cushion), particle counting (NTA/TRPS), intact immuno-capture (anti-CD63/CD9/CD81 or TIM4/AnxA5), detergent+protease protection, and protected-cargo targeted assays",
+      "Particle counters (NTA or TRPS) and consumables at each site",
+      "Targeted small-RNA panel reagents and targeted proteomics reagents with spike-in standards at each site",
+      "Capture-compatibility buffer panels and blinded positive/negative controls"
+    ],
+    "secondary_readouts": [
+      "Inter-site concordance rate (percent agreement)",
+      "Spike-in recovery and detergent/protease-sensitivity per site",
+      "Protected-cargo panel qualitative presence/absence concordance across sites",
+      "Per-lot particle:protein context trends"
+    ],
+    "success_criterion": "Qualitative success: In blinded testing of >=3 pilot lots across >=2 analytical sites, each lot yields the same qualitative fingerprint call at all sites (concordant pass or concordant fail) and per-sample spike-in recovery & capture-compatibility checks confirm assay performance. Achieving concordant 'fingerprint reproducible' calls for >=2 lots permits adopting the fingerprint as a qualitative comparability gate."
+  },
+  "explicit_inferences": [
+    "Spike-in recovery per sample is required to interpret negative endogenous calls as true absence of protected EV signal rather than assay failure.",
+    "The fingerprint is intentionally qualitative (pass/fail) to avoid premature numeric release limits while providing a reproducibility gate."
+  ],
+  "falsification_criteria": [
+    "Discordant fingerprint-present/fingerprint-absent calls across analytical sites for the same blinded lot despite validated per-sample spike-in recovery and capture-compatibility controls (falsifies robustness).",
+    "Spike-in recovery is inconsistent or fails, preventing assay-controlled interpretation (methodology failure).",
+    "Protected-cargo panel elements are not reproducibly detected in capture-positive fractions across \u22653 independent lots (falsifies fingerprint conservation)."
+  ],
+  "human_decisions_required": [
+    "Select participating analytical sites and approve harmonized SOPs",
+    "Approve the focused protected-cargo panel (which specific miRNAs and proteins to include) before blinded testing",
+    "Authorize production of >=3 pilot GMP-like lots and blinded split distribution"
+  ],
+  "manufacturability_assessment": "The proposal is intentionally non-numeric and qualitative; no numeric release criteria or process parameters are asserted. If the fingerprint is reproducible, it will be used to gate lots for bridging; subsequent scale-up will require establishing practical sample-splitting and harmonized SOPs but does not commit to release limits at this stage.",
+  "manufacturing_rationale": "Lot-to-lot comparability is a manufacturing blocker for CMC progression. A blinded multi-site qualitative fingerprint (pass/fail) protects against site-specific assay bias and emphasizes method robustness before formalizing numeric limits. Requiring spike-in recovery per sample controls for assay failure and supports go/no-go decisions without committing to numeric release criteria prematurely.",
+  "measurement_strategy": "Blinded split-lot testing across \u22652 analytical sites with harmonized SOPs. Each aliquot receives the same characterized exogenous intact-EV spike-in before split and shipment. Sites report a binary fingerprint-present / fingerprint-absent call per lot plus mandated raw data for audit (particle counts, capture ELISA signals, protected-cargo panel presence/absence, and spike-in recovery).",
+  "novelty_statement": "This hypothesis operationalizes a minimal, blinded, spike-in\u2013controlled composite fingerprint (multi-epitope intact surface phenotype co-localized with particle peaks plus a narrowly focused protected-cargo panel) specifically as a non-numeric, multi-site comparability gate. Novelty: prior program hypotheses proposed orthogonal analytics and protected-cargo linkage, but none required a blinded, multi-lab, per-sample spike-in reproducibility test that explicitly treats the fingerprint as a qualitative pass/fail comparability gate (not a numeric release attribute). This proposal is a discrete, testable gate designed to avoid premature specification while enabling robust lot-advancement decisions.",
+  "primary_domain": "reproducibility",
+  "principal_risks": [
+    "Assay harmonization failure across sites leading to discordant calls.",
+    "Selected protected-cargo panel insufficiently sensitive or not conserved across lots.",
+    "Spike-in tracer does not behave similarly to endogenous material, limiting interpretability."
+  ],
+  "proposed_potency_relationship": "Not asserted. This gate is an orthogonal reproducibility/comparability metric and does not by itself claim potency or clinical effect.",
+  "proposed_product_change_or_attribute": "Adopt a non-numeric lot-comparability fingerprint (qualitative pass/fail) composed of: (1) intact-material, multi-epitope immuno-capture positive signal that co-localizes with particle-count peaks and is detergent/protease-sensitive (surface-phenotype), and (2) a protected-cargo panel (presence of \u22653 protected small-RNAs and \u22651 detergent-sensitive luminal protein) detected in the same capture-positive, particle-peak fractions and lost after membrane disruption. Use concordant blinded detection across analytical sites as a qualitative gate to advance pilot lots into bridging and potency-linkage studies (not a numeric release specification).",
+  "secondary_domains": [
+    "product_identity",
+    "cargo"
+  ],
+  "sequence_within_theme": 5,
+  "supporting_evidence_ids": [
+    "ev-misev2023-quality-framework",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-kodali-2017-status-epilepticus"
+  ],
+  "theme_id": "design-gap-lot-comparability",
+  "title": "Blinded multi-site spike-in\u2013controlled fingerprint reproducibility focused on a minimal protected-cargo + surface-phenotype composite"
+}
