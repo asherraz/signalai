@@ -1,0 +1,139 @@
+{
+  "adversary_objection": "The allowed evidence (MISEV2023) is a consensus guidance that prescribes rigorous, orthogonal characterization and controls but contains no program-specific CMC, analytic validation, manufacturing, stability, or biodistribution data for SGL-001; therefore it does not support advancing SGL-001 into cross\u2011species PK/PD or lot\u2011comparability testing without the missing program data.",
+  "artifact_ids": [
+    "run-20261204T060122Z-b5539003ea6f:01-compact-state.json",
+    "run-20261204T060122Z-b5539003ea6f:02-development-docket.json",
+    "run-20261204T060122Z-b5539003ea6f:03-selected-matter.json",
+    "run-20261204T060122Z-b5539003ea6f:04-reviewer-panel.json",
+    "run-20261204T060122Z-b5539003ea6f:05-analysis.json",
+    "run-20261204T060122Z-b5539003ea6f:06-verification.json",
+    "run-20261204T060122Z-b5539003ea6f:07-adversary.json",
+    "run-20261204T060122Z-b5539003ea6f:08-chair-determination.json"
+  ],
+  "chair_determination": "evidence_gap",
+  "change_scope": "none",
+  "completed_at": "2026-12-04T06:03:32.359281Z",
+  "next_action": "Identify and cite supporting canonical evidence, or request evidence acquisition; withdraw unsupported conclusions and revisit this matter before proposing a state change.",
+  "operational_state_changed": false,
+  "previous_state_preserved": true,
+  "program_id": "SGL-001",
+  "reviewer_conclusions": [
+    {
+      "claim_ids": [
+        "claim-ev-cmc-requirements",
+        "claim-source-cell-scalability"
+      ],
+      "conclusion": "Plausible but not directly evidenced: MISEV2023 provides consensus-quality support that transparent, orthogonal characterization and defined release/assays are required prior to advancing EV formulations. The allowed evidence (MISEV2023) supports these as gating expectations, but does not contain program-specific data demonstrating that SGL-001 has an established MCB/WCB, validated orthogonal intact-EV assays, stability-indicating potency assays, or GMP-like batch reproducibility. Therefore the requirement for those CMC items is supported by guidance, while the program's compliance with them is an evidence gap.",
+      "evidence_gap": "No program-specific CMC data (MCB/WCB, scale-up runs, validation reports, stability/potency across batches) are provided.",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework"
+      ],
+      "limitations": [
+        "Only MISEV2023 is present in allowed evidence; program-specific CMC records (MCB/WCB, batch records, validation reports) are not available in the supplied evidence.",
+        "MISEV is guidance/consensus and does not provide program-specific validated assay data or specific regulatory acceptance criteria."
+      ],
+      "requested_evidence": [
+        "Program MCB/WCB creation records and characterization data; master and working cell bank testing reports",
+        "Reports from GMP-like manufacturing runs (batch records, release testing, stability data)",
+        "Validation reports for orthogonal intact-EV assays (fit-for-purpose: LLOQ, specificity, precision, accuracy)",
+        "Stability-indicating potency assay development and correlation to a relevant in vivo PD endpoint"
+      ],
+      "reviewer_role": "cmc",
+      "search_needed": true,
+      "unsupported": true
+    },
+    {
+      "claim_ids": [
+        "claim-source-cell-scalability"
+      ],
+      "conclusion": "Unsupported (insufficient evidence): The MISEV2023 guidance supports the need for controlled production reporting and reproducible manufacturing, but no evidence in the allowed set documents scalable, reproducible manufacturing or device/formulation compatibility studies for intranasal delivery of intact EVs from this program. Therefore the claim that current materials do not demonstrate scalable, reproducible production is plausible but not directly evidenced by program data in the supplied corpus.",
+      "evidence_gap": "Missing program batch-scale data, process qualification, and device compatibility reports.",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework"
+      ],
+      "limitations": [
+        "Absence of program manufacturing data in the allowed evidence prevents confirmation.",
+        "MISEV guidance flags the issue but does not substitute for program batch or scale-up data."
+      ],
+      "requested_evidence": [
+        "Scale-up/technology transfer reports and process qualification data",
+        "Three GMP-like batch records with release and stability testing",
+        "Device/formulation compatibility and recovery studies (ex vivo and in vivo)"
+      ],
+      "reviewer_role": "manufacturing",
+      "search_needed": true,
+      "unsupported": true
+    },
+    {
+      "claim_ids": [
+        "claim-rodent-cns-delivery",
+        "claim-ev-cmc-requirements"
+      ],
+      "conclusion": "Plausible but not directly evidenced (limited scope): The ISEV/MISEV2023 consensus is clear that orthogonal characterization (to separate EVs from non-vesicular particles), appropriate controls, and transparent reporting are required to reduce misinterpretation of in vivo effects. The allowed evidence supports these gating criteria, but does not include program-specific orthogonal analytics or comparative biodistribution/bridging controls for SGL-001. Thus advancing to cross-species PK/PD without those elements is not supported by the provided evidence.",
+      "evidence_gap": "No included comparative biodistribution or intact-EV orthogonal assay data (rodent vs. large animal) in the allowed evidence to directly test the rodent\u2192large-animal translatability claim.",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework"
+      ],
+      "limitations": [
+        "MISEV2023 is a field-standard guidance document but is not direct experimental data proving lack of translatability for this specific product.",
+        "Other cited experimental studies referenced in the program context are not included in the allowed evidence set, so cross-study inference is limited."
+      ],
+      "requested_evidence": [
+        "Orthogonal intact-EV assay data (e.g., particle/protein/lipid marker panels, electron microscopy, proteomics) on SGL-001 lots",
+        "Rodent and large-animal intranasal biodistribution studies with controls that distinguish intact EV from free label or non-vesicular signal",
+        "Assay validation packages showing LLOQ, specificity, precision for intact-EV detection"
+      ],
+      "reviewer_role": "evidence",
+      "search_needed": true,
+      "unsupported": true
+    }
+  ],
+  "reviewers_convened": [
+    "cmc",
+    "manufacturing",
+    "evidence",
+    "verifier",
+    "adversary",
+    "chair"
+  ],
+  "run_id": "run-20261204T060122Z-b5539003ea6f",
+  "scientific_state_changed": false,
+  "selected_matter": {
+    "advancement_value": "high",
+    "blocking_stage": "manufacturing comparability",
+    "completed_at": "2026-12-04T06:03:32.359281Z",
+    "determination": "evidence_gap",
+    "domain": "cmc_manufacturing",
+    "linked_evidence_ids": [
+      "ev-misev2023-quality-framework"
+    ],
+    "linked_hypothesis_ids": [
+      "hypothesis-sgl001-biodistribution-gate"
+    ],
+    "linked_risk_ids": [
+      "risk-cmc-identity-potency"
+    ],
+    "matter_id": "matter-potency-identity-characterization",
+    "next_action": "Identify and cite supporting canonical evidence, or request evidence acquisition; withdraw unsupported conclusions and revisit this matter before proposing a state change.",
+    "priority": "quality_blocking",
+    "program_id": "SGL-001",
+    "question": "What evidence-linked identity and potency framework is needed before comparing SGL-001 lots or formulations?",
+    "required_reviewer_roles": [
+      "cmc",
+      "manufacturing",
+      "evidence"
+    ],
+    "selected_at": "2026-12-04T06:01:22.849322Z",
+    "status": "completed",
+    "title": "Potency and identity characterization",
+    "why_it_matters": "Without reproducible identity and potency measures, observed biological differences may reflect uncontrolled product variability."
+  },
+  "started_at": "2026-12-04T06:01:22.849322Z",
+  "state_changed": false,
+  "strongest_contradictory_evidence_ids": [],
+  "strongest_supporting_evidence_ids": [
+    "ev-misev2023-quality-framework"
+  ],
+  "what_changed": "The proposed state change was not sufficiently evidence-supported. No scientific, program, or decision state was changed.",
+  "why_selected": "Selected quality_blocking matter with high advancement value. Deterministic ranking favors program-invalidating issues, then real-world stage blockers, product definition, deployment, quality, contradictions, experiment design, and refinement."
+}

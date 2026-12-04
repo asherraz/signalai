@@ -1,0 +1,19 @@
+{
+  "evidence_ids": [
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-misev2023-quality-framework",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-kodali-2017-status-epilepticus",
+    "ev-zhuang-2011-intranasal-exosome"
+  ],
+  "failure_modes": [
+    "Detergent/protease/RNase split fails to fully discriminate membrane-enclosed cargo from non-vesicular complexes because those complexes are intrinsically protease-/RNase-resistant or form capture-protected aggregates (false positive EV calls).",
+    "Spike-in tracer behavior diverges from endogenous material (different surfactant sensitivity, capture efficiency, or labeling artifacts), so spike-in recovery validates workflow recovery but not the biological relevance of endogenous protected signals (false reassurance).",
+    "Assay sensitivity limits (single-vesicle small-RNA or protein detection) cause stochastic detection across lots, producing apparent reproducibility driven by analytical thresholds or bioinformatics aggregation rather than true lot-to-lot biological consistency (irreproducible or assay-driven concordance).",
+    "Capture/elution or microfluidic handling preferentially enriches or fragments non-EV particles (lipoproteins, ribonucleoprotein complexes, aggregated protein) producing particle-peak co-localization that mimics EV-associated cargo (misleading co-occurrence).",
+    "Species- or formulation-dependent translational mismatch: rodent intranasal efficacy and protected-cargo signatures (ev-zhuang-2011-intranasal-exosome; ev-kodali-2017-status-epilepticus; ev-hermann-2023-neonatal-hi) may not predict deliverable, intact EV presence after clinically relevant device/formulation handling in larger species or humans (ev-driedonks-2022-macaque-biodistribution), so the identity gate may be irrelevant to clinical-route stability or in vivo fate.",
+    "Insufficient per-lot material or low particle counts make droplet single-vesicle multi-omic assays technically infeasible or force pooling that destroys the lot-level comparability the gate is intended to measure (manufacturability limitation).",
+    "Blinding or multi-site testing reveals that apparent inter-lot \u201creproducibility\u201d collapses (assay-driven reproducibility), failing the falsification criterion and undermining confidence in the gate for release/comparability decisions."
+  ],
+  "strongest_objection": "The single-vesicle protected-cargo fingerprint may systematically conflate non-membrane, assay-resistant secretome complexes or assay artifacts with bona fide membrane-enclosed EVs, producing apparent per\u2011lot reproducibility that does not reflect intact EV presence \u2014 a risk reinforced by non-human-primate intranasal biodistribution data showing strong nasal retention and negligible brain/CSF signal after intranasal EV dosing (ev-driedonks-2022-macaque-biodistribution). If assay-resistant soluble complexes or capture-bound debris survive detergent/protease splits under the planned conditions, the spike-in control could validate workflow recovery while failing to expose biologically irrelevant protected signals in the test material, so the proposed qualitative gate would misclassify secretome-like lots as \u201cEV-enriched.\u201d"
+}

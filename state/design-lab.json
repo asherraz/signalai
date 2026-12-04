@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "program_id": "SGL-001",
-  "current_design_question": "Can a blinded, multi-lot, multi-site orthogonal fingerprint restricted to (A) spike-in-validated intact-EV surface-phenotype co-localized with particle peaks (multi-epitope capture), plus (B) a small protected-cargo panel (3 protected miRNAs + ≥1 detergent-sensitive luminal protein) be measured reproducibly (binary pass/fail per lot) across pilot lots and sites so it can serve as a non-numeric lot-comparability gate?",
+  "current_design_question": "Can a spike-in–validated, single-vesicle protected-cargo fingerprint (intact immuno-capture of canonical EV surface markers co-localized with particle peaks, single-vesicle protected small-RNA detection, and detergent/protease-sensitive luminal protein co-detection) serve as a qualitative product-identity gate that distinguishes an EV-enriched bounded small-EV fraction from secretome-retaining concentrates after clinically relevant device/formulation handling?",
   "reviewed_hypotheses": [
     {
       "hypothesis_id": "design-hypothesis-run-20260917T100510Z-4fa4f7f74ec7",
@@ -15060,6 +15060,229 @@
       ],
       "theme_id": "design-gap-lot-comparability",
       "sequence_within_theme": 5
+    },
+    {
+      "hypothesis_id": "design-hypothesis-run-20261204T060333Z-5157d170d9c9",
+      "program_id": "SGL-001",
+      "run_id": "run-20261204T060333Z-5157d170d9c9",
+      "created_at": "2026-12-04T06:03:33.714402Z",
+      "title": "Spike-in–controlled single-vesicle protected-cargo identity gate for SGL-001 (product_identity)",
+      "design_question": "Can a spike-in–validated, single-vesicle protected-cargo fingerprint (intact immuno-capture of canonical EV surface markers co-localized with particle peaks, single-vesicle protected small-RNA detection, and detergent/protease-sensitive luminal protein co-detection) serve as a qualitative product-identity gate that distinguishes an EV-enriched bounded small-EV fraction from secretome-retaining concentrates after clinically relevant device/formulation handling?",
+      "primary_domain": "product_identity",
+      "secondary_domains": [
+        "cargo",
+        "fractionation",
+        "manufacturing"
+      ],
+      "selected_gap_id": "design-gap-product-identity",
+      "proposed_product_change_or_attribute": "Adopt a non-numeric, spike-in–validated single-EV identity gate: presence of a reproducible single-vesicle protected-cargo fingerprint (>=3 protected small-RNAs detected within intact, capture-positive single vesicles AND >=1 detergent/protease-sensitive luminal protein co-detected in the same single vesicles, with supporting particle-peak co-localization and spike-in membrane-protection recovery) to classify a bounded small-EV preparation as 'EV-enriched' (pass) versus secretome-like (fail).",
+      "biological_rationale": "MISEV2023 and rodent intranasal activity reports emphasize membrane protection and orthogonal linkage between particle-associated cargo and function. A single-vesicle, spike-in–controlled protected-cargo fingerprint directly tests whether intact, membrane-protected particles carrying conserved cargo exist reproducibly across production lots and survive formulation/device handling; this provides an identity metric that does not assert potency but enables downstream CMC and bridging decisions.",
+      "manufacturing_rationale": "Defining a qualitative, non-numeric identity gate based on single-vesicle protected-cargo reproducibility (with spike-in assay controls) lets manufacturing decide which fractionation/fill/finish/formulation envelopes yield analytically consistent drug-substance lots before investing in costly bridging studies and numeric specifications.",
+      "causal_chain": {
+        "nodes": [
+          {
+            "node_id": "n1",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "If capture-positive particle-peak fractions contain intact vesicles with membrane-protected cargo, then single-vesicle assays will detect a reproducible protected-cargo fingerprint (protected small-RNAs + detergent/protease-sensitive luminal protein) that is consistent across independent production lots."
+          },
+          {
+            "node_id": "n2",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "If the protected-cargo fingerprint is reproducible and spike-in recovery validates assay performance, the bounded fraction can be classified as EV-enriched for product-identity decisions independent of any potency claim."
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "e1",
+            "source_node_id": "n1",
+            "target_node_id": "n2",
+            "evidence_state": "indirect_support",
+            "evidence_ids": [
+              "ev-misev2023-quality-framework",
+              "ev-hermann-2023-neonatal-hi",
+              "ev-kodali-2017-status-epilepticus"
+            ],
+            "relation_type": "inference",
+            "model_or_species": null,
+            "uncertainty": "Moderate: MISEV recommends protected-cargo linkage and rodent studies show activity but do not prove single-vesicle conserved cargo across lots.",
+            "competing_explanation": "Conserved bulk cargo signals could reflect co-isolated soluble complexes rather than being membrane-protected within single vesicles.",
+            "missing_experiment": "Single-vesicle, spike-in–controlled protected-cargo profiling across >=3 independent lots with detergent/protease splits and particle-peak co-localization controls."
+          }
+        ]
+      },
+      "expected_measurable_effect": "A qualitative pass/fail identity decision per lot: 'EV-enriched (pass)' when single-vesicle protected-cargo fingerprint reproducibly observed across lots with spike-in and protection controls; otherwise 'secretome-like (fail)'.",
+      "supporting_evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-zhuang-2011-intranasal-exosome",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "contradicting_evidence_ids": [
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "explicit_inferences": [
+        "Spike-in–validated single-vesicle protected-cargo detection implies intact, membrane-protected particle presence; absence despite validated spike-in implies material is secretome-like for identity purposes.",
+        "A reproducible, non-numeric single-vesicle fingerprint can be used as a comparability/advancement gate without committing to numeric release specifications."
+      ],
+      "assumptions": [
+        "Validated spike-in tracer exists that is distinguishable from endogenous signals and recovers through capture and single-vesicle workflows.",
+        "Single-vesicle small-RNA and protein readouts are sensitive enough for capture-eluate biomass.",
+        "Detergent + protease/RNase treatment abolishes protected signals from membrane-enclosed cargo but not signals from resistant non-vesicular artifacts."
+      ],
+      "competing_explanations": [
+        "Observed protected signals could arise from non-vesicular complexes that bind capture reagents and resist protease/detergent under the specific assay conditions.",
+        "Apparent inter-lot reproducibility could reflect harmonized assay artifacts rather than true biological consistency."
+      ],
+      "manufacturability_assessment": "Requires development of scalable capture-elution compatible with single-vesicle assays and sufficient per-lot yields to support droplet-based single-vesicle small-RNA detection and low-input proteomic confirmation. If proven, this gate is non-numeric and compatible with staged pilot GMP-like runs prior to numeric specification setting.",
+      "measurement_strategy": "Per lot: (A) add exogenous orthogonal spike-in intact-EV tracer pre-fractionation; (B) produce bounded fraction (program-defined); (C) identify particle-peak fractions (NTA/TRPS); (D) intact immuno-capture to isolate particle-peak material; (E) split captured material +/- detergent + protease/RNase; (F) run droplet single-vesicle small-RNA sequencing with UMI to detect protected miRNA species at single-vesicle resolution and quantify per-vesicle co-occurrence; (G) in parallel, perform single-vesicle or low-input luminal protein detection with protease protection control; (H) compute qualitative pass when protected single-vesicle co-occurrence and spike-in membrane-protection recovery are reproducible across >=3 lots.",
+      "candidate_quality_attributes_affected": [
+        "design-signature-run-20261204T060333Z-5157d170d9c9-1"
+      ],
+      "proposed_potency_relationship": "No potency or efficacy is asserted. This identity attribute is explicitly non-potency; it only supports later potency linkage experiments if the identity gate passes.",
+      "principal_risks": [
+        "Assay sensitivity and spike-in design may fail, leaving the identity gate unvalidated.",
+        "False positives from non-vesicular complexes that resist protease/detergent could misclassify secretome as EV-enriched.",
+        "Scale and yield constraints may make single-vesicle assays impractical for routine lot gating."
+      ],
+      "falsification_criteria": [
+        "Validated spike-in recovery in capture-positive single-vesicles is observed but endogenous protected small-RNAs and protease-sensitive luminal proteins are not reproducibly co-detected in intact single vesicles across >=3 independent production lots (qualitative non-reproducible), OR",
+        "Protected signals detected in bounded fractions are not abolished by detergent + protease/RNase, indicating non-membrane association, OR",
+        "Apparent fingerprint reproducibility is lost under blinded split-lot multi-site testing indicating assay-driven concordance rather than true lot-level biological consistency."
+      ],
+      "minimum_discriminating_experiment": {
+        "experiment_id": "design-experiment-run-20261204T060333Z-5157d170d9c9",
+        "question": "Does a spike-in–validated single-vesicle protected-cargo fingerprint (>=3 protected small-RNAs + >=1 detergent/protease-sensitive luminal protein co-detected within the same single vesicles) reproducibly occur in capture-positive particle-peak fractions from bounded small-EV preparations and is it absent or detergent-insensitive in matched secretome-retaining concentrates across >=3 independent lots?",
+        "hypothesis_tested": "A conserved, membrane-protected single-vesicle multi-omic fingerprint (protected small-RNAs + detergent-sensitive luminal proteins within intact, capture-positive single vesicles) is reproducibly detected across independent bounded small-EV lots and not present (or is detergent-insensitive) in secretome-retaining concentrates; spike-in tracer recovers as membrane-protected to validate assay performance.",
+        "required_material": [
+          ">=3 independent conditioned-medium production lots (same source-cell bank/passage range) processed identically into bounded small-EV fraction and concentrated conditioned medium (secretome control)",
+          "Exogenous characterized intact-EV spike-in tracer (orthogonal species or isotope-labeled) for per-sample recovery control",
+          "Immuno-capture reagents for intact EV surface markers (anti-CD63/CD9/CD81 or TIM4/AnxA5) adapted for microfluidic/droplet single-vesicle capture",
+          "Particle counter (NTA or TRPS) and fractionation materials (iodixanol or SEC) to identify particle peaks",
+          "Droplet single-vesicle small-RNA library prep reagents with UMI enabling per-vesicle detection and downstream sequencing capability",
+          "Single-vesicle-compatible luminal-protein detection method (proximity assay or microfluidic PRM) and protease protection reagents (proteinase K) plus RNase and mild detergent (Triton X-100)",
+          "TBARS and targeted oxidized-phospholipid LC-MS (optional, if material permits) for orthogonal chemistry confirmation",
+          "Buffers, blocking reagents, and capture-compatibility control reagents"
+        ],
+        "comparator": "Per lot paired comparison: (A) bounded small-EV fraction (test) vs (B) concentrated conditioned medium (secretome control), each spiked identically; include detergent+protease-treated splits and buffer-only negatives; include characterized small-EV positive control.",
+        "control": "Positive control: characterized small-EV preparation processed in parallel; Negative controls: buffer-only and detergent-disrupted captured vesicles; per-sample spike-in recovery required to validate capture and single-vesicle workflows.",
+        "assay": "Integrated single-vesicle workflow: intact capture of particle-peak fractions -> split +/- detergent+protease/RNase -> droplet single-vesicle small-RNA sequencing (UMI) to identify protected miRNAs per single vesicle -> parallel single-vesicle-compatible luminal protein detection with protease protection check -> data integration to call protected-cargo co-occurrence per-vesicle and per-lot.",
+        "primary_readout": "Binary qualitative outcome per lot: protected single-vesicle fingerprint reproducible across >=3 lots (yes/no). Supportive readouts: spike-in recovery in single-vesicles (yes), loss of protected signals after detergent+protease (yes), absence or detergent-insensitive signals in secretome controls (yes).",
+        "secondary_readouts": [
+          "Per-lot particle:protein ratio for bounded fractions vs secretome controls",
+          "Inter-lot qualitative similarity/clustering of single-vesicle small-RNA profiles",
+          "Orthogonal chemistry confirmation (TBARS/oxidized-lipid LC-MS) if material allows"
+        ],
+        "success_criterion": "Qualitative success: Across >=3 independent production lots, capture-positive single-vesicle analyses reproducibly detect a common set of protected small-RNAs co-occurring with >=1 detergent/protease-sensitive luminal protein within intact single vesicles; spike-in tracer is recovered in captured single vesicles and loses signal after detergent+protease; matched secretome controls do not show protected single-vesicle co-occurrence. If met, the identity gate is supported; if not, the hypothesis is falsified.",
+        "failure_criterion": "Validated spike-in recovery but protected single-vesicle co-occurrence is not reproducible across >=3 independent lots, OR protected signals persist after detergent+protease (non-membrane association), OR protected signals are equally present in secretome controls.",
+        "falsification_outcome": "If falsified, treat bounded preparations as analytically indistinguishable from secretome with respect to single-vesicle protected cargo; deprioritize EV-enriched drug-substance path for intranasal SGL-001 until alternative fractionation, source-cell control, or compatibility approaches are developed.",
+        "dependencies": [
+          "Availability of sensitive single-vesicle small-RNA and protein detection platforms and validated spike-in tracer",
+          "Sufficient per-lot yield to support single-vesicle assays",
+          "Capture-elution methods compatible with droplet/single-vesicle workflows"
+        ],
+        "evidence_ids": [
+          "ev-misev2023-quality-framework",
+          "ev-hermann-2023-neonatal-hi",
+          "ev-kodali-2017-status-epilepticus",
+          "ev-zhuang-2011-intranasal-exosome",
+          "ev-driedonks-2022-macaque-biodistribution"
+        ],
+        "complexity": "high",
+        "human_approval_state": "pending",
+        "execution_status": "proposed"
+      },
+      "dependencies": [
+        "Assay development resource for droplet single-vesicle small-RNA sequencing and single-vesicle-compatible protein detection",
+        "Pilot-scale bounded fraction production runs to supply sufficient material for method development and >=3-lot reproducibility testing",
+        "Selection and QC of an orthogonal exogenous intact-EV spike-in tracer"
+      ],
+      "human_decisions_required": [
+        "Approve allocation of analytical development resources for single-vesicle assay adaptation and pilot lot generation",
+        "Decide whether to adopt the resulting composite identity gate as a qualitative comparability criterion if successfully demonstrated"
+      ],
+      "reviewer_findings": [
+        {
+          "role": "evidence_verifier",
+          "conclusion": "Partially supported. The proposal’s rationale and need for orthogonal, protected-cargo controls are supported by consensus guidance and rodent intranasal efficacy reports, but key experimental and translational assumptions (single-vesicle assay sensitivity, validated spike-in tracer performance, and intranasal delivery generalizability to larger species/clinical settings) lack direct canonical support and are explicitly contradicted by non-human-primate biodistribution data. Development risks and scalability concerns remain unresolved.",
+          "supported": false,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "evidence_gap": "No canonical evidence demonstrates (1) feasibility and sensitivity of droplet single-vesicle small-RNA sequencing and single-vesicle-compatible luminal-protein detection for low-input, capture-eluate material; (2) existence and per-sample performance of an orthogonal intact-EV spike-in tracer that reliably recovers through capture and single-vesicle workflows; and (3) that detergent+protease/RNase splits reliably distinguish membrane-protected cargo from resistant non-vesicular artifacts at single-vesicle resolution. These are required to validate the proposed identity gate but are not supported by the supplied canonical evidence.",
+          "concerns": [
+            "Assay feasibility: canonical evidence does not show that droplet single-vesicle small-RNA sequencing plus single-vesicle protein co-detection is sensitive/reproducible for bounded fractions or low-yield lots (high development risk).",
+            "Spike-in tracer: no canonical support that an orthogonal intact-EV spike-in exists or will recover through capture+single-vesicle workflows; without this, assay validation and per-sample control are unproven.",
+            "Non-vesicular artifacts: MISEV2023 warns that soluble/non-vesicular complexes and co-isolated artifacts can confound protected-cargo interpretations; the proposal’s detergent/protease controls are appropriate but unvalidated at single-vesicle scale (risk of false positives).",
+            "Translational generalizability: rodent intranasal efficacy (ev-hermann-2023, ev-kodali-2017, ev-zhuang-2011) is species- and formulation-specific and does not guarantee intact-EV delivery in larger species; ev-driedonks-2022 shows intranasal EVs were not detected in macaque brain/CSF and were retained in nasal lavage, which contradicts the implicit assumption that intranasal delivery will robustly transport EVs to the brain across species.",
+            "Manufacturability and yield: single-vesicle assays require sufficient per-lot biomass and capture-elution compatible with droplet workflows; canonical guidance (MISEV2023) highlights characterization and reporting challenges but does not provide evidence that proposed workflows are scalable or routine for lot gating."
+          ]
+        },
+        {
+          "role": "cmc_manufacturing",
+          "conclusion": "The proposed spike-in–controlled single‑vesicle protected‑cargo identity gate is conceptually aligned with current EV characterization guidance (MISEV2023) and rodent demonstrations of intranasal EV activity, but it carries high technical and manufacturing risk. Critical gaps remain in assay sensitivity, spike‑in tracer validation, scalable capture/elution workflows, and per‑lot yield to support droplet single‑vesicle multi‑omics; these make routine lot gating and comparability implementation unlikely without substantial analytical and process development. A staged investment in assay validation and pilot lot production is required before adopting this as a qualitative manufacturing gate.",
+          "supported": false,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "evidence_gap": "Key technical enablers are missing or unvalidated for manufacturing application: (1) a characterized, orthogonal intact‑EV spike‑in tracer that reliably co‑recovers through capture and single‑vesicle workflows; (2) demonstrated sensitivity, accuracy, and reproducibility of droplet single‑vesicle small‑RNA and single‑vesicle protein detection at the low biomasses expected per lot; (3) a scalable, spike‑in–compatible capture–elution process that preserves membrane integrity and is compatible with downstream droplet workflows; (4) pilot lot data showing sufficient per‑lot yield and inter‑lot reproducibility across >=3 lots; (5) evidence that detergent/protease splits cleanly distinguish membrane‑protected cargo from non‑vesicular artifacts rather than assay‑resistant complexes; (6) translational relevance of intranasal EV material given limited NHP biodistribution (ev-driedonks-2022-macaque-biodistribution).",
+          "concerns": [
+            "Manufacturability: Capture–elution methods compatible with single‑vesicle droplet workflows are not established at scale; developing a gentle, scalable elution that preserves intact vesicles and spike‑in recovery will require significant process development and may constrain fractionation choices (e.g., SEC vs density gradients).",
+            "Process sensitivity and robustness: Droplet single‑vesicle small‑RNA sequencing and low‑input single‑vesicle protein detection are high‑sensitivity, high‑complexity assays. Their limits of detection, false‑positive rates, and inter‑run/inter‑operator variability are unproven for manufacturing lot gating; failure to validate sensitivity would invalidate the gate.",
+            "Measurement feasibility: The proposal depends on a validated orthogonal intact‑EV spike‑in tracer that behaves like product EVs through fractionation, capture, and droplet assays. Designing and qualifying such a tracer (species/isotope‑labeled or distinct surface markers) is nontrivial and currently unproven in provided evidence.",
+            "Lot comparability: Reproducible detection of a qualitative single‑vesicle fingerprint across >=3 independent production lots requires both assay reproducibility and sufficient per‑lot biomass. Without pilot‑scale lot data, risk of false negatives (insufficient material) or false equivalence (assay artifact driving apparent concordance) is high, per MISEV2023 concerns about reporting and controls (ev-misev2023-quality-framework).",
+            "Stability and process sensitivity to handling: The identity gate must be robust to clinically relevant device/formulation handling and storage. No stability or handling data are provided to show protected cargo signals persist after fill/finish, formulation, or device administration; rodent intranasal efficacy reports are formulation‑specific (ev-zhuang-2011-intranasal-exosome, ev-kodali-2017-status-epilepticus, ev-hermann-2023-neonatal-hi) and do not establish analytic stability.",
+            "Scale‑up risk: Sufficient yield per lot to support droplet single‑vesicle sequencing and orthogonal proteomic confirmation may not scale linearly from research to pilot/GMP production. If yields are low, the assay is impractical for routine lot gating and will necessitate large‑scale production or pooling, complicating comparability.",
+            "Quality‑attribute relevance: The proposed attribute is explicitly non‑potency and intended as an identity gate. However, its biological relevance to clinical delivery or efficacy is indirect; non‑human primate biodistribution data show limited intranasal brain uptake (ev-driedonks-2022-macaque-biodistribution), raising concern that an analytically defined ‘EV‑enriched’ gate may not correlate with in‑vivo performance or regulatory acceptance.",
+            "Potential for misclassification: Non‑vesicular complexes (protein/RNA aggregates, lipoproteins, or detergent‑resistant assemblies) could resist protease/detergent under chosen assay conditions and produce false positives, as noted in MISEV2023; rigorous detergent/protease controls and orthogonal chemistry confirmation are required but not yet demonstrated."
+          ]
+        },
+        {
+          "role": "mechanism",
+          "conclusion": "The proposed spike-in–controlled single‑vesicle protected‑cargo fingerprint is a plausible and useful identity‑gate experiment that directly targets a key MISEV2023 recommendation (linking particle identity to membrane‑protected cargo) and would help discriminate intact EVs from secretome contaminants. However, substantial practical and interpretive risks remain: assay sensitivity and spike‑in validation are unproven; detergent/protease splits may not definitively distinguish membrane‑enclosed cargo from non‑vesicular, detergent‑resistant complexes; and negative biodistribution evidence in a primate model warns that intranasal delivery and relevance to downstream function remain uncertain. If these risks are mitigated (validated spike‑in recovery, orthogonal protection controls, blinded multi‑lot/multi‑site testing, and adequate per‑lot yield), the experiment should discriminate the main competing explanations and serve as a non‑numeric identity gate. The outcome should not be interpreted as evidence of potency or clinical efficacy.",
+          "supported": true,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "evidence_gap": "Key evidence gaps: (1) validation that the proposed single‑vesicle small‑RNA and protein assays reach the required sensitivity and specificity on low‑input capture eluates (spike‑in performance data are missing); (2) orthogonal demonstration that detergent+protease/RNase conditions used will reliably destroy membrane‑protected cargo but not produce artifactual loss of bona fide non‑membrane complexes (controls of known non‑vesicular resistant complexes are not described); (3) translational relevance of intranasal EV presence/identity to delivery and function in larger species—nonhuman primate biodistribution data show strong nasal retention and negligible brain uptake, raising uncertainty about downstream therapeutic linkage.",
+          "concerns": [
+            "Assay sensitivity and spike‑in design: the plan assumes single‑vesicle small‑RNA and protein readouts are sensitive on capture eluates and that an orthogonal intact‑EV spike‑in will behave comparably to endogenous EVs. Without empirical spike‑in recovery data, a negative endogenous result could reflect assay failure rather than absence of protected vesicles (ev‑misev2023-quality-framework).",
+            "Protease/detergent interpretation: detergent+protease/RNase splits are necessary but not sufficient to prove membrane protection. Some non‑vesicular ribonucleoprotein or lipoprotein complexes can resist mild conditions or be co‑captured and give false positives; conversely, harsh conditions can destroy true vesicles or their cargo and give false negatives. Controls with characterized non‑vesicular complexes and titration of conditions are required (ev‑misev2023-quality-framework).",
+            "Capture bias and marker selection: immuno‑capture for canonical markers (CD63/CD9/CD81/TIM4) will enrich marker‑positive subpopulations and may miss marker‑negative but bona fide EVs or enrich non‑EV entities that bind capture reagents. This can confound per‑lot comparisons if capture efficiency varies across lots or formats (ev‑misev2023-quality-framework).",
+            "Comparators and artifacts: detecting protected signals in both bounded fraction and secretome concentrates, or detecting detergent‑insensitive signals, would indicate the method does not discriminate EV vs secretome. The planned controls must include characterized positive EV standards and known secretome components processed identically (ev‑hermann-2023-neonatal-hi; ev‑kodali-2017-status-epilepticus).",
+            "Reproducibility and assay‑driven concordance: apparent inter‑lot reproducibility could reflect harmonized assay artifacts rather than true biological consistency. Blinded split‑lot, multi‑site replication or orthogonal readouts (chemistry, particle:protein ratios) should be included to avoid false confidence (ev‑misev2023-quality-framework).",
+            "Translational linkage limitation: even if a reproducible protected‑cargo fingerprint is demonstrated, that result addresses product identity only and does not establish that intranasally administered EVs reach target brain tissue or mediate therapeutic effects. Nonhuman primate biodistribution that shows nasal retention and negligible brain uptake indicates an important translational uncertainty that must be addressed before claiming functional relevance for intranasal SGL‑001 (ev‑driedonks-2022-macaque-biodistribution).",
+            "Material/yield constraints: droplet single‑vesicle multi‑omic assays require sufficient per‑lot material and compatible capture‑elution chemistry. If bounded fraction yields are low, routine gating using this approach may be impractical without process changes (ev‑misev2023-quality-framework)."
+          ]
+        }
+      ],
+      "adversary_objection": "The single-vesicle protected-cargo fingerprint may systematically conflate non-membrane, assay-resistant secretome complexes or assay artifacts with bona fide membrane-enclosed EVs, producing apparent per‑lot reproducibility that does not reflect intact EV presence — a risk reinforced by non-human-primate intranasal biodistribution data showing strong nasal retention and negligible brain/CSF signal after intranasal EV dosing (ev-driedonks-2022-macaque-biodistribution). If assay-resistant soluble complexes or capture-bound debris survive detergent/protease splits under the planned conditions, the spike-in control could validate workflow recovery while failing to expose biologically irrelevant protected signals in the test material, so the proposed qualitative gate would misclassify secretome-like lots as “EV-enriched.”",
+      "chair_rationale": "The concept is scientifically plausible but critical gaps block practical adoption: no validated orthogonal intact‑EV spike‑in, unproven sensitivity/reproducibility of droplet single‑vesicle RNA/protein assays on low‑input capture eluates, and no scalable capture–elution workflow or evidence of sufficient per‑lot yield. Nonhuman‑primate biodistribution also raises translational uncertainty. Recommend targeted manufacturability and analytical development (pilot lots, spike‑in validation, capture/elution scale‑up, blinded multi‑site reproducibility) before advancing to formal testing or adoption.",
+      "determination": "needs_evidence",
+      "status": "reviewed",
+      "promotion_human_approved": false,
+      "novelty_statement": "This hypothesis is novel because it proposes a spike-in–controlled, single-vesicle multi-omic protected-cargo fingerprint (protected small-RNAs co-occurring with detergent/protease-sensitive luminal proteins within the same intact single vesicles) as a non-numeric product-identity gate. Prior SGL-001 hypotheses explored orthogonal fraction-level capture, spike-in controls, protected-cargo panels, and in vivo→ex vivo bridges; none defined a blinded, per-lot single-vesicle protected-cargo fingerprint (with droplet single-vesicle RNA plus single-vesicle protein co-detection) specifically as a qualitative product-identity gate independent of potency.",
+      "distinguished_from_hypothesis_ids": [
+        "design-hypothesis-run-20260917T100510Z-4fa4f7f74ec7",
+        "design-hypothesis-run-20261003T102853Z-f8902093f291",
+        "design-hypothesis-run-20261022T101836Z-a8c838a819c7",
+        "design-hypothesis-run-20261106T130110Z-baf79cd2fea3",
+        "design-hypothesis-run-20261119T143035Z-a5d0f0f9e892"
+      ],
+      "theme_id": "design-gap-product-identity",
+      "sequence_within_theme": 6
     }
   ],
   "proposed_experiments": [
@@ -17837,6 +18060,48 @@
       "complexity": "high",
       "human_approval_state": "pending",
       "execution_status": "proposed"
+    },
+    {
+      "experiment_id": "design-experiment-run-20261204T060333Z-5157d170d9c9",
+      "question": "Does a spike-in–validated single-vesicle protected-cargo fingerprint (>=3 protected small-RNAs + >=1 detergent/protease-sensitive luminal protein co-detected within the same single vesicles) reproducibly occur in capture-positive particle-peak fractions from bounded small-EV preparations and is it absent or detergent-insensitive in matched secretome-retaining concentrates across >=3 independent lots?",
+      "hypothesis_tested": "A conserved, membrane-protected single-vesicle multi-omic fingerprint (protected small-RNAs + detergent-sensitive luminal proteins within intact, capture-positive single vesicles) is reproducibly detected across independent bounded small-EV lots and not present (or is detergent-insensitive) in secretome-retaining concentrates; spike-in tracer recovers as membrane-protected to validate assay performance.",
+      "required_material": [
+        ">=3 independent conditioned-medium production lots (same source-cell bank/passage range) processed identically into bounded small-EV fraction and concentrated conditioned medium (secretome control)",
+        "Exogenous characterized intact-EV spike-in tracer (orthogonal species or isotope-labeled) for per-sample recovery control",
+        "Immuno-capture reagents for intact EV surface markers (anti-CD63/CD9/CD81 or TIM4/AnxA5) adapted for microfluidic/droplet single-vesicle capture",
+        "Particle counter (NTA or TRPS) and fractionation materials (iodixanol or SEC) to identify particle peaks",
+        "Droplet single-vesicle small-RNA library prep reagents with UMI enabling per-vesicle detection and downstream sequencing capability",
+        "Single-vesicle-compatible luminal-protein detection method (proximity assay or microfluidic PRM) and protease protection reagents (proteinase K) plus RNase and mild detergent (Triton X-100)",
+        "TBARS and targeted oxidized-phospholipid LC-MS (optional, if material permits) for orthogonal chemistry confirmation",
+        "Buffers, blocking reagents, and capture-compatibility control reagents"
+      ],
+      "comparator": "Per lot paired comparison: (A) bounded small-EV fraction (test) vs (B) concentrated conditioned medium (secretome control), each spiked identically; include detergent+protease-treated splits and buffer-only negatives; include characterized small-EV positive control.",
+      "control": "Positive control: characterized small-EV preparation processed in parallel; Negative controls: buffer-only and detergent-disrupted captured vesicles; per-sample spike-in recovery required to validate capture and single-vesicle workflows.",
+      "assay": "Integrated single-vesicle workflow: intact capture of particle-peak fractions -> split +/- detergent+protease/RNase -> droplet single-vesicle small-RNA sequencing (UMI) to identify protected miRNAs per single vesicle -> parallel single-vesicle-compatible luminal protein detection with protease protection check -> data integration to call protected-cargo co-occurrence per-vesicle and per-lot.",
+      "primary_readout": "Binary qualitative outcome per lot: protected single-vesicle fingerprint reproducible across >=3 lots (yes/no). Supportive readouts: spike-in recovery in single-vesicles (yes), loss of protected signals after detergent+protease (yes), absence or detergent-insensitive signals in secretome controls (yes).",
+      "secondary_readouts": [
+        "Per-lot particle:protein ratio for bounded fractions vs secretome controls",
+        "Inter-lot qualitative similarity/clustering of single-vesicle small-RNA profiles",
+        "Orthogonal chemistry confirmation (TBARS/oxidized-lipid LC-MS) if material allows"
+      ],
+      "success_criterion": "Qualitative success: Across >=3 independent production lots, capture-positive single-vesicle analyses reproducibly detect a common set of protected small-RNAs co-occurring with >=1 detergent/protease-sensitive luminal protein within intact single vesicles; spike-in tracer is recovered in captured single vesicles and loses signal after detergent+protease; matched secretome controls do not show protected single-vesicle co-occurrence. If met, the identity gate is supported; if not, the hypothesis is falsified.",
+      "failure_criterion": "Validated spike-in recovery but protected single-vesicle co-occurrence is not reproducible across >=3 independent lots, OR protected signals persist after detergent+protease (non-membrane association), OR protected signals are equally present in secretome controls.",
+      "falsification_outcome": "If falsified, treat bounded preparations as analytically indistinguishable from secretome with respect to single-vesicle protected cargo; deprioritize EV-enriched drug-substance path for intranasal SGL-001 until alternative fractionation, source-cell control, or compatibility approaches are developed.",
+      "dependencies": [
+        "Availability of sensitive single-vesicle small-RNA and protein detection platforms and validated spike-in tracer",
+        "Sufficient per-lot yield to support single-vesicle assays",
+        "Capture-elution methods compatible with droplet/single-vesicle workflows"
+      ],
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-zhuang-2011-intranasal-exosome",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "complexity": "high",
+      "human_approval_state": "pending",
+      "execution_status": "proposed"
     }
   ],
   "parked_hypothesis_ids": [],
@@ -19273,6 +19538,24 @@
       ],
       "measurement_concept": "Qualitative presence/absence of composite fingerprint in capture-positive particle-peak fractions; spike-in recovery required per sample.",
       "human_approved": false
+    },
+    {
+      "attribute_id": "design-signature-run-20261204T060333Z-5157d170d9c9-1",
+      "name": "Single-vesicle protected-cargo fingerprint (qualitative)",
+      "group": "cargo_profile",
+      "role": "exploratory_characterization_candidate",
+      "rationale": "Directly tests membrane-protected cargo at single-vesicle resolution and controls for assay recovery using an orthogonal spike-in; intended as a non-numeric identity gate (pass/fail) rather than a potency or release specification.",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi"
+      ],
+      "uncertainty": "High: method sensitivity and inter-lot reproducibility are unproven; assay development required.",
+      "source_hypothesis_id": "design-hypothesis-run-20261204T060333Z-5157d170d9c9",
+      "source_hypothesis_ids": [
+        "design-hypothesis-run-20261204T060333Z-5157d170d9c9"
+      ],
+      "measurement_concept": "Qualitative single-vesicle protected-cargo presence (spike-in validated)",
+      "human_approved": false
     }
   ],
   "design_gaps": [
@@ -19290,15 +19573,16 @@
       "rationale": "Canonical Manufacturing records exact drug-substance identity and fractionation as unresolved.",
       "evidence_ids": [],
       "status": "open",
-      "times_explored": 5,
-      "last_explored_at": "2026-11-19T14:30:35.718236Z",
-      "latest_hypothesis_id": "design-hypothesis-run-20261119T143035Z-a5d0f0f9e892",
+      "times_explored": 6,
+      "last_explored_at": "2026-12-04T06:03:33.714402Z",
+      "latest_hypothesis_id": "design-hypothesis-run-20261204T060333Z-5157d170d9c9",
       "hypothesis_ids": [
         "design-hypothesis-run-20260917T100510Z-4fa4f7f74ec7",
         "design-hypothesis-run-20261003T102853Z-f8902093f291",
         "design-hypothesis-run-20261022T101836Z-a8c838a819c7",
         "design-hypothesis-run-20261106T130110Z-baf79cd2fea3",
-        "design-hypothesis-run-20261119T143035Z-a5d0f0f9e892"
+        "design-hypothesis-run-20261119T143035Z-a5d0f0f9e892",
+        "design-hypothesis-run-20261204T060333Z-5157d170d9c9"
       ],
       "open_questions": [
         "What defines the product independently of an efficacy claim?"
@@ -20135,7 +20419,14 @@
       "gap_id": "design-gap-lot-comparability",
       "determination": "needs_evidence",
       "created_at": "2026-12-03T05:12:05.042345Z"
+    },
+    {
+      "run_id": "run-20261204T060333Z-5157d170d9c9",
+      "hypothesis_id": "design-hypothesis-run-20261204T060333Z-5157d170d9c9",
+      "gap_id": "design-gap-product-identity",
+      "determination": "needs_evidence",
+      "created_at": "2026-12-04T06:03:33.714402Z"
     }
   ],
-  "updated_at": "2026-12-03T05:12:05.042345Z"
+  "updated_at": "2026-12-04T06:03:33.714402Z"
 }
