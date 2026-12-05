@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "program_id": "SGL-001",
-  "current_design_question": "Can a spike-in–validated, single-vesicle protected-cargo fingerprint (intact immuno-capture of canonical EV surface markers co-localized with particle peaks, single-vesicle protected small-RNA detection, and detergent/protease-sensitive luminal protein co-detection) serve as a qualitative product-identity gate that distinguishes an EV-enriched bounded small-EV fraction from secretome-retaining concentrates after clinically relevant device/formulation handling?",
+  "current_design_question": "Which matched fraction comparison (bounded small-EV fraction versus concentrated secretome-retaining concentrate), with spike-in-protected recovery and detergent/protease protection controls after device/formulation/mucin exposure, can reliably discriminate EV-associated, membrane-protected neuroinflammation-modulating activity from non-EV secretome contributions?",
   "reviewed_hypotheses": [
     {
       "hypothesis_id": "design-hypothesis-run-20260917T100510Z-4fa4f7f74ec7",
@@ -15283,6 +15283,248 @@
       ],
       "theme_id": "design-gap-product-identity",
       "sequence_within_theme": 6
+    },
+    {
+      "hypothesis_id": "design-hypothesis-run-20261205T142855Z-a7e7d1b46d42",
+      "program_id": "SGL-001",
+      "run_id": "run-20261205T142855Z-a7e7d1b46d42",
+      "created_at": "2026-12-05T14:28:55.962536Z",
+      "title": "Discriminate EV-associated vs non-EV bioactivity by spike-in–controlled protected-fraction functional assay (device/formulation–relevant)",
+      "design_question": "Which matched fraction comparison (bounded small-EV fraction versus concentrated secretome-retaining concentrate), with spike-in-protected recovery and detergent/protease protection controls after device/formulation/mucin exposure, can reliably discriminate EV-associated, membrane-protected neuroinflammation-modulating activity from non-EV secretome contributions?",
+      "primary_domain": "fractionation",
+      "secondary_domains": [
+        "product_identity",
+        "potency",
+        "manufacturing",
+        "mechanism",
+        "stability",
+        "delivery"
+      ],
+      "selected_gap_id": "design-gap-ev-non-ev-composition",
+      "proposed_product_change_or_attribute": "Adopt a pass/fail protected-fraction identity+potency gate defined by: (A) per-sample recovery of an exogenous intact-EV spike-in that co-localizes with particle-count peaks and is lost after detergent + protease/RNase (validating membrane protection and assay performance), and (B) endogenous capture-positive particle-peak fractions that contain a membrane-protected in vitro neuroinflammation-modulating activity that is abolished by detergent + protease. Materials that pass are treated as 'EV-enriched (pass)'; those that fail are treated as 'secretome-like (fail)'.",
+      "biological_rationale": "Rodent intranasal studies report functional effects but do not establish whether activity is EV-associated. MISEV2023 highlights the need for orthogonal intact-EV analytics and spike-in controls to distinguish membrane-protected EV cargo from soluble co-isolates. Using a spike-in control and detergent/protease protection plus fraction-level functional readout will directly test whether the bioactivity co-fractionates with membrane-protected particles.",
+      "manufacturing_rationale": "A qualitative pass/fail identity+potency gate (non-numeric) enables upstream process and formulation choices to be assessed for preservation of intact-EV attributes (identity and protected bioactivity) and prevents advancing process-damaged lots into costly bridging studies.",
+      "causal_chain": {
+        "nodes": [
+          {
+            "node_id": "n1",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "A bounded, capture-positive particle fraction that co-localizes capture signal with particle-count peaks and shows detergent/protease-sensitive captured signal indicates membrane-protected intact EVs distinct from secretome co-isolates."
+          },
+          {
+            "node_id": "n2",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "If an EV-associated, membrane-protected fraction carries the neuroinflammation-modulating activity, then that activity will co-fractionate with particle peaks, be abolished by detergent + protease/RNase, and be absent or detergent-insensitive in secretome-retaining fractions."
+          },
+          {
+            "node_id": "n3",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "If the protected-fraction pattern is reproducible across independent lots and after device/formulation exposure, this composite readout can be used as a qualitative gate to advance lots for CMC comparability and short-interval bridging studies."
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "e1",
+            "source_node_id": "n1",
+            "target_node_id": "n2",
+            "evidence_state": "indirect_support",
+            "evidence_ids": [
+              "ev-misev2023-quality-framework",
+              "ev-hermann-2023-neonatal-hi",
+              "ev-kodali-2017-status-epilepticus"
+            ],
+            "relation_type": "inference",
+            "model_or_species": null,
+            "uncertainty": "Moderate: existing rodent functional data and MISEV guidance support the rationale but do not demonstrate protected-cargo linkage in this program; spike-in controls are required.",
+            "competing_explanation": "Observed bioactivity could result from soluble co-isolates that co-fractionate with particles rather than EV-associated cargo.",
+            "missing_experiment": "Fraction-level spike-in-controlled protection and functional co-fractionation with detergent/protease controls."
+          },
+          {
+            "edge_id": "e2",
+            "source_node_id": "n2",
+            "target_node_id": "n3",
+            "evidence_state": "indirect_support",
+            "evidence_ids": [
+              "ev-driedonks-2022-macaque-biodistribution"
+            ],
+            "relation_type": "inference",
+            "model_or_species": "non-human primate context",
+            "uncertainty": "Moderate-to-high: large-animal negative biodistribution increases the need for a robust identity gate before bridging; however, delivery/formulation differences may also explain detectability failures.",
+            "competing_explanation": "Failure to detect in vivo exposure could be assay-insensitivity, labeling artifacts, or administration/formulation differences rather than absence of intact EVs.",
+            "missing_experiment": "Short-interval in vivo orthogonal verification concurrent with ex vivo functional readout on materials that pass the protected-fraction gate."
+          }
+        ]
+      },
+      "expected_measurable_effect": "Protected-fraction positive: co-localized particle peak with capture-positive signal, spike-in recovered and lost after detergent+protease, and fraction eluate reduces LPS-induced cytokine readout in vitro; Protected-fraction negative: lack of these co-occurring outcomes or detergent-insensitive bioactivity.",
+      "supporting_evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-driedonks-2022-macaque-biodistribution",
+        "ev-zhuang-2011-intranasal-exosome"
+      ],
+      "contradicting_evidence_ids": [
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "explicit_inferences": [
+        "Spike-in recovery plus detergent/protease sensitivity are necessary assays to interpret co-fractionation functional readouts as EV-associated.",
+        "If protected activity is absent despite spike-in recovery, material should be treated as secretome-like for CMC and bridging decisions."
+      ],
+      "assumptions": [
+        "Analytical capture reagents and particle counters have sufficient sensitivity for fraction-level detection after device/formulation exposures.",
+        "In vitro LPS-challenge cytokine readout on microglia-like cells is a relevant, sensitive functional assay for the program's intended neuroinflammation-modulating intent."
+      ],
+      "competing_explanations": [
+        "Captured activity that survives detergent/protease treatment could reflect tightly bound, non-vesicular complexes or assay interference; spike-in controls and buffer-compatibility panels are needed to reject this.",
+        "Large-animal intranasal delivery limitations could prevent in vivo recoverability even when the protected-fraction gate is met."
+      ],
+      "manufacturability_assessment": "The proposed gate is non-numeric and pass/fail; it is compatible with early-stage, GMP-like pilot batches. It requires development of spike-in tracer sourcing, capture reagents, and sufficient conditioned-medium yield for fractionation and functional assays. If positive, it narrows which fractionation and formulation paths advance.",
+      "measurement_strategy": "Fractionation (SEC or density cushion) to identify particle peaks; addition of an orthogonal exogenous intact-EV spike-in before fractionation; intact immuno-capture ELISA/bead-capture on fractions to measure endogenous and spike-in signals; detergent + protease/RNase protection assays on captured material; particle counts (NTA/TRPS) per fraction; in vitro neuroinflammation assay (LPS-stimulated microglia cytokine ELISA/multiplex) on captured eluates; capture-compatibility buffer panels to rule out assay interference.",
+      "candidate_quality_attributes_affected": [
+        "design-signature-run-20261205T142855Z-a7e7d1b46d42-1"
+      ],
+      "proposed_potency_relationship": "If protected-fraction pass is observed, the preparation will be considered to contain an EV-associated, membrane-protected bioactivity that is a candidate potency-linked attribute for short-interval ex vivo PD. No numeric potency limits are proposed at this stage.",
+      "principal_risks": [
+        "Assay sensitivity and spike-in recovery failure confounding interpretation.",
+        "Cross-species delivery failure despite protected-fraction pass (false-positive for translational potential).",
+        "Buffer or capture-reagent incompatibility causing apparent signal loss (false-negative)."
+      ],
+      "falsification_criteria": [
+        "Spike-in recovery validates assay performance yet bounded small-EV fractions do not reproducibly show co-localized, detergent/protease-sensitive protected bioactivity across >=3 lots.",
+        "Captured fraction bioactivity remains detergent/protease-insensitive, indicating non-EV soluble mediator.",
+        "Capture-compatibility controls indicate observed signal loss is attributable to reagent/formulation interference rather than true membrane damage."
+      ],
+      "minimum_discriminating_experiment": {
+        "experiment_id": "design-experiment-run-20261205T142855Z-a7e7d1b46d42",
+        "question": "Can an orthogonal protected-fraction workflow (spike-in + fractionation + capture + detergent/protease protection) discriminate EV-associated protected bioactivity from non-EV secretome in matched fractions?",
+        "hypothesis_tested": "A membrane-protected, capture-positive fraction recovered from MSC-conditioned medium contains a reproducible neuroinflammation-modulating bioactivity (in vitro) that is abolished by detergent + protease/RNase and co-localizes with particle-count peaks; secretome-retaining fractions either lack this co-localizing activity or show detergent-insensitive activity.",
+        "required_material": [
+          "MSC-conditioned medium (same source-cell lot) processed into: (A) bounded small-EV enriched fraction and (B) concentrated conditioned medium (secretome-retaining) from the same lot",
+          "Exogenous characterized intact-EV spike-in tracer (orthogonal species or isotope-labeled) added pre-fractionation",
+          "Immuno-capture reagents for canonical EV surface markers (anti-CD63/CD9/CD81 or TIM4/AnxA5)",
+          "Particle counter (NTA or TRPS) and reagents",
+          "Density-gradient materials (iodixanol) or SEC fractionation setup and fraction collectors",
+          "Protease (proteinase K), RNase reagents and detergent (Triton X-100 or equivalent) for protection controls",
+          "Standardized in vitro neuroinflammation assay (LPS-stimulated microglia with IL-6/TNF-α readout)",
+          "Total protein assay reagents and buffers",
+          "Capture-compatibility buffer panels"
+        ],
+        "comparator": "Bounded small-EV fraction vs concentrated secretome-retaining concentrate from same lots, +/- detergent+protease-treated captured eluates as membrane-disruption controls.",
+        "control": "Positive control: characterized small EVs and dexamethasone in bioassay. Negative controls: vehicle-only, buffer-only, detergent-disrupted samples. Spike-in recovery as internal assay control.",
+        "assay": "Orthogonal protected-fraction workflow as described in measurement_strategy.",
+        "primary_readout": "Presence and reproducible magnitude of anti-inflammatory effect (reduction in LPS-induced IL-6/TNF-α) in capture-positive fractions that co-localize with particle peaks and is abolished after detergent+protease; spike-in recovery in same fractions to validate assays.",
+        "secondary_readouts": [
+          "Protein:particle ratio per fraction",
+          "Co-localization metrics (fraction index of particle peak vs capture-positive signal)",
+          "Spike-in recovery percentage per fraction",
+          "Reproducibility across independent lots (n >= 3)"
+        ],
+        "success_criterion": "Across >=3 independent conditioned-medium lots, (1) spike-in recovered in capture-positive particle-peak fractions and lost after detergent+protease (assay validated), and (2) endogenous capture-positive co-localization with particle peaks and detergent/protease-sensitive activity are reproducibly observed in the bounded small-EV fraction but not in secretome-retaining concentrates processed identically.",
+        "failure_criterion": "See falsification_criteria above.",
+        "falsification_outcome": "If falsified, treat the material as secretome-like for identity/potency decisions and pivot to alternative fractionation or product definitions.",
+        "dependencies": [
+          "Validated spike-in tracer and capture reagents",
+          "Sufficient conditioned-medium yields for fractionation and functional testing",
+          "Capture-compatibility buffer panels to exclude assay interference"
+        ],
+        "evidence_ids": [
+          "ev-misev2023-quality-framework",
+          "ev-hermann-2023-neonatal-hi",
+          "ev-kodali-2017-status-epilepticus",
+          "ev-driedonks-2022-macaque-biodistribution",
+          "ev-zhuang-2011-intranasal-exosome"
+        ],
+        "complexity": "high",
+        "human_approval_state": "pending",
+        "execution_status": "proposed"
+      },
+      "dependencies": [
+        "Availability of a characterized exogenous intact-EV spike-in tracer",
+        "Validated capture reagents with buffer-compatibility data",
+        "Sufficient conditioned-medium yield to run matrixed fractionation and functional assays across >=3 lots",
+        "Access to particle-count instrumentation and fractionation capability"
+      ],
+      "human_decisions_required": [
+        "Approve procurement of an orthogonal intact-EV spike-in tracer and decide acceptable tracer format (species/isotope).",
+        "Select the in vitro neuroinflammation assay platform (primary microglia vs iPSC-derived microglia) and acceptance thresholds for qualitative readouts.",
+        "Decide whether to prioritize reversible affinity pre-enrichment or TFF/SEC comparator paths for fractionation in pilot runs."
+      ],
+      "reviewer_findings": [
+        {
+          "role": "evidence_verifier",
+          "conclusion": "The proposal is generally consistent with the cited canonical evidence: MISEV2023 supports the need for orthogonal characterization and spike-in/controls; multiple rodent intranasal studies report in vivo functional effects but do not establish protected-EV linkage; a NHP intranasal biodistribution negative study emphasizes detectability and translational risks. The protected-fraction spike-in + detergent/protease functional gate is therefore a reasonable, evidence-aligned conservative approach for an identity+potency pass/fail gate, but key assumptions about assay sensitivity, tracer performance, and correlation of in vitro protected-activity with in vivo delivery/efficacy remain unsupported by the supplied evidence and represent critical gaps that must be experimentally resolved before using the gate for bridging decisions.",
+          "supported": true,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-driedonks-2022-macaque-biodistribution",
+            "ev-zhuang-2011-intranasal-exosome"
+          ],
+          "evidence_gap": "No supplied evidence demonstrates that (a) spike-in–validated detergent/protease protection assays reliably discriminate EV-associated functional activity from non-EV secretome in a way that predicts in vivo delivery or therapeutic effect, or (b) the analytical sensitivity and spike-in/tracer formats envisioned will permit fraction-level detection after device/formulation/mucin exposures. Empirical demonstration of spike-in recovery, buffer/capture compatibility, assay sensitivity limits, and correlation between in vitro protected-fraction activity and in vivo exposure/efficacy (or an orthogonal short-interval in vivo verification) is missing.",
+          "concerns": [
+            "Proposal assumption that available capture reagents and particle counters have sufficient sensitivity for fraction-level detection after device/formulation exposures is not supported by the NHP biodistribution evidence (ev-driedonks-2022-macaque-biodistribution) and must be validated experimentally.",
+            "Rodent efficacy studies (ev-zhuang-2011-intranasal-exosome; ev-kodali-2017-status-epilepticus; ev-hermann-2023-neonatal-hi) show functional outcomes but do not demonstrate that effects are EV-associated; the proposal correctly treats this as an inference but requires spike-in/protection data to falsify competing soluble-secretome explanations.",
+            "Captured activity that survives detergent/protease treatment could still reflect tightly bound non-vesicular complexes or assay interference; while MISEV2023 (ev-misev2023-quality-framework) recommends orthogonal controls, direct experimental controls (buffer panels, spike-in orthogonality) are required and are not yet provided.",
+            "Negative NHP intranasal biodistribution (ev-driedonks-2022-macaque-biodistribution) raises a significant translational risk: even a material that passes the protected-fraction gate ex vivo may fail short-interval in vivo recoverability after device/formulation exposure; the proposal acknowledges this but the gap remains."
+          ]
+        },
+        {
+          "role": "cmc_manufacturing",
+          "conclusion": "The proposed spike-in–controlled protected-fraction pass/fail gate is a manufacturable and pragmatic early qualitative identity+potency approach that aligns with MISEV2023 recommendations for orthogonal EV characterization and addresses the key compositional uncertainty (EV vs secretome). However, it has important practical risks: assay sensitivity and spike-in performance, buffer/capture compatibility, and lot-yield/throughput constraints during fractionation create significant process- and measurement-sensitivity that must be mitigated before using the gate for comparability or stability/scale-up decisions. Large-animal intranasal biodistribution uncertainties increase translational risk even if the gate passes in vitro.",
+          "supported": false,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-driedonks-2022-macaque-biodistribution",
+            "ev-zhuang-2011-intranasal-exosome"
+          ],
+          "evidence_gap": "No evidence that (a) a validated exogenous intact-EV spike-in tracer and capture reagents work robustly across formulation/device exposures and fractionation workflows at production-relevant yields, or (b) protected-fraction pass/fail in vitro maps to in vivo recoverability/PD in large animals or clinically relevant routes.",
+          "concerns": [
+            "Assay sensitivity and spike-in performance: proposal depends on a characterized intact-EV spike-in and capture reagents; MISEV2023 flags orthogonal controls as necessary but does not prescribe validated spike-ins — failure or poor recovery will confound pass/fail calls.",
+            "Buffer and capture-reagent compatibility: detergent/protease protection readouts can be masked by buffer or capture interference; MISEV2023 recommends buffer-compatibility panels and orthogonal analytics — these add development burden and may produce false negatives/positives.",
+            "Lot comparability and throughput: per-lot SEC/density-gradient fractionation plus particle counts, immunocapture, protection assays, and functional testing is resource-intensive; sufficient conditioned-medium yield and assay throughput are required to run >=3 lots as proposed, risking delays or selection bias toward high-yield batches.",
+            "Process sensitivity / scale-up risk: fractionation methods (SEC, density cushions, affinity) and upstream culture scale-up (including TFF adoption) can change particle:protein ratios and capture epitope availability, creating comparability challenges when transferring to larger-scale unit operations.",
+            "Stability and formulation exposure effects: the gate requires demonstration that protected attributes survive device/formulation/mucin exposure; such exposures may destabilize membranes or mask markers, producing false negatives and complicating stability and shelf-life decisions.",
+            "Measurement feasibility and reproducibility: particle counters (NTA/TRPS) and capture ELISA/bead assays have known inter-instrument and operator variability; co-localization metrics and qualitative pass/fail thresholds need pre-specified acceptance criteria to be useful for CMC comparability.",
+            "Translational relevance risk: macaque intranasal biodistribution was poor in Driedonks et al., increasing the chance that an in vitro protected-fraction pass will not predict in vivo exposure after the intended intranasal route; further short-interval in vivo verification is required before relying on the gate for downstream decisions."
+          ]
+        },
+        {
+          "role": "mechanism",
+          "conclusion": "The proposed spike-in–controlled protected-fraction workflow is a plausible and appropriate experimental approach to test whether an in vitro neuroinflammation-modulating signal co-fractionates with membrane-protected particles (putative EVs) rather than soluble secretome. The plan aligns with MISEV2023 recommendations for orthogonal characterization and protection assays and directly addresses the key competing explanation that soluble co-isolates drive observed activity in rodent studies. However, success depends on multiple technical validations (spike-in behavior, capture specificity and buffer compatibility, assay sensitivity, and demonstration across independent lots) and does not by itself resolve in vivo delivery or translational biodistribution uncertainties highlighted by non-human-primate data. If executed with the proposed controls and acceptance criteria, the experiment should discriminate the major competing explanations in the in vitro/fractionation context, but further short-interval in vivo verification will still be required to support claims about delivery or translational activity.",
+          "supported": true,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-driedonks-2022-macaque-biodistribution",
+            "ev-zhuang-2011-intranasal-exosome"
+          ],
+          "evidence_gap": "Key empirical gaps to close before strong interpretation: (1) orthogonal characterization showing that the chosen spike-in tracer mimics endogenous particle behavior during fractionation and capture in the program-specific buffers; (2) demonstration that capture reagents (anti-CD63/CD9/CD81 or alternatives) selectively bind intact EVs and do not pull down major non-vesicular co-isolates in the conditioned-medium matrix; (3) buffer-compatibility and interference panels proving that apparent loss of captured signal after detergent/protease reflects membrane disruption rather than reagent/buffer incompatibility or assay inhibition; (4) assay sensitivity and spike-in recovery limits established so that negative protected-activity readouts can be interpreted confidently (limits of detection, dynamic range); (5) reproducibility across >=3 independent lots; and (6) short-interval in vivo orthogonal verification (biodistribution or recoverability) if the protected-fraction gate is used to infer translational potential, given NHP intranasal negative findings.",
+          "concerns": [
+            "Assay sensitivity / spike-in mimicry: if the spike-in tracer does not fractionate or capture identically to endogenous EVs, spike-in recovery may be misleading and confound interpretation (false-negative or false-positive). (ev-misev2023-quality-framework)",
+            "Capture specificity: immuno-capture reagents may enrich non-vesicular particles or soluble complexes (tight protein:nucleic acid complexes), producing detergent-sensitive or -insensitive readouts that do not reflect intact EV cargo. Orthogonal orthogonal capture panels and negative/irrelevant antibody controls are needed. (ev-misev2023-quality-framework)",
+            "Buffer and reagent interference: detergent/protease treatments can alter assay readouts via matrix effects; capture-compatibility panels and controls are required to ensure observed loss of signal is due to membrane disruption rather than assay inhibition. (ev-misev2023-quality-framework)",
+            "Functional readout linkage: the LPS-stimulated microglia cytokine assay is relevant to the intended neuroinflammation-modulating claim but remains an indirect, in vitro surrogate for in vivo efficacy; co-fractionation and protection in vitro do not establish mechanism in vivo. Prior rodent intranasal efficacy studies are supportive but do not prove EV-associated mechanism. (ev-kodali-2017-status-epilepticus, ev-hermann-2023-neonatal-hi, ev-zhuang-2011-intranasal-exosome)",
+            "Translational risk from delivery: even if the protected-fraction gate is met in vitro, intranasal delivery or device/formulation exposure may prevent recoverable intact EVs or brain exposure in larger species; non-human-primate data showing poor intranasal recoverability warn that protected-fraction pass does not guarantee in vivo exposure. A short-interval in vivo verification plan is therefore necessary before advancing lots based on this gate. (ev-driedonks-2022-macaque-biodistribution)",
+            "Potential alternative explanations remaining after the assay: (a) tightly bound non-vesicular protein:nucleic acid complexes that are protease-sensitive could mimic a detergent-sensitive pattern; (b) assay interference or capture of particle-like contaminants could produce apparent co-localization. These alternatives require additional orthogonal exclusion controls (e.g., density behavior, TEM/cry-EM, RNase±detergent patterns). (ev-misev2023-quality-framework)"
+          ]
+        }
+      ],
+      "adversary_objection": "The proposed protected-fraction gate hinges on observing detergent/protease-sensitive, spike-in-validated bioactivity co-localizing with particle peaks using capture reagents and particle counters whose real-world sensitivity and specificity after device/formulation/mucin exposure may be insufficient — therefore a negative or ambiguous outcome could be caused by assay insensitivity, buffer/capture incompatibility, or delivery-related loss of intact EVs rather than true absence of EV-associated activity, making the gate non-interpretable for go/no-go decisions.",
+      "chair_rationale": "The protected‑fraction spike‑in + detergent/protease functional gate is a plausible, evidence‑aligned experimental approach but key empirical gaps prevent using it as a go/no‑go CMC gate: no validated exogenous intact‑EV spike‑in or demonstrated spike‑in equivalence, unproven assay sensitivity and limits of detection after device/formulation/mucin exposure, unknown capture‑reagent/buffer compatibility (risking false positives/negatives), lack of reproducibility data across ≥3 lots, and absent short‑interval in vivo verification (NHP data raise translational risk). These evidentiary gaps must be closed before advancing.",
+      "determination": "needs_evidence",
+      "status": "reviewed",
+      "promotion_human_approved": false,
+      "novelty_statement": "This proposal uses a conservative, spike-in–controlled, protected-fraction functional discrimination (device/formulation–relevant) to determine whether activity is EV-associated. The substantive novelty is adopting the protected-fraction identity+potency gate (spike-in validated + detergent/protease protection + functional readout) as a qualitative pass/fail manufacturing/comparability gate before large-animal bridging. This is a substantive change (introduces a combined identity+potency pass/fail gate) rather than mere wording.",
+      "distinguished_from_hypothesis_ids": [
+        "design-hypothesis-run-20260920T082644Z-8f54ff6bf528",
+        "design-hypothesis-run-20261004T111031Z-0ce7fffd8b51"
+      ],
+      "theme_id": "design-gap-ev-non-ev-composition",
+      "sequence_within_theme": 6
     }
   ],
   "proposed_experiments": [
@@ -18102,6 +18344,50 @@
       "complexity": "high",
       "human_approval_state": "pending",
       "execution_status": "proposed"
+    },
+    {
+      "experiment_id": "design-experiment-run-20261205T142855Z-a7e7d1b46d42",
+      "question": "Can an orthogonal protected-fraction workflow (spike-in + fractionation + capture + detergent/protease protection) discriminate EV-associated protected bioactivity from non-EV secretome in matched fractions?",
+      "hypothesis_tested": "A membrane-protected, capture-positive fraction recovered from MSC-conditioned medium contains a reproducible neuroinflammation-modulating bioactivity (in vitro) that is abolished by detergent + protease/RNase and co-localizes with particle-count peaks; secretome-retaining fractions either lack this co-localizing activity or show detergent-insensitive activity.",
+      "required_material": [
+        "MSC-conditioned medium (same source-cell lot) processed into: (A) bounded small-EV enriched fraction and (B) concentrated conditioned medium (secretome-retaining) from the same lot",
+        "Exogenous characterized intact-EV spike-in tracer (orthogonal species or isotope-labeled) added pre-fractionation",
+        "Immuno-capture reagents for canonical EV surface markers (anti-CD63/CD9/CD81 or TIM4/AnxA5)",
+        "Particle counter (NTA or TRPS) and reagents",
+        "Density-gradient materials (iodixanol) or SEC fractionation setup and fraction collectors",
+        "Protease (proteinase K), RNase reagents and detergent (Triton X-100 or equivalent) for protection controls",
+        "Standardized in vitro neuroinflammation assay (LPS-stimulated microglia with IL-6/TNF-α readout)",
+        "Total protein assay reagents and buffers",
+        "Capture-compatibility buffer panels"
+      ],
+      "comparator": "Bounded small-EV fraction vs concentrated secretome-retaining concentrate from same lots, +/- detergent+protease-treated captured eluates as membrane-disruption controls.",
+      "control": "Positive control: characterized small EVs and dexamethasone in bioassay. Negative controls: vehicle-only, buffer-only, detergent-disrupted samples. Spike-in recovery as internal assay control.",
+      "assay": "Orthogonal protected-fraction workflow as described in measurement_strategy.",
+      "primary_readout": "Presence and reproducible magnitude of anti-inflammatory effect (reduction in LPS-induced IL-6/TNF-α) in capture-positive fractions that co-localize with particle peaks and is abolished after detergent+protease; spike-in recovery in same fractions to validate assays.",
+      "secondary_readouts": [
+        "Protein:particle ratio per fraction",
+        "Co-localization metrics (fraction index of particle peak vs capture-positive signal)",
+        "Spike-in recovery percentage per fraction",
+        "Reproducibility across independent lots (n >= 3)"
+      ],
+      "success_criterion": "Across >=3 independent conditioned-medium lots, (1) spike-in recovered in capture-positive particle-peak fractions and lost after detergent+protease (assay validated), and (2) endogenous capture-positive co-localization with particle peaks and detergent/protease-sensitive activity are reproducibly observed in the bounded small-EV fraction but not in secretome-retaining concentrates processed identically.",
+      "failure_criterion": "See falsification_criteria above.",
+      "falsification_outcome": "If falsified, treat the material as secretome-like for identity/potency decisions and pivot to alternative fractionation or product definitions.",
+      "dependencies": [
+        "Validated spike-in tracer and capture reagents",
+        "Sufficient conditioned-medium yields for fractionation and functional testing",
+        "Capture-compatibility buffer panels to exclude assay interference"
+      ],
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-driedonks-2022-macaque-biodistribution",
+        "ev-zhuang-2011-intranasal-exosome"
+      ],
+      "complexity": "high",
+      "human_approval_state": "pending",
+      "execution_status": "proposed"
     }
   ],
   "parked_hypothesis_ids": [],
@@ -19556,6 +19842,28 @@
       ],
       "measurement_concept": "Qualitative single-vesicle protected-cargo presence (spike-in validated)",
       "human_approved": false
+    },
+    {
+      "attribute_id": "design-signature-run-20261205T142855Z-a7e7d1b46d42-1",
+      "name": "Protected-fraction identity + protected bioactivity (qualitative pass/fail)",
+      "group": "functional_potency",
+      "role": "proposed_release_test",
+      "rationale": "Combines orthogonal identity (capture co-localized with particle peaks and detergent/protease sensitivity) with a protected functional readout and spike-in recovery to discriminate EV-associated activity from secretome.",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-kodali-2017-status-epilepticus"
+      ],
+      "uncertainty": "Moderate: depends on assay sensitivity, spike-in performance, and reproducibility across lots.",
+      "source_hypothesis_id": "design-hypothesis-run-20261205T142855Z-a7e7d1b46d42",
+      "source_hypothesis_ids": [
+        "design-hypothesis-run-20261205T142855Z-a7e7d1b46d42",
+        "design-hypothesis-run-20260920T082644Z-8f54ff6bf528",
+        "design-hypothesis-run-20261004T111031Z-0ce7fffd8b51",
+        "design-hypothesis-run-20261107T114822Z-4f6a4ad1cb0a"
+      ],
+      "measurement_concept": "Spike-in validated capture + detergent/protease protection + fraction-level functional assay (qualitative pass/fail)",
+      "human_approved": false
     }
   ],
   "design_gaps": [
@@ -19698,15 +20006,16 @@
       "rationale": "The relative contribution of EV and non-EV secretome components remains unresolved.",
       "evidence_ids": [],
       "status": "open",
-      "times_explored": 5,
-      "last_explored_at": "2026-11-20T14:07:38.606125Z",
-      "latest_hypothesis_id": "design-hypothesis-run-20261120T140738Z-af5fd2a08a82",
+      "times_explored": 6,
+      "last_explored_at": "2026-12-05T14:28:55.962536Z",
+      "latest_hypothesis_id": "design-hypothesis-run-20261205T142855Z-a7e7d1b46d42",
       "hypothesis_ids": [
         "design-hypothesis-run-20260920T082644Z-8f54ff6bf528",
         "design-hypothesis-run-20261004T111031Z-0ce7fffd8b51",
         "design-hypothesis-run-20261023T101121Z-f8800aadf00f",
         "design-hypothesis-run-20261107T114822Z-4f6a4ad1cb0a",
-        "design-hypothesis-run-20261120T140738Z-af5fd2a08a82"
+        "design-hypothesis-run-20261120T140738Z-af5fd2a08a82",
+        "design-hypothesis-run-20261205T142855Z-a7e7d1b46d42"
       ],
       "open_questions": [
         "Which matched fractions preserve or lose a candidate functional signal?"
@@ -20426,7 +20735,14 @@
       "gap_id": "design-gap-product-identity",
       "determination": "needs_evidence",
       "created_at": "2026-12-04T06:03:33.714402Z"
+    },
+    {
+      "run_id": "run-20261205T142855Z-a7e7d1b46d42",
+      "hypothesis_id": "design-hypothesis-run-20261205T142855Z-a7e7d1b46d42",
+      "gap_id": "design-gap-ev-non-ev-composition",
+      "determination": "needs_evidence",
+      "created_at": "2026-12-05T14:28:55.962536Z"
     }
   ],
-  "updated_at": "2026-12-04T06:03:33.714402Z"
+  "updated_at": "2026-12-05T14:28:55.962536Z"
 }

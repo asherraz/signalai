@@ -1,0 +1,21 @@
+{
+  "concerns": [
+    "Assay sensitivity and spike-in performance: proposal depends on a characterized intact-EV spike-in and capture reagents; MISEV2023 flags orthogonal controls as necessary but does not prescribe validated spike-ins \u2014 failure or poor recovery will confound pass/fail calls.",
+    "Buffer and capture-reagent compatibility: detergent/protease protection readouts can be masked by buffer or capture interference; MISEV2023 recommends buffer-compatibility panels and orthogonal analytics \u2014 these add development burden and may produce false negatives/positives.",
+    "Lot comparability and throughput: per-lot SEC/density-gradient fractionation plus particle counts, immunocapture, protection assays, and functional testing is resource-intensive; sufficient conditioned-medium yield and assay throughput are required to run >=3 lots as proposed, risking delays or selection bias toward high-yield batches.",
+    "Process sensitivity / scale-up risk: fractionation methods (SEC, density cushions, affinity) and upstream culture scale-up (including TFF adoption) can change particle:protein ratios and capture epitope availability, creating comparability challenges when transferring to larger-scale unit operations.",
+    "Stability and formulation exposure effects: the gate requires demonstration that protected attributes survive device/formulation/mucin exposure; such exposures may destabilize membranes or mask markers, producing false negatives and complicating stability and shelf-life decisions.",
+    "Measurement feasibility and reproducibility: particle counters (NTA/TRPS) and capture ELISA/bead assays have known inter-instrument and operator variability; co-localization metrics and qualitative pass/fail thresholds need pre-specified acceptance criteria to be useful for CMC comparability.",
+    "Translational relevance risk: macaque intranasal biodistribution was poor in Driedonks et al., increasing the chance that an in vitro protected-fraction pass will not predict in vivo exposure after the intended intranasal route; further short-interval in vivo verification is required before relying on the gate for downstream decisions."
+  ],
+  "conclusion": "The proposed spike-in\u2013controlled protected-fraction pass/fail gate is a manufacturable and pragmatic early qualitative identity+potency approach that aligns with MISEV2023 recommendations for orthogonal EV characterization and addresses the key compositional uncertainty (EV vs secretome). However, it has important practical risks: assay sensitivity and spike-in performance, buffer/capture compatibility, and lot-yield/throughput constraints during fractionation create significant process- and measurement-sensitivity that must be mitigated before using the gate for comparability or stability/scale-up decisions. Large-animal intranasal biodistribution uncertainties increase translational risk even if the gate passes in vitro.",
+  "evidence_gap": "No evidence that (a) a validated exogenous intact-EV spike-in tracer and capture reagents work robustly across formulation/device exposures and fractionation workflows at production-relevant yields, or (b) protected-fraction pass/fail in vitro maps to in vivo recoverability/PD in large animals or clinically relevant routes.",
+  "evidence_ids": [
+    "ev-misev2023-quality-framework",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-kodali-2017-status-epilepticus",
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-zhuang-2011-intranasal-exosome"
+  ],
+  "supported": false
+}

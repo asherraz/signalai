@@ -1,0 +1,20 @@
+{
+  "evidence_ids": [
+    "ev-misev2023-quality-framework",
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-kodali-2017-status-epilepticus",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-zhuang-2011-intranasal-exosome"
+  ],
+  "failure_modes": [
+    "Assay-insensitivity false negative: particle counters or capture readouts fail to detect low-abundance intact EVs (or spike-in tracer) after formulation/device/mucin exposure, so spike-in recovery is poor despite genuine EV-associated activity (confounds falsification).",
+    "Spike-in non-equivalence or loss: the exogenous intact-EV tracer does not mimic endogenous EV behavior during fractionation or is degraded by formulation components, causing misleading spike-in failure unrelated to assay performance.",
+    "Capture-reagent or buffer interference: detergents, protease treatments, or formulation excipients alter capture reagent binding or readout chemistry (apparent loss of signal misattributed to membrane disruption rather than assay incompatibility).",
+    "Soluble tight complexes false positive: detergent/protease-sensitive bioactivity persists in a capture-positive fraction because non-vesicular, membrane-associated protein\u2013lipid complexes or lipoproteins tightly bind and behave like membrane-protected entities, producing a false attribution to intact EVs.",
+    "Functional-assay limited relevance or sensitivity: the chosen in vitro LPS-stimulated microglia cytokine readout may not reflect the mechanistic mediator present in EVs (or secretome) or may have high variability, producing irreproducible or non-discriminatory results across lots.",
+    "Cross-species and delivery disconnect: even if the protected-fraction gate is met in vitro, intranasal delivery in large animals or humans may fail to achieve relevant tissue exposure (as suggested by NHP data), making the gate a false positive for translational potential.",
+    "Resource and throughput constraints: required conditioned-medium yield, orthogonal assays, and matrixed controls across \u22653 lots may be infeasible at scale, leading to insufficient replication and over-interpretation of stochastic results.",
+    "Misinterpretation due to co-fractionation: secretome components that co-fractionate with particle peaks (e.g., aggregated proteins) produce detergent-sensitive activity and co-localize with capture signal, leading to incorrect assignment of potency to EVs."
+  ],
+  "strongest_objection": "The proposed protected-fraction gate hinges on observing detergent/protease-sensitive, spike-in-validated bioactivity co-localizing with particle peaks using capture reagents and particle counters whose real-world sensitivity and specificity after device/formulation/mucin exposure may be insufficient \u2014 therefore a negative or ambiguous outcome could be caused by assay insensitivity, buffer/capture incompatibility, or delivery-related loss of intact EVs rather than true absence of EV-associated activity, making the gate non-interpretable for go/no-go decisions."
+}
