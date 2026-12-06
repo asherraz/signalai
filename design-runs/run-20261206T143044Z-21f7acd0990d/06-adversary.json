@@ -1,0 +1,22 @@
+{
+  "evidence_ids": [
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-misev2023-quality-framework",
+    "ev-hermann-2023-neonatal-hi",
+    "ev-kodali-2017-status-epilepticus",
+    "ev-zhuang-2011-intranasal-exosome"
+  ],
+  "failure_modes": [
+    "Assay insensitivity for low\u2011biomass in vivo samples (lavage/CSF/olfactory tissue) yields false negatives, so intact EV exposure is missed even when biologically present (confounds linkage).",
+    "Spike\u2011in tracer behaves differently in vivo matrices or during capture, producing misleading recovery corrections (false assurance or overcorrection).",
+    "Immuno\u2011capture reagents bind non\u2011EV particles or soluble protein complexes, producing capture\u2011positive signal that is not membrane\u2011protected EVs (false positives).",
+    "Detergent/protease pre\u2011treatment incompletely disrupts all activity (partial protection artifacts) or itself creates artifacts that affect downstream ex vivo assays, complicating interpretation.",
+    "Particle\u2011count matching across arms fails (insufficient yield after depletion/fractionation) so comparator arms are not truly equivalent, allowing alternative explanations for observed effects.",
+    "Short post\u2011dose sampling window is missed (timing mismatch) so intact EVs are cleared or redistributed before collection, producing inconsistent exposure\u2013effect correlations.",
+    "Ex vivo microglia LPS cytokine readout lacks specificity or is sensitive to residual soluble factors carried through fractionation, making it non\u2011discriminatory between EV\u2011mediated and secretome\u2011mediated effects.",
+    "Formulation, device, or handling steps damage membranes during administration despite in vitro validation, so in vivo material is membrane\u2011compromised and causes false negative linkage to intact EVs.",
+    "Species/dose/context differences (rodent efficacy vs macaque negative biodistribution) prevent translation: even a validated rodent bridge may not predict larger animal or human outcomes.",
+    "Lot\u2011to\u2011lot variability in source\u2011cell secretome or EV composition produces inconsistent in vivo exposure or ex vivo responses, preventing reproducible potency gating."
+  ],
+  "strongest_objection": "The single strongest, bounded reason this proposal could fail is that the orthogonal in vivo verification will not reliably detect membrane\u2011protected, capture\u2011positive intact EV exposure in the sampled nasal/CSF/olfactory compartments \u2014 either because intranasal delivery/formulation/device and species differences prevent recoverable intact EVs from reaching the sampled compartments, or because the proposed capture/protection assays lack sufficient sensitivity and spike\u2011in control performance for low\u2011biomass in vivo samples \u2014 producing false negatives that confound causal attribution and allowing soluble secretome or assay artifacts to explain any observed ex vivo cytokine modulation (i.e., inability to discriminate intact\u2011EV activity from non\u2011EV factors). This failure is supported by large\u2011animal intranasal biodistribution data showing negligible brain/CSF detection and strong nasal retention, and by MISEV2023 guidance noting frequent separation/characterization and control challenges that make low\u2011biomass in vivo EV claims fragile."
+}
