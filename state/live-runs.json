@@ -1,6 +1,6 @@
 {
   "program_id": "SGL-001",
-  "updated_at": "2026-12-06T14:30:43.617459Z",
+  "updated_at": "2026-12-07T17:10:55.625248Z",
   "runs": [
     {
       "run_id": "run-20260911T101854Z-e4dd7c990790",
@@ -10263,6 +10263,149 @@
         "run-20261206T142918Z-39ac0ac43f78:06-verification.json",
         "run-20261206T142918Z-39ac0ac43f78:07-adversary.json",
         "run-20261206T142918Z-39ac0ac43f78:08-chair-determination.json"
+      ]
+    },
+    {
+      "run_id": "run-20261207T170941Z-dcb2c158b23e",
+      "program_id": "SGL-001",
+      "started_at": "2026-12-07T17:09:41.494877Z",
+      "completed_at": "2026-12-07T17:10:55.625248Z",
+      "selected_matter": {
+        "matter_id": "matter-potency-identity-characterization",
+        "program_id": "SGL-001",
+        "title": "Potency and identity characterization",
+        "question": "What evidence-linked identity and potency framework is needed before comparing SGL-001 lots or formulations?",
+        "domain": "cmc_manufacturing",
+        "why_it_matters": "Without reproducible identity and potency measures, observed biological differences may reflect uncontrolled product variability.",
+        "priority": "quality_blocking",
+        "advancement_value": "high",
+        "blocking_stage": "manufacturing comparability",
+        "linked_hypothesis_ids": [
+          "hypothesis-sgl001-biodistribution-gate"
+        ],
+        "linked_risk_ids": [
+          "risk-cmc-identity-potency"
+        ],
+        "linked_evidence_ids": [
+          "ev-misev2023-quality-framework"
+        ],
+        "required_reviewer_roles": [
+          "cmc",
+          "manufacturing",
+          "evidence"
+        ],
+        "status": "completed",
+        "selected_at": "2026-12-07T17:09:41.494877Z",
+        "completed_at": "2026-12-07T17:10:55.625248Z",
+        "determination": "evidence_gap",
+        "next_action": "Identify and cite supporting canonical evidence, or request evidence acquisition; withdraw unsupported conclusions and revisit this matter before proposing a state change."
+      },
+      "why_selected": "Selected quality_blocking matter with high advancement value. Deterministic ranking favors program-invalidating issues, then real-world stage blockers, product definition, deployment, quality, contradictions, experiment design, and refinement.",
+      "reviewers_convened": [
+        "cmc",
+        "manufacturing",
+        "evidence",
+        "verifier",
+        "adversary",
+        "chair"
+      ],
+      "reviewer_conclusions": [
+        {
+          "reviewer_role": "cmc",
+          "conclusion": "Evidence gap / unsupported claim: The supplied evidence (MISEV2023) provides consensus guidance recommending transparent, orthogonal characterization and appropriate controls, but does not by itself demonstrate program-specific absence of MCB/WCB, orthogonal QC panel, validated intact-EV release assays, or stability-linked potency assays for SGL-001. Program-level CMC data must be produced and reviewed to confirm these items are missing or present.",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "claim_ids": [
+            "claim-ev-cmc-requirements",
+            "claim-source-cell-scalability",
+            "claim-rodent-cns-delivery"
+          ],
+          "limitations": [
+            "MISEV2023 is guidance supporting the need for orthogonal characterization and controls but does not provide program-specific data to prove presence or absence of MCB/WCB, validated assays, batch records, or stability/potency correlation.",
+            "Conclusions about program status require internal CMC documents and validation reports not included in the supplied evidence."
+          ],
+          "evidence_gap": "Program-specific CMC data (MCB/WCB documentation, orthogonal QC definitions, raw assay validation reports with LLOQ/specificity/precision, representative GMP-like batch records, stability and potency correlation data) are missing.",
+          "search_needed": true,
+          "requested_evidence": [
+            "MCB/WCB documentation and characterization reports",
+            "Defined orthogonal QC panel with SOPs and acceptance criteria",
+            "Assay validation reports for intact-EV release assays (LLOQ, specificity, precision, accuracy)",
+            "Stability studies and stability-indicating potency assay data linked to an in vivo PD endpoint across GMP-like batches",
+            "Scale-up/run batch records demonstrating reproducible release/stability/potency"
+          ],
+          "unsupported": true
+        },
+        {
+          "reviewer_role": "manufacturing",
+          "conclusion": "Evidence gap / unsupported claim (operational): MISEV2023 supports the need for production reporting and reproducible separation/characterization to interpret in vivo signals. However, the supplied evidence does not provide program-specific manufacturing records or defined source-cell banking to demonstrate that SGL-001 lacks (or has) these controls. Internal run-to-run comparability and process control data are required to assert manufacturing comparability or its absence.",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "claim_ids": [
+            "claim-source-cell-scalability",
+            "claim-rodent-cns-delivery"
+          ],
+          "limitations": [
+            "No supplied manufacturing batch data, source-cell banking documentation, or scale-up experiments were provided to evaluate process robustness or impurity profiles.",
+            "MISEV2023 highlights best practices but cannot substitute for program-specific GMP/CMC evidence."
+          ],
+          "evidence_gap": "Absence of run-to-run comparability data, defined upstream/downstream control strategies, and material release specifications tied to orthogonal assays.",
+          "search_needed": true,
+          "requested_evidence": [
+            "Three representative GMP-like batch records with release results",
+            "Upstream and downstream process descriptions and control strategies",
+            "Impurity/non-vesicular particle characterization across batches",
+            "Demonstration of recovery/identity after formulation and device handling (ex vivo compatibility)"
+          ],
+          "unsupported": true
+        },
+        {
+          "reviewer_role": "evidence",
+          "conclusion": "Supported in principle but evidence-incomplete: MISEV2023 provides high-level, consensus recommendations (orthogonal characterization, transparency, controls) that justify gating criteria. However, the supplied evidence set lacks program-specific assay validation and lot comparability data needed to confirm that SGL-001 meets or fails those gating criteria; therefore program-level compliance cannot be asserted from the supplied records.",
+          "evidence_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "claim_ids": [
+            "claim-rodent-cns-delivery",
+            "claim-ev-cmc-requirements"
+          ],
+          "limitations": [
+            "Only guidance-level evidence is available; no empirical, program-specific data were supplied to demonstrate fulfillment of guidance recommendations.",
+            "MISEV2023 does not provide quantitative acceptance thresholds or validated assay protocols."
+          ],
+          "evidence_gap": "Program-specific assay validation and lot comparability data are not available in the supplied evidence set.",
+          "search_needed": true,
+          "requested_evidence": [
+            "Validated intact-EV assay reports (method SOPs, validation parameters)",
+            "Orthogonal QC datasets demonstrating particle/protein/lipid marker concordance",
+            "Stability-indicating potency assay development and correlation to in vivo PD"
+          ],
+          "unsupported": true
+        }
+      ],
+      "strongest_supporting_evidence_ids": [
+        "ev-misev2023-quality-framework"
+      ],
+      "strongest_contradictory_evidence_ids": [],
+      "adversary_objection": "The cited MISEV2023 guidance supports the need for orthogonal characterization and controls but does not provide any program-specific CMC, assay validation, or batch data for SGL-001; therefore the conclusion that SGL-001 lacks (or meets) the specified MCB/WCB, orthogonal QC, validated intact‑EV release assays, stability-linked potency correlation, and GMP-like batches is unsupported by the supplied evidence.",
+      "chair_determination": "evidence_gap",
+      "state_changed": false,
+      "change_scope": "none",
+      "scientific_state_changed": false,
+      "operational_state_changed": false,
+      "previous_state_preserved": true,
+      "what_changed": "The proposed state change was not sufficiently evidence-supported. No scientific, program, or decision state was changed.",
+      "next_action": "Identify and cite supporting canonical evidence, or request evidence acquisition; withdraw unsupported conclusions and revisit this matter before proposing a state change.",
+      "artifact_ids": [
+        "run-20261207T170941Z-dcb2c158b23e:01-compact-state.json",
+        "run-20261207T170941Z-dcb2c158b23e:02-development-docket.json",
+        "run-20261207T170941Z-dcb2c158b23e:03-selected-matter.json",
+        "run-20261207T170941Z-dcb2c158b23e:04-reviewer-panel.json",
+        "run-20261207T170941Z-dcb2c158b23e:05-analysis.json",
+        "run-20261207T170941Z-dcb2c158b23e:06-verification.json",
+        "run-20261207T170941Z-dcb2c158b23e:07-adversary.json",
+        "run-20261207T170941Z-dcb2c158b23e:08-chair-determination.json"
       ]
     }
   ]

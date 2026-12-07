@@ -1,0 +1,17 @@
+{
+  "evidence_ids": [
+    "ev-driedonks-2022-macaque-biodistribution",
+    "ev-misev2023-quality-framework",
+    "ev-hermann-2023-neonatal-hi"
+  ],
+  "failure_modes": [
+    "Assay-sensitivity failure in low-biomass matrices: spike-in recovery and capture/protection assays lack sufficient LLOQ in nasal lavage/CSF, producing inconsistent or non-interpretable results despite real biological differences (ev-misev2023-quality-framework).",
+    "Spike-in/control failure: exogenous tracer behaves differently than endogenous EVs or is degraded/adsorbed in the matrix, invalidating per-sample normalization and preventing discrimination between senescence conditions (ev-misev2023-quality-framework).",
+    "Dominant delivery/formulation/species effects: intranasal route formulation, device, dosing volume, mucociliary clearance, or interspecies anatomic/physiologic differences mask any source-cell-dependent differences in recoverable intact-EV signal (ev-driedonks-2022-macaque-biodistribution; ev-misev2023-quality-framework).",
+    "Non-causal correlation: observed orthogonal intact-EV signatures correlate with senescence markers but are driven by upstream variables (donor genetics, media, purification artifacts, or fractionation reproducibility) rather than senescence mechanism, producing a brittle gate that excludes acceptable lots or admits poor ones (ev-misev2023-quality-framework; ev-hermann-2023-neonatal-hi).",
+    "Labeling and detection artifacts: immuno-capture or reporter-label strategies detect soluble or non-vesicular material (protein aggregates, lipoproteins, dye micelles) rather than membrane-protected EVs, yielding false-positive intact signatures that don\u2019t reflect in vivo membrane protection (ev-misev2023-quality-framework).",
+    "Interspecies discordance: positive rodent intranasal recoverability linked to source-cell signatures (as seen in multiple rodent reports) does not translate to larger animals or humans, so the gate based on rodent short-interval recovery leads to false confidence (ev-hermann-2023-neonatal-hi; ev-driedonks-2022-macaque-biodistribution).",
+    "Operational/manufacturing impact: implementing strict senescence gates reduces lot availability or increases variability, and without clear predictive value these restrictions increase cost and time without reducing translational failure risk (ev-misev2023-quality-framework)."
+  ],
+  "strongest_objection": "The single strongest bounded objection is that intranasal short-interval recoverability and downstream detectability are dominated by delivery/formulation/labeling and species-specific clearance barriers rather than by donor-MSC senescence-state; therefore even a rigorously validated senescence-based source-cell gate could fail to predict in vivo recoverability or functional bridging, making the proposed gate ineffective for the intended translational decision. This is supported by non-human-primate intranasal data showing negligible brain/CSF signal and strong nasal retention despite EV material administration, and by consensus guidance emphasizing many orthogonal analytical confounders and the need for rigorous controls."
+}

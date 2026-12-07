@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "program_id": "SGL-001",
-  "current_design_question": "Can an orthogonally verified intact-EV-associated, membrane-protected fraction (capture-positive, particle-peak co-localized, detergent/protease-sensitive, spike-in validated) produce a reproducible short-interval ex vivo CNS inflammatory modulation after intranasal dosing, while particle-count-matched but capture-negative or membrane-disrupted material does not?",
+  "current_design_question": "Does donor-MSC senescence mechanism (replicative-passage low p16/p21 versus SASP-rich induced senescence) causally alter orthogonal intact-EV analytical signatures in conditioned-medium-derived preparations and short-interval nasal→CSF/olfactory-mucosa recoverable intact-EV signal after matched intranasal dosing?",
   "reviewed_hypotheses": [
     {
       "hypothesis_id": "design-hypothesis-run-20260917T100510Z-4fa4f7f74ec7",
@@ -15773,6 +15773,237 @@
       ],
       "theme_id": "design-gap-mechanism-potency",
       "sequence_within_theme": 6
+    },
+    {
+      "hypothesis_id": "design-hypothesis-run-20261207T171056Z-c33f6fc5d6b7",
+      "program_id": "SGL-001",
+      "run_id": "run-20261207T171056Z-c33f6fc5d6b7",
+      "created_at": "2026-12-07T17:10:56.840873Z",
+      "title": "Source-cell senescence mechanism as a gate for intact-EV identity and short-interval intranasal recoverability (SGL-001)",
+      "design_question": "Does donor-MSC senescence mechanism (replicative-passage low p16/p21 versus SASP-rich induced senescence) causally alter orthogonal intact-EV analytical signatures in conditioned-medium-derived preparations and short-interval nasal→CSF/olfactory-mucosa recoverable intact-EV signal after matched intranasal dosing?",
+      "primary_domain": "cell_source",
+      "secondary_domains": [
+        "manufacturing",
+        "potency",
+        "mechanism"
+      ],
+      "selected_gap_id": "design-gap-source-cell",
+      "proposed_product_change_or_attribute": "Adopt a source-cell qualification gate: require donor-MSC lots to be characterized by senescence mechanism (replicative-passage low p16/p21 versus SASP-rich induced senescence) and advance only lots from the senescence-mechanism class that reproducibly yield an orthogonal intact-EV signature (capture-positive co-localization with particle peaks and detergent/protease-sensitive captured signal) and detectable short-interval in vivo recoverable intact-EV evidence after intranasal dosing.",
+      "biological_rationale": "Literature and MISEV2023 emphasize source-cell state as a determinant of EV composition and membrane integrity. Rodent intranasal work shows functional outcomes but lacks orthogonal intact-EV exposure linkage; large-animal evidence highlights delivery risks that increase the value of an upstream source-cell gate to avoid advancing materially compromised lots.",
+      "manufacturing_rationale": "Source-cell senescence state can be operationalized and enforced via MCB/WCB strategies and release testing; adopting a senescence-mechanism gate reduces downstream wasted scale-up and bridging work by filtering lots unlikely to yield membrane-protected EV signatures.",
+      "causal_chain": {
+        "nodes": [
+          {
+            "node_id": "n1",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "Donor-MSC senescence mechanism (replicative-passage low p16/p21 versus SASP-rich induced senescence) determines features of released particle populations (membrane integrity, surface-marker accessibility, particle:protein ratio)."
+          },
+          {
+            "node_id": "n2",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "These senescence-linked particle features produce distinct orthogonal intact-EV analytical signatures: capture-positive signal co-localized with particle-count peaks and detergent/protease sensitivity versus marker signal tracking with bulk soluble protein and detergent-insensitive behavior."
+          },
+          {
+            "node_id": "n3",
+            "stage": "proposed_therapeutic_relevance",
+            "statement": "Materials from source cells with the favorable intact-EV signature are more likely to yield short-interval in vivo recoverable intact-EV evidence in nasal lavage/CSF/olfactory-mucosa after intranasal dosing than materials from senescent/SASP-rich MSC sources."
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "e1",
+            "source_node_id": "n1",
+            "target_node_id": "n2",
+            "evidence_state": "indirect_support",
+            "evidence_ids": [
+              "ev-misev2023-quality-framework",
+              "ev-hermann-2023-neonatal-hi"
+            ],
+            "relation_type": "inference",
+            "model_or_species": null,
+            "uncertainty": "Moderate: MISEV and source-consistency notes support source-dependent composition, but do not define senescence as causal.",
+            "competing_explanation": "Compositional differences could reflect culture conditions, donor genetics, or purification artifacts rather than senescence mechanism.",
+            "missing_experiment": "Program-specific comparison of conditioned medium from MSCs stratified by validated senescence markers using the orthogonal intact-EV workflow."
+          },
+          {
+            "edge_id": "e2",
+            "source_node_id": "n2",
+            "target_node_id": "n3",
+            "evidence_state": "indirect_support",
+            "evidence_ids": [
+              "ev-driedonks-2022-macaque-biodistribution",
+              "ev-misev2023-quality-framework"
+            ],
+            "relation_type": "inference",
+            "model_or_species": "non-human primate (context for delivery uncertainty)",
+            "uncertainty": "Moderate-to-high: macaque negative biodistribution suggests delivery barriers but does not identify senescence as the cause; alternative formulation/labeling factors may explain poor detectability.",
+            "competing_explanation": "Lack of CNS detection in larger species could be due to route, dosing, labeling sensitivity, or mucociliary clearance rather than source-cell-dependent EV integrity.",
+            "missing_experiment": "Matched short-interval in vivo dosing and orthogonal intact-EV verification comparing materials from early- versus late-passage MSCs."
+          }
+        ]
+      },
+      "expected_measurable_effect": "Early-passage, low p16/p21 MSC-derived conditioned medium will reproducibly yield capture-positive particle-peak fractions that are detergent/protease-sensitive, recover an exogenous spike-in as membrane-protected, and produce measurable short-interval orthogonal exposure in nasal lavage/CSF/olfactory-mucosa after matched intranasal dosing; contrasting senescent-source materials will fail these orthogonal criteria.",
+      "supporting_evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "contradicting_evidence_ids": [
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "explicit_inferences": [
+        "Source-cell senescence mechanism is a plausible, testable determinant of intact-EV membrane integrity and short-interval intranasal recoverability.",
+        "Adopting a source-cell senescence gate could materially reduce downstream translational risk and wasted bridging effort."
+      ],
+      "assumptions": [
+        "Assays for capture on intact material, detergent/protease protection, and spike-in recovery can be developed with sufficient sensitivity for low-biomass lavages/CSF.",
+        "Orthogonal protection and capture readouts reflect membrane protection and are predictive of short-interval ex vivo PD (to be tested)."
+      ],
+      "competing_explanations": [
+        "Differences in detectability or activity may be driven primarily by formulation, device, dosing, labeling, or species-specific clearance rather than source-cell senescence.",
+        "Assay interference or spike-in behavior may confound interpretation if controls are not rigorous."
+      ],
+      "manufacturability_assessment": "Senescence-state gating can be implemented as part of source-cell qualification (MCB/WCB strategy and in-process monitoring). It requires capacity for consistent lot generation and assay development (p16/p21, SASP panel) and will add steps to release testing but could prevent downstream failure of scale-up and bridging studies.",
+      "measurement_strategy": "Develop and validate an orthogonal workflow combining: (1) exogenous intact-EV spike-in recovery to control assay performance; (2) density/size fractionation with particle-count per fraction to identify particle peaks; (3) intact immuno-capture ELISA or bead-capture for canonical EV surface markers on intact fractions; (4) detergent + protease/RNase protection testing to establish membrane protection; (5) protected-cargo interrogation (targeted small-RNA panel and targeted proteomics) on capture-positive fractions; (6) short-interval in vivo dosing with orthogonal recovery from nasal lavage/CSF/olfactory-mucosa and correlation with ex vivo readouts. Required analytical performance (LLOQ, specificity) must be demonstrated prior to interpretation.",
+      "candidate_quality_attributes_affected": [
+        "design-signature-run-20261207T171056Z-c33f6fc5d6b7-1"
+      ],
+      "proposed_potency_relationship": "If the membrane-protected, capture-positive fraction contains protected cargo that modulates neuroinflammation ex vivo, then source-cell senescence state becomes an upstream determinant of potency linkage; this remains an experimental hypothesis to be tested in the proposed orthogonal in vivo→ex vivo bridge.",
+      "principal_risks": [
+        "Assay development risk: insufficient sensitivity for spike-in and capture assays in low-biomass lavage/CSF samples.",
+        "Competing causality: delivery/formulation/species differences may dominate over source-cell effects.",
+        "Operational: added source-cell gating increases manufacturing complexity and may reduce yield if not implemented with careful MCB/WCB strategy."
+      ],
+      "falsification_criteria": [
+        "Validated per-sample spike-in recovery (membrane-protected) but no reproducible difference between early-passage and senescent-source materials in orthogonal capture/protection signature across >=3 independent lots.",
+        "No reproducible linkage between orthogonal in vivo intact-EV verification and the short-interval ex vivo cytokine readout across replicates (i.e., capture-positive verification does not predict ex vivo modulation)."
+      ],
+      "minimum_discriminating_experiment": {
+        "experiment_id": "design-experiment-run-20261207T171056Z-c33f6fc5d6b7",
+        "question": "Does donor-MSC senescence mechanism (replicative-passage low p16/p21 versus SASP-rich induced senescence) causally alter orthogonal intact-EV analytical signatures in conditioned-medium-derived preparations and short-interval nasal→CSF/olfactory-mucosa recoverable intact-EV signal after matched intranasal dosing?",
+        "hypothesis_tested": "Conditioned medium from early-passage, low p16/p21 MSCs will yield an orthogonal intact-EV signature (capture-positive co-localization with particle peaks and detergent/protease-sensitive signal) and greater short-interval in vivo recoverable intact-EV evidence in nasal lavage/CSF/olfactory-mucosa after matched intranasal dosing compared with conditioned medium from late-passage, high p16/p21 MSCs or induced SASP-rich senescent MSCs.",
+        "required_material": [
+          "Donor-matched MSC cultures expanded to generate: (A) early-passage, low p16/p21 lots and (B) late-passage, high p16/p21 and (C) induced SASP-rich senescent lots (oxidative stress/irradiation) where feasible",
+          "Conditioned medium produced from each source-cell lot processed identically into: (1) enriched small-EV preparation (program-defined bounded fraction) and (2) concentrated conditioned medium (secretome-retaining)",
+          "Exogenous characterized intact-EV spike-in tracer (orthogonal species or isotope-labeled) for per-sample recovery control",
+          "Immuno-capture reagents for canonical EV surface markers (anti-CD63/CD9/CD81 or TIM4/AnxA5)",
+          "Particle counter (NTA or TRPS) and reagents",
+          "Density-gradient materials (iodixanol) or SEC fractionation setup and fraction collectors",
+          "Protease (proteinase K), RNase reagents and detergent (Triton X-100 or equivalent) for membrane-disruption controls",
+          "Short-interval in vivo rodent dosing capability with ability to collect nasal lavage, CSF (if feasible), and olfactory-mucosa/olfactory-bulb-adjacent tissue at predefined short post-dose intervals",
+          "Total protein assay reagents and consumables"
+        ],
+        "comparator": "Within-donor matched comparisons across senescence states (bounded small-EV fraction from early-passage baseline MSCs versus bounded fractions from replicative-passage senescent and induced SASP-rich senescent MSCs); include secretome-retaining controls and detergent+protease-disrupted aliquots.",
+        "control": "Positive control: characterized small EV preparation spiked and processed in parallel; Negative controls: buffer-only and detergent-disrupted samples; per-sample spike-in tracer recovery as internal assay control.",
+        "assay": "Orthogonal intact-EV workflow combined with short-interval in vivo sampling and orthogonal capture verification (particle counts per fraction, intact immuno-capture on fractions, detergent/protease protection testing, protected-cargo targeted assays, and short-interval in vivo orthogonal recovery from lavage/CSF/tissue).",
+        "primary_readout": "Co-localization of particle-count peaks with capture-positive fractions and loss of captured signal after detergent + protease/RNase in conditioned-medium-derived preparations; presence and relative magnitude of capture-positive signal and particle counts in short-interval nasal lavage/CSF/olfactory-mucosa samples after intranasal dosing comparing senescence states.",
+        "secondary_readouts": [
+          "Spike-in recovery percentage per fraction (qualitative: recovered & membrane-protected vs not recovered)",
+          "Protein:particle ratio differences between senescence conditions",
+          "Protected-cargo panel presence/absence in capture-positive fractions (optional)",
+          "Reproducibility across biological replicates (>=3 lots per condition)"
+        ],
+        "success_criterion": "Across >=3 independent donor-matched preparations, materials from one senescence mechanism (e.g., early-passage low-p16/p21) reproducibly show (A) capture-positive particle-peak co-localization and detergent/protease-sensitive captured signal in source material and (B) detectable capture-positive signal and particle co-localization in short-interval lavage/CSF/olfactory-mucosa samples after intranasal dosing; contrasting senescence mechanisms reproducibly fail these criteria under identical processing and dosing.",
+        "failure_criterion": "No reproducible difference between senescence mechanisms across >=3 replicates in orthogonal intact-EV signatures or in short-interval in vivo recoverability despite validated spike-in recovery, or spike-in recovery is inconsistent preventing controlled discrimination.",
+        "falsification_outcome": "If falsified, do not adopt senescence mechanism as a deterministic source-cell gate; pivot to alternative source/process variables (donor selection, media, fractionation) or secretome-centric product definitions. If spike-in control fails, redesign control/assay prior to concluding on senescence effects.",
+        "dependencies": [
+          "Robust senescence-state characterization (p16/p21 expression and SASP panel) for each source lot",
+          "Analytical validation of spike-in tracer recovery and capture/protection assay LLOQs prior to in vivo work",
+          "Animal protocol approvals for short-interval sampling"
+        ],
+        "evidence_ids": [
+          "ev-misev2023-quality-framework",
+          "ev-hermann-2023-neonatal-hi",
+          "ev-driedonks-2022-macaque-biodistribution"
+        ],
+        "complexity": "high",
+        "human_approval_state": "pending",
+        "execution_status": "proposed"
+      },
+      "dependencies": [
+        "Analytical development for sensitive intact-capture and spike-in detection in low-biomass lavage/CSF samples",
+        "Source-cell senescence characterization assays (p16/p21 and SASP panel) and defined MCB/WCB strategy",
+        "Access to short-interval in vivo sampling and rapid orthogonal capture workflows"
+      ],
+      "human_decisions_required": [
+        "Select operational senescence metrics (qPCR/protein thresholds for p16/p21 and specific SASP markers) and acceptance envelope for source-cell gate.",
+        "Authorize resource allocation for analytical development (spike-in tracer qualification, capture/protection LLOQ studies) and short-interval in vivo bridging."
+      ],
+      "reviewer_findings": [
+        {
+          "role": "evidence_verifier",
+          "conclusion": "Partially supported. MISEV2023 and rodent intranasal EV studies support the rationale for rigorous source-cell characterization and the translational uncertainty of intranasal delivery; a non-human-primate study contradicts reliable short-interval intranasal brain/CSF recoverability and highlights delivery/labeling/species risks. However, there is no direct experimental evidence in the canonical set that donor-MSC senescence mechanism causally determines orthogonal intact‑EV analytical signatures or short‑interval in vivo recoverability after intranasal dosing — this is an explicit evidence gap requiring the proposed controlled experiments.",
+          "supported": false,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "evidence_gap": "No canonical-evidence item provides direct causal data linking donor‑MSC senescence mechanism (replicative vs SASP-driven) to the proposed orthogonal intact‑EV capture/protection signature in conditioned‑medium fractions, nor to reproducible short‑interval intranasal recoverability in lavage/CSF/olfactory tissue. The proposal’s key mechanistic inference is unproven by the supplied evidence and therefore requires the specified within‑donor, senescence‑stratified orthogonal assays and matched in vivo short‑interval recovery experiments.",
+          "concerns": [
+            "Causal inference overreaches available evidence: MISEV2023 and rodent efficacy studies support source dependence and the need for orthogonal characterization but do not demonstrate that senescence mechanism specifically alters membrane integrity or in vivo recoverability.",
+            "Contradictory translational evidence: ev-driedonks-2022 shows poor intranasal CSF/brain detection in macaques, which undermines the downstream assumption that identifying a favorable source‑cell signature will yield recoverable intact EVs in larger species; alternative explanations (route, formulation, label sensitivity, mucociliary clearance) are plausible and noted in the proposal.",
+            "Assay sensitivity risk: low‑biomass lavage/CSF matrices and spike‑in recovery are nontrivial; MISEV2023 supports need for orthogonal controls, but no canonical evidence demonstrates the proposed analytic LLOQs in these matrices.",
+            "Potential confounding: differences attributed to senescence could instead reflect culture conditions, donor genetics, purification artifacts, labeling strategy, or species-specific delivery barriers; the proposal acknowledges this but the canonical evidence does not resolve it.",
+            "Attribution/labeling: ensure all literature findings remain presented as external canonical evidence (publications/guidelines). No canonical item should be described as SGL‑001 experimental proof; the proposal appears to avoid misattribution, but future drafts must continue to label proposal experiments as internal (SGL-001) and literature items by their citations."
+          ]
+        },
+        {
+          "role": "cmc_manufacturing",
+          "conclusion": "The proposal to gate donor-MSC lots by senescence mechanism and require an orthogonal intact-EV capture+protection signature plus short-interval in vivo recoverability is a plausible risk-reduction strategy but is not yet well supported by existing data. MISEV2023 and the neonatal MSC study provide indirect rationale for source-cell consistency and rigorous orthogonal characterization; macaque intranasal biodistribution data highlight substantial delivery and detectability risks that could overwhelm source-cell effects. Significant analytical, translational, and operational gaps must be addressed before adopting this as a manufacturing release gate.",
+          "supported": false,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "evidence_gap": "No program-specific data show a causal link between defined senescence mechanisms (p16/p21 and SASP profiles) and (A) reproducible orthogonal intact‑EV capture+protection signatures in conditioned‑medium-derived fractions, or (B) enhanced short‑interval intranasal recoverability in relevant large‑animal models. Also lacking are validated assay performance metrics (LLOQ, spike‑in recovery) for low‑biomass lavage/CSF matrices and controlled comparisons that separate source‑cell from formulation/route/labeling effects.",
+          "concerns": [
+            "Measurement feasibility: Developing capture+protection assays with validated LLOQ and reliable spike‑in recovery in nasal lavage/CSF (low biomass, high background) is high risk and must be demonstrated before interpretation.",
+            "Process sensitivity and lot comparability: Senescence-state assays (p16/p21, SASP panel) can be implemented, but biological variability between donors and culture lots may cause lot rejection or frequent rework unless clear quantitative acceptance envelopes are defined and linked to manufacturability.",
+            "Scale‑up risk: Enforcing a senescence‑mechanism gate may reduce available yields and complicate MCB/WCB strategies; immortalized or clonal lines (as in Hermann et al.) may mitigate but introduce other regulatory and comparability challenges.",
+            "Translational/route risk: Non‑human primate intranasal data (Driedonks et al.) show poor CSF/brain detection and prominent nasal retention, indicating that delivery/clearance/formulation or species differences could dominate outcomes regardless of source‑cell gating.",
+            "Stability and process robustness: The proposal requires reproducible production of conditioned medium and bounded fractions; small changes in fractionation, storage, or shipments could alter capture/protection readouts and confound lot comparability.",
+            "Measurement interference and specificity: Spike‑in tracers and capture reagents must be orthogonal and validated to exclude non‑vesicular protein or label artifacts (MISEV2023 warns about separation from non‑vesicular particles).",
+            "Operational burden: Additional assays and short‑interval in vivo bridging add time, cost, and animal use; decision thresholds for passing/failing lots must be set with cross‑functional agreement to avoid bottlenecks."
+          ]
+        },
+        {
+          "role": "mechanism",
+          "conclusion": "The proposal is biologically plausible and appropriately conservative in its assumptions, but it is not yet supported as a reliable source-cell gate. Existing preclinical rodent studies (intranasal EVs with functional effects) and MISEV2023 guidance support testing an orthogonal intact‑EV workflow and source‑cell characterization, while non‑human primate biodistribution data raise a clear translational caution. The planned experiment could discriminate a senescence-driven effect on analytic intact‑EV signatures in vitro, but substantial evidence gaps (assay sensitivity in low‑biomass matrices, spike‑in behavior, and confounding roles of formulation/route/species) mean the design as written will not by itself establish that senescence mechanism causally determines short‑interval intranasal recoverability in a translationally meaningful way. Proceeding is reasonable only after prioritized analytical validation and inclusion of controls to address delivery/formulation and species confounds.",
+          "supported": false,
+          "evidence_ids": [
+            "ev-misev2023-quality-framework",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-driedonks-2022-macaque-biodistribution",
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus"
+          ],
+          "evidence_gap": "Critical gaps: (1) validated limits-of-detection and recovery for the proposed intact‑EV spike‑in and capture/protection assays in low‑biomass nasal lavage/CSF matrices; (2) direct, program‑specific demonstration that senescence mechanism (p16/p21 + SASP) correlates with membrane‑protection signatures in conditioned medium when other source/process variables are tightly controlled; (3) matched in vivo comparisons controlling formulation, dosing/device, and labeling across species (rodent → larger animal) to separate source‑cell effects from delivery/clearance/labeling artifacts.",
+          "concerns": [
+            "Assay sensitivity and spike‑in control risk: low biomass of nasal lavage/CSF increases chance of inconsistent recovery or false negatives; without rigorous analytical LLOQ and spike‑in validation, negative in vivo outcomes cannot distinguish assay failure from true lack of recoverable intact EVs (supported by ev-misev2023-quality-framework).",
+            "Confounding by delivery/formulation/species: macaque data show poor intranasal detectability and heavy nasal retention (ev-driedonks-2022-macaque-biodistribution); differences may reflect route, dose, formulation, device, labeling, or mucociliary clearance rather than source‑cell senescence. The experiment must control or orthogonally test these variables to avoid misattributing causality to senescence mechanism.",
+            "Causal attribution to senescence mechanism is indirect: existing positive rodent efficacy reports (ev-zhuang-2011-intranasal-exosome; ev-kodali-2017-status-epilepticus; ev-hermann-2023-neonatal-hi) show functional outcomes after intranasal EVs but do not establish that senescence mechanism of donor MSCs determines membrane integrity or in vivo recoverability. The proposal’s inference that senescence mechanism drives downstream recoverability remains high uncertainty without matched within-donor controls and orthogonal readouts.",
+            "Readout linkage to mechanism and potency is unresolved: capture-positive, detergent‑sensitive signal and short‑interval recoverability are reasonable proximal readouts of membrane protection, but it is not established that these readouts predict functional PD or translational efficacy. The proposal notes this uncertainty but should plan PD‑linked secondary assays if intact‑EV recovery differs.",
+            "Discrimination of competing explanations: the experiment as proposed can test the in vitro analytic signature difference between senescence states, but unless in vivo work includes controls that vary formulation/device/label and a non‑EV secretome arm, it cannot convincingly disambiguate source‑cell effects from delivery/clearance artifacts in larger species.",
+            "Operational/manufacturing risk: implementing a senescence‑mechanism gate will add complexity to MCB/WCB and release testing; given the high uncertainty, premature adoption could unnecessarily cull productive lots without clear translational benefit (echoed by MISEV emphasis on transparent characterization)."
+          ]
+        }
+      ],
+      "adversary_objection": "The single strongest bounded objection is that intranasal short-interval recoverability and downstream detectability are dominated by delivery/formulation/labeling and species-specific clearance barriers rather than by donor-MSC senescence-state; therefore even a rigorously validated senescence-based source-cell gate could fail to predict in vivo recoverability or functional bridging, making the proposed gate ineffective for the intended translational decision. This is supported by non-human-primate intranasal data showing negligible brain/CSF signal and strong nasal retention despite EV material administration, and by consensus guidance emphasizing many orthogonal analytical confounders and the need for rigorous controls.",
+      "chair_rationale": "Concept is biologically plausible and merits experimental evaluation, but substantial analytical and translational gaps remain (validated LLOQ and spike‑in recovery in low‑biomass lavage/CSF, orthogonal controls for formulation/device/species confounds, and predefined senescence acceptance envelopes). Proceed to controlled testing only after those assay validations and cross‑functional approvals are in place.",
+      "determination": "needs_evidence",
+      "status": "reviewed",
+      "promotion_human_approved": false,
+      "novelty_statement": "This proposal operationalizes senescence *mechanism* (replicative vs SASP-driven) as a source-cell qualification attribute and mandates orthogonal intact-EV verification plus short-interval in vivo recoverability as go/no-go gates. When prior internal proposals focused on passage-number alone, this differs substantively by (A) specifying mechanistic senescence classification (SASP profile vs replication markers), (B) requiring paired short-interval in vivo orthogonal recovery as a downstream verification rather than relying on in vitro metrics alone, and (C) connecting the source-cell gate to an explicit spike-in-controlled, membrane-protection analytical workflow before advancing lots for scale-up.",
+      "distinguished_from_hypothesis_ids": [
+        "design-hypothesis-run-20260922T100526Z-e1fec6c837d8",
+        "design-hypothesis-run-20261006T120615Z-56c76d60abb4"
+      ],
+      "theme_id": "design-gap-source-cell",
+      "sequence_within_theme": 6
     }
   ],
   "proposed_experiments": [
@@ -18680,6 +18911,48 @@
       "complexity": "high",
       "human_approval_state": "pending",
       "execution_status": "proposed"
+    },
+    {
+      "experiment_id": "design-experiment-run-20261207T171056Z-c33f6fc5d6b7",
+      "question": "Does donor-MSC senescence mechanism (replicative-passage low p16/p21 versus SASP-rich induced senescence) causally alter orthogonal intact-EV analytical signatures in conditioned-medium-derived preparations and short-interval nasal→CSF/olfactory-mucosa recoverable intact-EV signal after matched intranasal dosing?",
+      "hypothesis_tested": "Conditioned medium from early-passage, low p16/p21 MSCs will yield an orthogonal intact-EV signature (capture-positive co-localization with particle peaks and detergent/protease-sensitive signal) and greater short-interval in vivo recoverable intact-EV evidence in nasal lavage/CSF/olfactory-mucosa after matched intranasal dosing compared with conditioned medium from late-passage, high p16/p21 MSCs or induced SASP-rich senescent MSCs.",
+      "required_material": [
+        "Donor-matched MSC cultures expanded to generate: (A) early-passage, low p16/p21 lots and (B) late-passage, high p16/p21 and (C) induced SASP-rich senescent lots (oxidative stress/irradiation) where feasible",
+        "Conditioned medium produced from each source-cell lot processed identically into: (1) enriched small-EV preparation (program-defined bounded fraction) and (2) concentrated conditioned medium (secretome-retaining)",
+        "Exogenous characterized intact-EV spike-in tracer (orthogonal species or isotope-labeled) for per-sample recovery control",
+        "Immuno-capture reagents for canonical EV surface markers (anti-CD63/CD9/CD81 or TIM4/AnxA5)",
+        "Particle counter (NTA or TRPS) and reagents",
+        "Density-gradient materials (iodixanol) or SEC fractionation setup and fraction collectors",
+        "Protease (proteinase K), RNase reagents and detergent (Triton X-100 or equivalent) for membrane-disruption controls",
+        "Short-interval in vivo rodent dosing capability with ability to collect nasal lavage, CSF (if feasible), and olfactory-mucosa/olfactory-bulb-adjacent tissue at predefined short post-dose intervals",
+        "Total protein assay reagents and consumables"
+      ],
+      "comparator": "Within-donor matched comparisons across senescence states (bounded small-EV fraction from early-passage baseline MSCs versus bounded fractions from replicative-passage senescent and induced SASP-rich senescent MSCs); include secretome-retaining controls and detergent+protease-disrupted aliquots.",
+      "control": "Positive control: characterized small EV preparation spiked and processed in parallel; Negative controls: buffer-only and detergent-disrupted samples; per-sample spike-in tracer recovery as internal assay control.",
+      "assay": "Orthogonal intact-EV workflow combined with short-interval in vivo sampling and orthogonal capture verification (particle counts per fraction, intact immuno-capture on fractions, detergent/protease protection testing, protected-cargo targeted assays, and short-interval in vivo orthogonal recovery from lavage/CSF/tissue).",
+      "primary_readout": "Co-localization of particle-count peaks with capture-positive fractions and loss of captured signal after detergent + protease/RNase in conditioned-medium-derived preparations; presence and relative magnitude of capture-positive signal and particle counts in short-interval nasal lavage/CSF/olfactory-mucosa samples after intranasal dosing comparing senescence states.",
+      "secondary_readouts": [
+        "Spike-in recovery percentage per fraction (qualitative: recovered & membrane-protected vs not recovered)",
+        "Protein:particle ratio differences between senescence conditions",
+        "Protected-cargo panel presence/absence in capture-positive fractions (optional)",
+        "Reproducibility across biological replicates (>=3 lots per condition)"
+      ],
+      "success_criterion": "Across >=3 independent donor-matched preparations, materials from one senescence mechanism (e.g., early-passage low-p16/p21) reproducibly show (A) capture-positive particle-peak co-localization and detergent/protease-sensitive captured signal in source material and (B) detectable capture-positive signal and particle co-localization in short-interval lavage/CSF/olfactory-mucosa samples after intranasal dosing; contrasting senescence mechanisms reproducibly fail these criteria under identical processing and dosing.",
+      "failure_criterion": "No reproducible difference between senescence mechanisms across >=3 replicates in orthogonal intact-EV signatures or in short-interval in vivo recoverability despite validated spike-in recovery, or spike-in recovery is inconsistent preventing controlled discrimination.",
+      "falsification_outcome": "If falsified, do not adopt senescence mechanism as a deterministic source-cell gate; pivot to alternative source/process variables (donor selection, media, fractionation) or secretome-centric product definitions. If spike-in control fails, redesign control/assay prior to concluding on senescence effects.",
+      "dependencies": [
+        "Robust senescence-state characterization (p16/p21 expression and SASP panel) for each source lot",
+        "Analytical validation of spike-in tracer recovery and capture/protection assay LLOQs prior to in vivo work",
+        "Animal protocol approvals for short-interval sampling"
+      ],
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "complexity": "high",
+      "human_approval_state": "pending",
+      "execution_status": "proposed"
     }
   ],
   "parked_hypothesis_ids": [],
@@ -20193,6 +20466,25 @@
       ],
       "measurement_concept": "Spike-in-controlled capture eluate applied to LPS-challenged microglia IL-6/TNF-α readouts ± detergent/protease",
       "human_approved": false
+    },
+    {
+      "attribute_id": "design-signature-run-20261207T171056Z-c33f6fc5d6b7-1",
+      "name": "Source-cell senescence mechanism (replicative vs SASP-induced)",
+      "group": "identity_markers",
+      "role": "exploratory_characterization_candidate",
+      "rationale": "Senescence mechanism is a biologically plausible determinant of EV membrane integrity and cargo; operationalizable by p16/p21 and SASP assays.",
+      "evidence_ids": [
+        "ev-misev2023-quality-framework",
+        "ev-hermann-2023-neonatal-hi"
+      ],
+      "uncertainty": "High: causal link to in vivo recoverability unproven.",
+      "source_hypothesis_id": "design-hypothesis-run-20261207T171056Z-c33f6fc5d6b7",
+      "source_hypothesis_ids": [
+        "design-hypothesis-run-20261207T171056Z-c33f6fc5d6b7",
+        "design-hypothesis-run-20261122T132653Z-d8aa2703f964"
+      ],
+      "measurement_concept": "Source-cell lot-level characterization: p16/p21 expression, SASP protein panel, and matched orthogonal intact-EV analytical signature (capture + protection) on conditioned-medium-derived fractions.",
+      "human_approved": false
     }
   ],
   "design_gaps": [
@@ -20242,15 +20534,16 @@
       "rationale": "Canonical Manufacturing records source qualification and cell-bank strategy as evidence gaps.",
       "evidence_ids": [],
       "status": "open",
-      "times_explored": 5,
-      "last_explored_at": "2026-11-22T13:26:53.589526Z",
-      "latest_hypothesis_id": "design-hypothesis-run-20261122T132653Z-d8aa2703f964",
+      "times_explored": 6,
+      "last_explored_at": "2026-12-07T17:10:56.840873Z",
+      "latest_hypothesis_id": "design-hypothesis-run-20261207T171056Z-c33f6fc5d6b7",
       "hypothesis_ids": [
         "design-hypothesis-run-20260922T100526Z-e1fec6c837d8",
         "design-hypothesis-run-20261006T120615Z-56c76d60abb4",
         "design-hypothesis-run-20261025T095409Z-dd3f2c311a7b",
         "design-hypothesis-run-20261109T140012Z-4ca927be929c",
-        "design-hypothesis-run-20261122T132653Z-d8aa2703f964"
+        "design-hypothesis-run-20261122T132653Z-d8aa2703f964",
+        "design-hypothesis-run-20261207T171056Z-c33f6fc5d6b7"
       ],
       "open_questions": [
         "Which source attributes merit comparative characterization?"
@@ -21079,7 +21372,14 @@
       "gap_id": "design-gap-mechanism-potency",
       "determination": "needs_manufacturing_assessment",
       "created_at": "2026-12-06T14:30:44.551383Z"
+    },
+    {
+      "run_id": "run-20261207T171056Z-c33f6fc5d6b7",
+      "hypothesis_id": "design-hypothesis-run-20261207T171056Z-c33f6fc5d6b7",
+      "gap_id": "design-gap-source-cell",
+      "determination": "needs_evidence",
+      "created_at": "2026-12-07T17:10:56.840873Z"
     }
   ],
-  "updated_at": "2026-12-06T14:30:44.551383Z"
+  "updated_at": "2026-12-07T17:10:56.840873Z"
 }
