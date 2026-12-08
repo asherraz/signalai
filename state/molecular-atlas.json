@@ -4,6 +4,33 @@
   "program_id": "SGL-001",
   "sources": [
     {
+      "source_id": "atlas-source-5d39eaa6f5512a8d",
+      "source_name": "Europe PMC",
+      "source_kind": "paper",
+      "record_id": "43091615",
+      "title": "Bone Marrow-Derived CD133+ Cells in Ischemic Heart Disease: Clinical and Paracrine Evidence-A Scoping Review and Proposed Potency Development Framework.",
+      "source_url": "https://europepmc.org/article/MED/43091615",
+      "publication_date": "2026-11-12",
+      "authors": [
+        "Scianna S, Taramasso M."
+      ],
+      "journal": "Medicina (Kaunas)",
+      "doi": "10.3390/medicina62112218",
+      "pmid": "43091615",
+      "dataset_accession": null,
+      "layers": [
+        "functional_potency"
+      ],
+      "search_query": "potency identity characterization product-specific evidence linking measures to reproducible lot comparison program-specific orthogonal criteria intended product a fit-for-purpose assay linked defined attributes",
+      "discovered_at": "2026-12-08T16:49:47.882964Z",
+      "review_status": "triage_required",
+      "provenance_note": "Discovered from Europe PMC metadata; the full text and underlying data have not been reviewed.",
+      "data_use_note": "Metadata-only discovery. Any full-text or dataset use remains subject to its license and repository terms.",
+      "review_package": null,
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
       "source_id": "atlas-source-d3fb4551dc254c98",
       "source_name": "Europe PMC",
       "source_kind": "paper",
@@ -5802,7 +5829,7 @@
       "coverage": "low",
       "main_gap": "Link donor and source-cell state to reproducible product attributes.",
       "reviewed_source_count": 0,
-      "candidate_source_count": 21
+      "candidate_source_count": 23
     },
     {
       "layer": "manufacturing_process",
@@ -5810,7 +5837,7 @@
       "coverage": "low",
       "main_gap": "Connect process variables to lot composition and potency.",
       "reviewed_source_count": 0,
-      "candidate_source_count": 4
+      "candidate_source_count": 6
     },
     {
       "layer": "surface_chemistry",
@@ -5818,7 +5845,7 @@
       "coverage": "low",
       "main_gap": "Resolve proteins, glycans, lipids, and targeting relevance across lots.",
       "reviewed_source_count": 0,
-      "candidate_source_count": 6
+      "candidate_source_count": 7
     },
     {
       "layer": "rna_cargo",
@@ -5826,7 +5853,7 @@
       "coverage": "moderate",
       "main_gap": "Separate measured cargo from causal and functional cargo.",
       "reviewed_source_count": 0,
-      "candidate_source_count": 8
+      "candidate_source_count": 11
     },
     {
       "layer": "protein_cargo",
@@ -5834,7 +5861,7 @@
       "coverage": "moderate",
       "main_gap": "Establish orthogonal quantification and lot reproducibility.",
       "reviewed_source_count": 0,
-      "candidate_source_count": 12
+      "candidate_source_count": 15
     },
     {
       "layer": "lipid_and_metabolite_cargo",
@@ -5842,7 +5869,7 @@
       "coverage": "low",
       "main_gap": "Define composition, stability, and biological relevance.",
       "reviewed_source_count": 0,
-      "candidate_source_count": 4
+      "candidate_source_count": 7
     },
     {
       "layer": "soluble_secretome",
@@ -5858,7 +5885,7 @@
       "coverage": "low",
       "main_gap": "Validate assays linking composition to a relevant biological response.",
       "reviewed_source_count": 0,
-      "candidate_source_count": 3
+      "candidate_source_count": 7
     },
     {
       "layer": "product_signature",
@@ -5875,17 +5902,21 @@
     "extracellular vesicle glycomics surface lipidomics targeting",
     "MSC secretome proteomics potency assay manufacturing"
   ],
-  "last_discovery_at": "2026-12-07T17:13:21.396529Z",
-  "last_processing_at": "2026-12-08T05:29:19.008169Z",
+  "last_discovery_at": "2026-12-08T16:49:47.882964Z",
+  "last_processing_at": "2026-12-08T16:51:45.174080Z",
   "discovery_errors": [
-    "Europe PMC discovery failed for one configured query: TimeoutError",
-    "OmicsDI discovery failed for one configured query: HTTPError",
     "OmicsDI discovery failed for one configured query: HTTPError",
     "Europe PMC discovery failed for one configured query: TimeoutError",
+    "OmicsDI discovery failed for one configured query: HTTPError",
+    "Europe PMC discovery failed for one configured query: TimeoutError",
+    "OmicsDI discovery failed for one configured query: HTTPError",
     "OmicsDI discovery failed for one configured query: HTTPError",
     "OmicsDI discovery failed for one configured query: HTTPError"
   ],
-  "processing_errors": [],
+  "processing_errors": [
+    "atlas-source-84d0ea908e438ee0: TimeoutError",
+    "atlas-source-2d178f38de14dd4c: TimeoutError"
+  ],
   "scientific_insights": [
     {
       "insight_id": "insight-67d6afdb6a8d533e",
@@ -6049,5 +6080,5 @@
       "updated_at": "2026-12-08T05:21:59.660627Z"
     }
   ],
-  "updated_at": "2026-12-08T05:33:15.034989Z"
+  "updated_at": "2026-12-08T16:52:47.512374Z"
 }

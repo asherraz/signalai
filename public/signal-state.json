@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:49:43.834142Z",
+  "generatedAt": "2026-12-08T16:52:47.578030Z",
   "version": "2.0",
   "status": "awaiting_human_review",
   "program": {
@@ -23498,7 +23498,7 @@
         "coverage": "low",
         "main_gap": "Link donor and source-cell state to reproducible product attributes.",
         "reviewed_source_count": 0,
-        "candidate_source_count": 21
+        "candidate_source_count": 23
       },
       {
         "layer": "manufacturing_process",
@@ -23506,7 +23506,7 @@
         "coverage": "low",
         "main_gap": "Connect process variables to lot composition and potency.",
         "reviewed_source_count": 0,
-        "candidate_source_count": 4
+        "candidate_source_count": 6
       },
       {
         "layer": "surface_chemistry",
@@ -23514,7 +23514,7 @@
         "coverage": "low",
         "main_gap": "Resolve proteins, glycans, lipids, and targeting relevance across lots.",
         "reviewed_source_count": 0,
-        "candidate_source_count": 6
+        "candidate_source_count": 7
       },
       {
         "layer": "rna_cargo",
@@ -23522,7 +23522,7 @@
         "coverage": "moderate",
         "main_gap": "Separate measured cargo from causal and functional cargo.",
         "reviewed_source_count": 0,
-        "candidate_source_count": 8
+        "candidate_source_count": 11
       },
       {
         "layer": "protein_cargo",
@@ -23530,7 +23530,7 @@
         "coverage": "moderate",
         "main_gap": "Establish orthogonal quantification and lot reproducibility.",
         "reviewed_source_count": 0,
-        "candidate_source_count": 12
+        "candidate_source_count": 15
       },
       {
         "layer": "lipid_and_metabolite_cargo",
@@ -23538,7 +23538,7 @@
         "coverage": "low",
         "main_gap": "Define composition, stability, and biological relevance.",
         "reviewed_source_count": 0,
-        "candidate_source_count": 4
+        "candidate_source_count": 7
       },
       {
         "layer": "soluble_secretome",
@@ -23554,7 +23554,7 @@
         "coverage": "low",
         "main_gap": "Validate assays linking composition to a relevant biological response.",
         "reviewed_source_count": 0,
-        "candidate_source_count": 3
+        "candidate_source_count": 7
       },
       {
         "layer": "product_signature",
@@ -23573,16 +23573,33 @@
     ],
     "discovery_counts": {
       "discovered": 0,
-      "triage_required": 42,
+      "triage_required": 43,
       "eligible_for_review": 28,
       "reviewed": 0,
       "rejected": 86,
-      "papers": 153,
+      "papers": 154,
       "public_omics_datasets": 3
     },
     "source_status": "One or more sources were unavailable; prior records were preserved.",
-    "processing_status": "Candidate processing is current.",
+    "processing_status": "One or more candidates could not be processed; they remain queued for a later run.",
     "recent_discoveries": [
+      {
+        "source_id": "atlas-source-5d39eaa6f5512a8d",
+        "source_name": "Europe PMC",
+        "source_kind": "paper",
+        "record_id": "43091615",
+        "title": "Bone Marrow-Derived CD133+ Cells in Ischemic Heart Disease: Clinical and Paracrine Evidence-A Scoping Review and Proposed Potency Development Framework.",
+        "source_url": "https://europepmc.org/article/MED/43091615",
+        "publication_date": "2026-11-12",
+        "dataset_accession": null,
+        "layers": [
+          "functional_potency"
+        ],
+        "review_status": "triage_required",
+        "relevance_summary": null,
+        "access_level": null,
+        "processed_at": null
+      },
       {
         "source_id": "atlas-source-d3fb4551dc254c98",
         "source_name": "Europe PMC",
@@ -23756,23 +23773,6 @@
         "relevance_summary": "Potentially relevant to surface chemistry, manufacturing process; requires human scientific review before use as SGL-001 evidence.",
         "access_level": "abstract",
         "processed_at": "2026-12-08T05:29:19.008169Z"
-      },
-      {
-        "source_id": "atlas-source-58a0b1dd38d91a1c",
-        "source_name": "Europe PMC",
-        "source_kind": "paper",
-        "record_id": "43102512",
-        "title": "Expansion medium shapes molecular profiles of adipose-derived stem/stromal cells: implications for the development of future cell-based medicinal products.",
-        "source_url": "https://europepmc.org/article/MED/43102512",
-        "publication_date": "2026-11-27",
-        "dataset_accession": null,
-        "layers": [
-          "cell_source"
-        ],
-        "review_status": "eligible_for_review",
-        "relevance_summary": "Potentially relevant to cell source; requires human scientific review before use as SGL-001 evidence.",
-        "access_level": "metadata_only",
-        "processed_at": "2026-11-29T14:24:00.998832Z"
       }
     ],
     "candidate_records": [
@@ -24297,6 +24297,24 @@
         "access_level": "metadata_only",
         "discovered_at": "2026-09-25T12:14:30.939017Z",
         "processed_at": "2026-09-28T11:11:07.133209Z"
+      },
+      {
+        "source_id": "atlas-source-5d39eaa6f5512a8d",
+        "source_name": "Europe PMC",
+        "source_kind": "paper",
+        "record_id": "43091615",
+        "title": "Bone Marrow-Derived CD133+ Cells in Ischemic Heart Disease: Clinical and Paracrine Evidence-A Scoping Review and Proposed Potency Development Framework.",
+        "source_url": "https://europepmc.org/article/MED/43091615",
+        "publication_date": "2026-11-12",
+        "dataset_accession": null,
+        "layers": [
+          "functional_potency"
+        ],
+        "review_status": "triage_required",
+        "relevance_summary": null,
+        "access_level": null,
+        "discovered_at": "2026-12-08T16:49:47.882964Z",
+        "processed_at": null
       },
       {
         "source_id": "atlas-source-0c4af3c694a004ad",
@@ -26460,20 +26478,20 @@
     "prohibited_submission": "Do not submit patient identifiers, protected health information, credentials, confidential files, or human-level omics through the public website.",
     "cta_primary": "Register a dataset",
     "cta_secondary": "Discuss a collaboration",
-    "last_discovery_at": "2026-12-07T17:13:21.396529Z",
-    "last_processing_at": "2026-12-08T05:29:19.008169Z",
+    "last_discovery_at": "2026-12-08T16:49:47.882964Z",
+    "last_processing_at": "2026-12-08T16:51:45.174080Z",
     "scientificIntelligence": {
-      "total_discovered_sources": 156,
+      "total_discovered_sources": 157,
       "new_discoveries_over_time": {
         "2026-09": 42,
         "2026-10": 46,
         "2026-11": 58,
-        "2026-12": 10
+        "2026-12": 11
       },
       "screening_status_counts": {
         "eligible_for_review": 28,
         "rejected": 86,
-        "triage_required": 42
+        "triage_required": 43
       },
       "source_counts_by_scientific_domain": {
         "brain_aging": 1,
@@ -26484,13 +26502,35 @@
         "manufacturing": 6,
         "mechanism_of_action": 38,
         "neuroregeneration": 8,
-        "potency": 6,
+        "potency": 7,
         "product_identity": 7,
         "secretome_biology": 3,
         "source_cell_biology": 23,
         "translational_evidence": 27
       },
       "discovery_records": [
+        {
+          "source_id": "atlas-source-5d39eaa6f5512a8d",
+          "title": "Bone Marrow-Derived CD133+ Cells in Ischemic Heart Disease: Clinical and Paracrine Evidence-A Scoping Review and Proposed Potency Development Framework.",
+          "authors": [
+            "Scianna S, Taramasso M."
+          ],
+          "journal": "Medicina (Kaunas)",
+          "publication_date": "2026-11-12",
+          "discovery_date": "2026-12-08T16:49:47.882964Z",
+          "doi": "10.3390/medicina62112218",
+          "pmid": "43091615",
+          "persistent_identifier": "43091615",
+          "source_url": "https://europepmc.org/article/MED/43091615",
+          "scientific_domains": [
+            "potency"
+          ],
+          "screening_status": "triage_required",
+          "concise_source_grounded_finding": null,
+          "program_relevance": null,
+          "evidence_qualification_status": "screened_research_candidate",
+          "access_level": null
+        },
         {
           "source_id": "atlas-source-dbacfddb07b0f310",
           "title": "Engineered mesenchymal stem cells for premature ovarian insufficiency: Targeted strategies to overcome clinical translation bottlenecks (Review).",
@@ -29862,6 +29902,28 @@
       ],
       "latest_discoveries": [
         {
+          "source_id": "atlas-source-5d39eaa6f5512a8d",
+          "title": "Bone Marrow-Derived CD133+ Cells in Ischemic Heart Disease: Clinical and Paracrine Evidence-A Scoping Review and Proposed Potency Development Framework.",
+          "authors": [
+            "Scianna S, Taramasso M."
+          ],
+          "journal": "Medicina (Kaunas)",
+          "publication_date": "2026-11-12",
+          "discovery_date": "2026-12-08T16:49:47.882964Z",
+          "doi": "10.3390/medicina62112218",
+          "pmid": "43091615",
+          "persistent_identifier": "43091615",
+          "source_url": "https://europepmc.org/article/MED/43091615",
+          "scientific_domains": [
+            "potency"
+          ],
+          "screening_status": "triage_required",
+          "concise_source_grounded_finding": null,
+          "program_relevance": null,
+          "evidence_qualification_status": "screened_research_candidate",
+          "access_level": null
+        },
+        {
           "source_id": "atlas-source-dbacfddb07b0f310",
           "title": "Engineered mesenchymal stem cells for premature ovarian insufficiency: Targeted strategies to overcome clinical translation bottlenecks (Review).",
           "authors": [
@@ -30482,26 +30544,6 @@
           "pmid": "43064877",
           "persistent_identifier": "43064877",
           "source_url": "https://europepmc.org/article/MED/43064877",
-          "scientific_domains": [],
-          "screening_status": "rejected",
-          "concise_source_grounded_finding": null,
-          "program_relevance": "No configured Molecular Atlas layer was identified during bounded screening.",
-          "evidence_qualification_status": "rejected",
-          "access_level": "metadata_only"
-        },
-        {
-          "source_id": "atlas-source-01dcb2d035fffa6f",
-          "title": "TLR3-primed ADSC exosomes reverse osteoarthritis through PSMD14-mediated K63-linked deubiquitination of fibrillarin",
-          "authors": [
-            "Wan Z, Wang X, Fu Z, Xu F, Wang Z, Huang Y, Song X, Tan X, Dai G, Duan X, Gong X, Chen G, Yang L."
-          ],
-          "journal": "J Orthop Translat",
-          "publication_date": "2026-11-01",
-          "discovery_date": "2026-11-23T16:09:05.417554Z",
-          "doi": null,
-          "pmid": null,
-          "persistent_identifier": "PMC13788586",
-          "source_url": "https://europepmc.org/article/MED/PMC13788586",
           "scientific_domains": [],
           "screening_status": "rejected",
           "concise_source_grounded_finding": null,
