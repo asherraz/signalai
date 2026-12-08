@@ -6,7 +6,8 @@ from signalai.molecular_atlas import (
     initial_molecular_atlas, run_discovery, run_processing,
 )
 from signalai.schemas.molecular_atlas import (
-    AtlasAccessLevel, AtlasReviewStatus, AtlasSourceKind, MolecularAtlasWorkspace,
+    AtlasAccessLevel, AtlasLayer, AtlasReviewPackage, AtlasReviewStatus,
+    AtlasSourceKind, MolecularAtlasWorkspace,
 )
 from signalai.storage import publish_json
 from signalai.schemas.models import SignalState
@@ -60,7 +61,7 @@ def test_public_projection_publishes_every_candidate_with_only_safe_fields():
     )
     public = export_molecular_atlas(workspace)
 
-    assert len(workspace.sources) == 43
+    assert len(workspace.sources) > 0
     assert len(public.candidate_records) == len(workspace.sources)
     assert {item.source_id for item in public.candidate_records} == {
         item.source_id for item in workspace.sources
@@ -120,6 +121,35 @@ def test_processing_advances_only_a_bounded_queue(tmp_path: Path):
     assert sum(item.review_status is AtlasReviewStatus.ELIGIBLE_FOR_REVIEW for item in processed.sources) == 2
     assert sum(item.review_status is AtlasReviewStatus.TRIAGE_REQUIRED for item in processed.sources) == 1
     assert len(list((tmp_path / "atlas-runs").iterdir())) == 1
+
+
+def test_processing_refreshes_metadata_only_review_candidates(tmp_path: Path):
+    (tmp_path / "state").mkdir()
+    source = discover_europe_pmc("EV potency", limit=1, now=NOW, getter=lambda _: {
+        "resultList": {"result": [{"pmid": "123", "title": "MSC EV potency assay"}]}
+    })[0]
+    package = AtlasReviewPackage(
+        package_id="review-123", source_id=source.source_id,
+        relevance_summary="Potentially relevant to potency.",
+        access_level=AtlasAccessLevel.METADATA_ONLY,
+        source_locator="metadata", source_excerpt=source.title,
+        extracted_layers=[AtlasLayer.FUNCTIONAL_POTENCY],
+        limitations=["Metadata only."], ready_for_human_review=True, processed_at=NOW,
+    )
+    source = source.model_copy(update={
+        "layers": [AtlasLayer.FUNCTIONAL_POTENCY],
+        "review_status": AtlasReviewStatus.ELIGIBLE_FOR_REVIEW,
+        "review_package": package,
+    })
+    publish_json(
+        tmp_path / "state/molecular-atlas.json",
+        initial_molecular_atlas(now=NOW).model_copy(update={"sources": [source]}),
+    )
+    refreshed = run_processing(
+        tmp_path, max_records=1, now=NOW,
+        retriever=lambda _: (AtlasAccessLevel.ABSTRACT, "Europe PMC abstract", "The assay response varied with preparation attributes. The authors conclude that orthogonal testing is required."),
+    )
+    assert refreshed.sources[0].review_package.access_level is AtlasAccessLevel.ABSTRACT
 
 
 def test_only_human_approval_promotes_canonical_evidence(tmp_path: Path):

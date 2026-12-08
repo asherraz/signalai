@@ -119,6 +119,7 @@ class PublicClinicSimulation(SignalModel):
     recent_days: list[SyntheticProtocolDay] = Field(default_factory=list, alias="recentDays")
     total_simulated_days: int = Field(ge=0, alias="totalSimulatedDays")
     updated_at: datetime = Field(alias="updatedAt")
+    schedule_status: Literal["on_demand"] = Field(default="on_demand", alias="scheduleStatus")
 
     @model_validator(mode="after")
     def validate_public(self):

@@ -59,6 +59,7 @@ class MatterStatus(StrEnum):
     IN_REVIEW = "in_review"
     COMPLETED = "completed"
     DEFERRED = "deferred"
+    BLOCKED = "blocked"
 
 
 class ReviewerRole(StrEnum):
@@ -107,7 +108,7 @@ class DevelopmentMatter(SignalModel):
             value = getattr(self, field)
             if value is not None:
                 object.__setattr__(self, field, _require_timezone(value, field))
-        if self.status is MatterStatus.OPEN and self.selected_at is not None:
+        if self.status in {MatterStatus.OPEN, MatterStatus.BLOCKED, MatterStatus.DEFERRED} and self.selected_at is not None:
             raise ValueError("open matters cannot have selected_at")
         if self.status is MatterStatus.COMPLETED:
             if self.completed_at is None or not self.determination or not self.next_action:

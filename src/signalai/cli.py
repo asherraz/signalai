@@ -11,6 +11,7 @@ from signalai.clinic_index import ClinicIndexer, enrich_selected, import_clinic_
 from signalai.schemas.clinic_intelligence import ClinicIntelligenceDataset
 from signalai.daily import DailyRunOrchestrator
 from signalai.live import LiveRunOrchestrator
+from signalai.development_orchestrator import DevelopmentOrchestrator
 from signalai.material_change import repository_has_material_change
 from signalai.legacy_migration import migrate_legacy_workspace, write_migration_outputs
 from signalai.orchestrator import MilestoneOneOrchestrator
@@ -19,6 +20,8 @@ from signalai.clinic_simulation import advance_simulation
 from signalai.design_lab import DesignLabOrchestrator
 from signalai.product_strategy import ProductStrategyOrchestrator
 from signalai.molecular_atlas import approve_source, run_discovery, run_processing
+from signalai.development_summary import write_weekly_development_summary
+from signalai.scientific_intelligence import run_scientific_synthesis
 from signalai.schemas import (
     DevelopmentAgenda,
     SignalState,
@@ -55,8 +58,10 @@ def agenda_daily_main() -> None:
 
 def daily_main() -> None:
     root = Path.cwd()
-    run = LiveRunOrchestrator(client=OpenAIResponsesClient.from_env(), root=root).run()
-    print(f"Completed live run {run.run_id}")
+    # The development orchestrator initializes a model client only when its
+    # deterministic scheduler selects a full SignalRB review.
+    check = DevelopmentOrchestrator(root=root).run()
+    print(f"Completed development check {check.check_id}")
 
 
 def design_lab_main() -> None:
@@ -91,6 +96,24 @@ def strategy_main() -> None:
 
 def should_commit_main() -> None:
     raise SystemExit(0 if repository_has_material_change(Path.cwd()) else 1)
+
+
+def weekly_summary_main() -> None:
+    path = write_weekly_development_summary(Path.cwd())
+    print(f"Published weekly development summary {path}")
+
+
+def molecular_atlas_synthesize_main() -> None:
+    root = Path.cwd()
+    workspace = run_scientific_synthesis(
+        root,
+        max_new_insights=int(environ.get("SIGNALAI_ATLAS_INSIGHT_LIMIT", "8")),
+    )
+    publish_current_public_state(root)
+    print(
+        f"Scientific synthesis: {len(workspace.scientific_insights)} insights, "
+        f"{len(workspace.targeted_queries)} targeted queries"
+    )
 
 
 def migrate_legacy_main() -> None:

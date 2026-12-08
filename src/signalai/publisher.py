@@ -41,6 +41,8 @@ from signalai.schemas import (
 )
 from signalai.storage import publish_json
 from signalai.workspace_export import export_workspace, validate_workspace_references
+from signalai.development_export import export_development_operations
+from signalai.schemas.development_ops import DevelopmentOperationsState
 
 
 def build_current_public_state(
@@ -86,6 +88,13 @@ def build_current_public_state(
     history_path = root / "state" / "live-runs.json"
     docket = DevelopmentDocket.model_validate_json(docket_path.read_text(encoding="utf-8")) if docket_path.exists() else None
     history = LiveRunHistory.model_validate_json(history_path.read_text(encoding="utf-8")) if history_path.exists() else None
+    operations_path = root / "state" / "development-operations.json"
+    development_operations = None
+    if operations_path.exists() and docket is not None:
+        development_operations = export_development_operations(
+            DevelopmentOperationsState.model_validate_json(operations_path.read_text(encoding="utf-8")),
+            docket,
+        )
     agenda_path = root / "state" / "development-agenda.json"
     agenda = (
         DevelopmentAgenda.model_validate_json(agenda_path.read_text(encoding="utf-8"))
@@ -197,6 +206,7 @@ def build_current_public_state(
         intelligence_feed=feed,
         live_intelligence=live_intelligence,
         clinic_simulation=clinic_simulation,
+        development_operations=development_operations,
     )
     if history and history.runs:
         public = public.model_copy(update={"signal_rb": export_signalrb(root, scientific, history)})

@@ -23,6 +23,7 @@ from signalai.schemas.molecular_atlas import (
 from signalai.storage import publish_json
 from signalai.storage import RunStore, new_run_id
 from signalai.schemas.models import Evidence, EvidenceKind, SignalState
+from signalai.scientific_intelligence import export_scientific_intelligence
 
 
 DEFAULT_QUERIES = [
@@ -90,6 +91,9 @@ def discover_europe_pmc(query: str, *, limit: int, now: datetime, getter: Callab
             source_url=f"https://europepmc.org/article/MED/{record_id}",
             publication_date=str(item.get("firstPublicationDate") or item.get("pubYear") or "") or None,
             authors=[str(item.get("authorString"))] if item.get("authorString") else [],
+            journal=str(item.get("journalTitle") or "").strip() or None,
+            doi=str(item.get("doi") or "").strip() or None,
+            pmid=str(item.get("pmid") or "").strip() or None,
             layers=infer_layers(f"{title} {item.get('journalTitle', '')}"), search_query=query,
             discovered_at=now, review_status=AtlasReviewStatus.TRIAGE_REQUIRED,
             provenance_note="Discovered from Europe PMC metadata; the full text and underlying data have not been reviewed.",
@@ -147,7 +151,7 @@ def retrieve_source_material(source: MolecularAtlasSource, *, text_getter=_get_t
                              json_getter=_get_json) -> tuple[AtlasAccessLevel, str, str]:
     """Retrieve a bounded, public source excerpt without downloading raw omics files."""
     if source.source_kind is AtlasSourceKind.PAPER:
-        url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{urlencode({'query': f'EXT_ID:{source.record_id}', 'format': 'json', 'pageSize': 1})}"
+        url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{urlencode({'query': f'EXT_ID:{source.record_id}', 'format': 'json', 'resultType': 'core', 'pageSize': 1})}"
         payload = json_getter(url)
         results = payload.get("resultList", {}).get("result", [])
         if not results:
@@ -200,7 +204,26 @@ def run_processing(root: Path, *, max_records: int = 2, now: datetime | None = N
     timestamp = now or datetime.now(timezone.utc)
     path = root / "state" / "molecular-atlas.json"
     workspace = MolecularAtlasWorkspace.model_validate_json(path.read_text(encoding="utf-8"))
-    selected = [item for item in workspace.sources if item.review_status is AtlasReviewStatus.TRIAGE_REQUIRED][:max_records]
+    layer_rank = {
+        AtlasLayer.FUNCTIONAL_POTENCY: 0,
+        AtlasLayer.MANUFACTURING_PROCESS: 1,
+        AtlasLayer.PRODUCT_SIGNATURE: 2,
+        AtlasLayer.SURFACE_CHEMISTRY: 3,
+        AtlasLayer.CELL_SOURCE: 4,
+    }
+    refreshable = [
+        item for item in workspace.sources
+        if item.review_status is AtlasReviewStatus.ELIGIBLE_FOR_REVIEW
+        and item.review_package
+        and item.review_package.access_level is AtlasAccessLevel.METADATA_ONLY
+    ]
+    refreshable.sort(key=lambda item: (
+        min((layer_rank.get(layer, 5) for layer in item.layers), default=6),
+        item.review_package.processed_at,
+        item.source_id,
+    ))
+    triage = [item for item in workspace.sources if item.review_status is AtlasReviewStatus.TRIAGE_REQUIRED]
+    selected = [*refreshable, *triage][:max_records]
     run_id = new_run_id()
     store = RunStore(root / "atlas-runs", run_id)
     store.write_json("00-run-input.json", {"run_id": run_id, "source_ids": [item.source_id for item in selected], "max_records": max_records})
@@ -287,7 +310,11 @@ def run_discovery(root: Path, *, limit_per_query: int = 5, now: datetime | None 
                  if path.exists() else initial_molecular_atlas(now=timestamp))
     discovered: list[MolecularAtlasSource] = []
     errors: list[str] = []
-    for query in workspace.search_queries:
+    queries = list(dict.fromkeys([
+        *workspace.search_queries,
+        *(item.query for item in workspace.targeted_queries if item.status.value == "active"),
+    ]))
+    for query in queries:
         for source_name, discoverer in (("Europe PMC", paper_discoverer), ("OmicsDI", omics_discoverer)):
             try:
                 discovered.extend(discoverer(query, limit=limit_per_query, now=timestamp))
@@ -393,4 +420,5 @@ def export_molecular_atlas(workspace: MolecularAtlasWorkspace) -> PublicMolecula
         cta_primary="Register a dataset", cta_secondary="Discuss a collaboration",
         last_discovery_at=workspace.last_discovery_at,
         last_processing_at=workspace.last_processing_at,
+        scientificIntelligence=export_scientific_intelligence(workspace),
     )

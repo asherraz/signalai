@@ -362,7 +362,31 @@ python -m signalai clinic-simulate 2026-09-17
 The simulation is deterministic, uses no patient data, specifies no clinical dose,
 and never updates canonical evidence or SGL-001 therapeutic state. Generated values
 cannot establish safety, efficacy, exposure, potency or clinical feasibility. The
-daily workflow advances it only after the bounded intelligence cycle succeeds.
+scheduled workflow does not advance it. Simulation remains available only through
+the explicit command or the manual workflow-dispatch option.
+
+## Development operations
+
+`python -m signalai daily` performs a dependency-aware development check before
+invoking a SignalRB reviewer panel. Repeated evidence-gap outcomes become
+deduplicated records in `state/development-operations.json`, with explicit work
+items, owners, dependencies, acceptance criteria, and human gates. A blocked
+matter is reconsidered only when its declared dependency fingerprint changes;
+elapsed time alone cannot reopen it. A check with no actionable work succeeds as
+an idle/awaiting-input outcome and does not manufacture scientific activity.
+
+New hypothesis generation and the synthetic clinic demonstration are on-demand.
+The scheduled daily workflow checkpoints each validated stage separately so a
+later Molecular Atlas or optional stage failure cannot erase an earlier valid
+development artifact. `python -m signalai weekly-summary` produces a factual
+weekly operations summary from recorded checks and blockers.
+
+Molecular Atlas separates discovered literature, screened candidates,
+research-qualified sources, and human-approved canonical Evidence. Run
+`python -m signalai molecular-atlas-synthesize` after bounded processing to
+create source-grounded Scientific Insights, targeted gap queries, and stable
+knowledge relationships. Metadata-only records remain visible in the discovery
+feed but cannot produce a scientific finding or insight.
 
 ## Data conventions
 

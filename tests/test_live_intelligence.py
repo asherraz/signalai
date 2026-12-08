@@ -787,13 +787,13 @@ class InvalidSchema:
         raise t.MalformedStructuredOutputError('invalid schema after repair')
 client = t.FailingClient() if mode == 'network' else InvalidSchema() if mode == 'schema' else t.ScriptedClient(t._unsupported_outputs())
 sys.argv = ['signalai', 'daily']
-with patch('signalai.cli.OpenAIResponsesClient.from_env', return_value=client):
+with patch('signalai.development_orchestrator.OpenAIResponsesClient.from_env', return_value=client):
     runpy.run_module('signalai', run_name='__main__')
 """
     result = subprocess.run([sys.executable, "-c", script], cwd=root, capture_output=True, text=True)
     assert result.returncode == expected_code, result.stderr
     if expected_code == 0:
-        assert "Completed live run" in result.stdout
+        assert "Completed development check" in result.stdout
         public = json.loads((root / "public/signal-state.json").read_text())
         assert public["signalRB"]["latestReview"]["determination_type"] == "evidence_gap"
     else:

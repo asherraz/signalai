@@ -2,6 +2,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import pytest
 
 from signalai.legacy_migration import migrate_legacy_workspace
 from signalai.schemas import DevelopmentAgenda, SignalState, TherapeuticAssetWorkspace
@@ -13,6 +14,11 @@ LEGACY_ROOT = Path("/Users/raziel/Desktop/signalAgent")
 CARGO_PATH = LEGACY_ROOT / "artifacts" / "data" / "mirna-cargo.json"
 FORMULATION_PATH = LEGACY_ROOT / "artifacts" / "data" / "formulation.json"
 JURISDICTIONS_PATH = LEGACY_ROOT / "state" / "jurisdictions.json"
+
+pytestmark = pytest.mark.skipif(
+    not all(path.exists() for path in (CARGO_PATH, FORMULATION_PATH, JURISDICTIONS_PATH)),
+    reason="read-only legacy signalAgent fixture repository is not present",
+)
 
 
 def _hash(path: Path) -> str:

@@ -37,6 +37,7 @@ EXPECTED_TOP_LEVEL_FIELDS = {
     "productStrategy",
     "clinicalNetworkOpportunity",
     "molecularAtlas",
+    "developmentOperations",
 }
 
 

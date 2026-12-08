@@ -458,13 +458,15 @@ def test_experiment_proposal_cannot_contain_result_fields():
         ExperimentProposal.model_validate(data)
 
 
-def test_daily_workflow_runs_design_lab_between_intelligence_and_simulation():
+def test_daily_workflow_keeps_design_lab_and_simulation_on_demand():
     workflow = (ROOT / ".github/workflows/daily-signalai.yml").read_text()
     daily = workflow.index("python -m signalai daily")
     design = workflow.index("python -m signalai design-lab")
     simulation = workflow.index("python -m signalai clinic-simulate")
     assert daily < design < simulation
-    assert "git add public state runs design-runs atlas-runs simulation-runs" in workflow
+    assert "inputs.run_design_lab" in workflow
+    assert "inputs.run_clinic_simulation" in workflow
+    assert "Persist validated development stage" in workflow
 
 
 def test_continuous_generation_revisits_themes_and_preserves_history(tmp_path):
@@ -528,7 +530,10 @@ def test_backward_migration_is_idempotent_and_preserves_existing_hypothesis():
     assert migrate_design_lab(migrated) == migrated
     assert len(migrated.design_gaps) == 13
     theme = next(item for item in migrated.design_gaps if item.gap_id == existing.selected_gap_id)
-    assert theme.status == "open" and theme.times_explored == 1
+    expected_explorations = sum(
+        item.selected_gap_id == existing.selected_gap_id for item in current.reviewed_hypotheses
+    )
+    assert theme.status == "open" and theme.times_explored == expected_explorations
     after = migrated.reviewed_hypotheses[0]
     for field in type(existing).model_fields:
         if field not in {"novelty_statement", "distinguished_from_hypothesis_ids", "theme_id", "sequence_within_theme"}:

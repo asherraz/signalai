@@ -131,7 +131,7 @@ class LiveRunOrchestrator:
         self.root = root
         self.now_factory = now_factory
 
-    def run(self, *, run_id: str | None = None) -> LiveRun:
+    def run(self, *, run_id: str | None = None, selected_matter_id: str | None = None) -> LiveRun:
         active_id = run_id or new_run_id()
         started_at = self.now_factory()
         store = RunStore(self.root / "runs", active_id)
@@ -154,7 +154,16 @@ class LiveRunOrchestrator:
                 else LiveRunHistory(program_id=state.program.program_id, updated_at=started_at)
             )
             self._validate_docket(docket, state)
-            selected, why = select_current_matter(docket)
+            if selected_matter_id is None:
+                selected, why = select_current_matter(docket)
+            else:
+                selected = next(
+                    (item for item in docket.matters if item.matter_id == selected_matter_id and item.status is MatterStatus.OPEN),
+                    None,
+                )
+                if selected is None:
+                    raise ValueError("selected development matter is not review-ready")
+                why = "Selected by the dependency-aware development orchestrator after confirming the matter is review-ready."
             reviewers = select_reviewers(selected)
             context = _compact_context(state, selected)
             allowed_evidence_ids = sorted(item.evidence_id for item in context["evidence"])

@@ -50,6 +50,65 @@ class AtlasAccessLevel(StrEnum):
     DATASET_DESCRIPTION = "dataset_description"
 
 
+class ScientificDomain(StrEnum):
+    SOURCE_CELL_BIOLOGY = "source_cell_biology"
+    CELL_STATE_OPTIMIZATION = "cell_state_optimization_and_priming"
+    SECRETOME_BIOLOGY = "secretome_biology"
+    EXTRACELLULAR_VESICLE_CARGO = "extracellular_vesicle_cargo"
+    MECHANISM_OF_ACTION = "mechanism_of_action"
+    PRODUCT_IDENTITY = "product_identity"
+    POTENCY = "potency"
+    MANUFACTURING = "manufacturing"
+    FORMULATION_DELIVERY = "formulation_and_delivery"
+    NEUROREGENERATION = "neuroregeneration"
+    BRAIN_AGING = "brain_aging"
+    TRANSLATIONAL_EVIDENCE = "translational_evidence"
+    CLINICAL_MEASUREMENT = "clinical_measurement"
+
+
+class EvidenceQualificationStatus(StrEnum):
+    DISCOVERED_LITERATURE = "discovered_literature"
+    SCREENED_RESEARCH_CANDIDATE = "screened_research_candidate"
+    RESEARCH_QUALIFIED = "research_qualified"
+    HUMAN_APPROVED_CANONICAL_EVIDENCE = "human_approved_canonical_evidence"
+    REJECTED = "rejected"
+
+
+class InsightConfidence(StrEnum):
+    LOW = "low"
+    MODERATE = "moderate"
+    HIGH = "high"
+
+
+class InsightReviewStatus(StrEnum):
+    RESEARCH_QUALIFIED = "research_qualified"
+    AWAITING_HUMAN_REVIEW = "awaiting_human_review"
+    HUMAN_REVIEWED = "human_reviewed"
+    REJECTED = "rejected"
+
+
+class InsightRevisionType(StrEnum):
+    NEW_INSIGHT = "new_insight"
+    STRENGTHENED = "strengthened_insight"
+    CONTRADICTORY_EVIDENCE = "contradictory_evidence"
+    CHANGED_IMPLICATION = "changed_development_implication"
+    NO_MATERIAL_LEARNING = "no_material_learning"
+
+
+class KnowledgeNodeType(StrEnum):
+    LITERATURE = "literature"
+    SCIENTIFIC_INSIGHT = "scientific_insight"
+    HYPOTHESIS = "hypothesis"
+    EVIDENCE_GAP = "evidence_gap"
+    DEVELOPMENT_ACTION = "development_action"
+
+
+class TargetedQueryStatus(StrEnum):
+    ACTIVE = "active"
+    SATISFIED = "satisfied"
+    DEFERRED = "deferred"
+
+
 class AtlasReviewPackage(SignalModel):
     package_id: Identifier
     source_id: Identifier
@@ -79,6 +138,9 @@ class MolecularAtlasSource(SignalModel):
     source_url: HttpUrl
     publication_date: str | None = None
     authors: list[str] = Field(default_factory=list)
+    journal: str | None = None
+    doi: str | None = None
+    pmid: str | None = None
     dataset_accession: str | None = None
     layers: list[AtlasLayer] = Field(default_factory=list)
     search_query: NonEmptyText
@@ -109,6 +171,86 @@ class MolecularAtlasSource(SignalModel):
         return self
 
 
+class SupportingObservation(SignalModel):
+    source_id: Identifier
+    source_locator: NonEmptyText
+    source_passage: NonEmptyText
+    access_level: AtlasAccessLevel
+
+
+class ScientificInsight(SignalModel):
+    insight_id: Identifier
+    title: NonEmptyText
+    scientific_domain: ScientificDomain
+    concise_finding: NonEmptyText
+    source_ids: list[Identifier] = Field(min_length=1)
+    supporting_observations: list[SupportingObservation] = Field(min_length=1)
+    limitations: list[NonEmptyText] = Field(min_length=1)
+    confidence: InsightConfidence
+    relevance_to_program: NonEmptyText
+    related_matter_ids: list[Identifier] = Field(default_factory=list)
+    related_gap_ids: list[Identifier] = Field(default_factory=list)
+    related_hypothesis_ids: list[Identifier] = Field(default_factory=list)
+    potential_development_implication: NonEmptyText
+    review_status: InsightReviewStatus
+    created_at: datetime
+    updated_at: datetime
+
+    @model_validator(mode="after")
+    def validate_insight(self):
+        object.__setattr__(self, "created_at", _require_timezone(self.created_at, "created_at"))
+        object.__setattr__(self, "updated_at", _require_timezone(self.updated_at, "updated_at"))
+        observed = {item.source_id for item in self.supporting_observations}
+        if set(self.source_ids) != observed:
+            raise ValueError("every insight source requires a source-grounded observation")
+        if len(self.source_ids) != len(set(self.source_ids)):
+            raise ValueError("insight source IDs must be unique")
+        return self
+
+
+class InsightRevision(SignalModel):
+    revision_id: Identifier
+    insight_id: Identifier
+    revision_type: InsightRevisionType
+    summary: NonEmptyText
+    source_ids: list[Identifier]
+    created_at: datetime
+
+    @model_validator(mode="after")
+    def validate_revision(self):
+        object.__setattr__(self, "created_at", _require_timezone(self.created_at, "created_at"))
+        return self
+
+
+class KnowledgeRelationship(SignalModel):
+    relationship_id: Identifier
+    source_type: KnowledgeNodeType
+    source_id: Identifier
+    target_type: KnowledgeNodeType
+    target_id: Identifier
+    relationship: NonEmptyText
+    rationale: NonEmptyText
+    source_ids: list[Identifier] = Field(default_factory=list)
+
+
+class TargetedResearchQuery(SignalModel):
+    query_id: Identifier
+    program_id: Identifier
+    matter_id: Identifier
+    gap_id: Identifier
+    query: NonEmptyText
+    rationale: NonEmptyText
+    status: TargetedQueryStatus = TargetedQueryStatus.ACTIVE
+    created_at: datetime
+    updated_at: datetime
+
+    @model_validator(mode="after")
+    def validate_query(self):
+        object.__setattr__(self, "created_at", _require_timezone(self.created_at, "created_at"))
+        object.__setattr__(self, "updated_at", _require_timezone(self.updated_at, "updated_at"))
+        return self
+
+
 class AtlasCoverageItem(SignalModel):
     layer: AtlasLayer
     label: NonEmptyText
@@ -129,6 +271,10 @@ class MolecularAtlasWorkspace(SignalModel):
     last_processing_at: datetime | None = None
     discovery_errors: list[NonEmptyText] = Field(default_factory=list)
     processing_errors: list[NonEmptyText] = Field(default_factory=list)
+    scientific_insights: list[ScientificInsight] = Field(default_factory=list)
+    insight_revisions: list[InsightRevision] = Field(default_factory=list)
+    knowledge_relationships: list[KnowledgeRelationship] = Field(default_factory=list)
+    targeted_queries: list[TargetedResearchQuery] = Field(default_factory=list)
     updated_at: datetime
 
     @model_validator(mode="after")
@@ -145,6 +291,20 @@ class MolecularAtlasWorkspace(SignalModel):
             raise ValueError("molecular-atlas source IDs must be unique")
         if [item.layer for item in self.coverage] != list(AtlasLayer):
             raise ValueError("molecular-atlas coverage must contain every layer in display order")
+        source_ids = set(ids)
+        insight_ids = {item.insight_id for item in self.scientific_insights}
+        if len(insight_ids) != len(self.scientific_insights):
+            raise ValueError("scientific insight IDs must be unique")
+        if any(set(item.source_ids) - source_ids for item in self.scientific_insights):
+            raise ValueError("scientific insight references unknown Atlas sources")
+        if any(item.insight_id not in insight_ids for item in self.insight_revisions):
+            raise ValueError("insight revision references an unknown insight")
+        relation_ids = [item.relationship_id for item in self.knowledge_relationships]
+        if len(relation_ids) != len(set(relation_ids)):
+            raise ValueError("knowledge relationship IDs must be unique")
+        query_ids = [item.query_id for item in self.targeted_queries]
+        if len(query_ids) != len(set(query_ids)):
+            raise ValueError("targeted query IDs must be unique")
         return self
 
 
@@ -197,6 +357,67 @@ class PublicAtlasCandidateRecord(SignalModel):
         return self
 
 
+class PublicScientificDiscovery(SignalModel):
+    source_id: Identifier
+    title: NonEmptyText
+    authors: list[str] = Field(default_factory=list)
+    journal: str | None = None
+    publication_date: str | None = None
+    discovery_date: datetime
+    doi: str | None = None
+    pmid: str | None = None
+    persistent_identifier: NonEmptyText
+    source_url: HttpUrl
+    scientific_domains: list[ScientificDomain] = Field(default_factory=list)
+    screening_status: AtlasReviewStatus
+    concise_source_grounded_finding: str | None = None
+    program_relevance: str | None = None
+    evidence_qualification_status: EvidenceQualificationStatus
+    access_level: AtlasAccessLevel | None = None
+
+    @model_validator(mode="after")
+    def validate_discovery(self):
+        object.__setattr__(self, "discovery_date", _require_timezone(self.discovery_date, "discovery_date"))
+        if self.access_level is AtlasAccessLevel.METADATA_ONLY and self.concise_source_grounded_finding:
+            raise ValueError("metadata-only records cannot publish a scientific finding")
+        return self
+
+
+class PublicScientificInsight(SignalModel):
+    insight_id: Identifier
+    title: NonEmptyText
+    scientific_domain: ScientificDomain
+    concise_finding: NonEmptyText
+    source_ids: list[Identifier]
+    limitations: list[NonEmptyText]
+    confidence: InsightConfidence
+    relevance_to_program: NonEmptyText
+    related_matter_ids: list[Identifier]
+    related_gap_ids: list[Identifier]
+    related_hypothesis_ids: list[Identifier]
+    potential_development_implication: NonEmptyText
+    review_status: InsightReviewStatus
+    created_at: datetime
+    updated_at: datetime
+
+
+class PublicScientificIntelligence(SignalModel):
+    total_discovered_sources: int = Field(ge=0)
+    new_discoveries_over_time: dict[str, int]
+    screening_status_counts: dict[str, int]
+    source_counts_by_scientific_domain: dict[str, int]
+    discovery_records: list[PublicScientificDiscovery]
+    latest_discoveries: list[PublicScientificDiscovery]
+    scientific_insights: list[PublicScientificInsight]
+    insight_revision_history: list[InsightRevision]
+    related_hypothesis_ids: list[Identifier]
+    related_evidence_gap_ids: list[Identifier]
+    material_development_implications: list[NonEmptyText]
+    knowledge_relationships: list[KnowledgeRelationship]
+    targeted_research_queries: list[TargetedResearchQuery]
+    qualification_disclaimer: NonEmptyText
+
+
 class PublicMolecularAtlas(SignalModel):
     title: NonEmptyText
     subtitle: NonEmptyText
@@ -218,3 +439,6 @@ class PublicMolecularAtlas(SignalModel):
     cta_secondary: NonEmptyText
     last_discovery_at: datetime | None = None
     last_processing_at: datetime | None = None
+    scientific_intelligence: PublicScientificIntelligence | None = Field(
+        default=None, alias="scientificIntelligence"
+    )

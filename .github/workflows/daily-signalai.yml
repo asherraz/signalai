@@ -4,12 +4,23 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
+    inputs:
+      run_design_lab:
+        description: "Run on-demand hypothesis generation"
+        required: false
+        default: false
+        type: boolean
+      run_clinic_simulation:
+        description: "Advance the synthetic demonstration on demand"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-signalai-main
+  group: signalai-generated-state-main
   cancel-in-progress: false
 
 jobs:
@@ -41,7 +52,7 @@ jobs:
           cache: pip
       - name: Install SignalAI
         run: python -m pip install -e .
-      - name: Run one bounded intelligence cycle
+      - name: Run dependency-aware development check
         id: run
         shell: bash
         run: |
@@ -49,7 +60,21 @@ jobs:
           output="$(python -m signalai daily)"
           echo "$output"
           echo "run_id=${output##* }" >> "$GITHUB_OUTPUT"
-      - name: Run one bounded Product Design Lab cycle
+      - name: Persist validated development stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python -m signalai should-commit; then
+            git config user.name "signalai-bot"
+            git config user.email "signalai-bot@users.noreply.github.com"
+            git add public state runs development-runs
+            git commit -m "chore: development check ${{ steps.run.outputs.run_id }}"
+            git push origin HEAD:main
+          else
+            echo "No meaningful development change; skipping checkpoint commit."
+          fi
+      - name: Run on-demand Product Design Lab cycle
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_design_lab }}
         id: design
         shell: bash
         run: |
@@ -57,6 +82,16 @@ jobs:
           output="$(python -m signalai design-lab)"
           echo "$output"
           echo "run_id=${output##* }" >> "$GITHUB_OUTPUT"
+      - name: Persist validated Design Lab stage
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_design_lab && success() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python -m signalai should-commit; then
+            git add public state design-runs
+            git commit -m "chore: on-demand Design Lab ${{ steps.design.outputs.run_id }}"
+            git push origin HEAD:main
+          fi
       - name: Discover molecular-atlas papers and public omics records
         shell: bash
         env:
@@ -67,20 +102,32 @@ jobs:
         env:
           SIGNALAI_ATLAS_PROCESS_LIMIT: "2"
         run: python -m signalai molecular-atlas-process
-      - name: Advance the fictional clinic demonstration
+      - name: Synthesize research-qualified Molecular Atlas knowledge
         shell: bash
-        run: python -m signalai clinic-simulate
-      - name: Commit validated generated state
+        env:
+          SIGNALAI_ATLAS_INSIGHT_LIMIT: "8"
+        run: python -m signalai molecular-atlas-synthesize
+      - name: Persist validated Molecular Atlas stage
         if: success()
         shell: bash
         run: |
           set -euo pipefail
           if python -m signalai should-commit; then
-            git config user.name "signalai-bot"
-            git config user.email "signalai-bot@users.noreply.github.com"
-            git add public state runs design-runs atlas-runs simulation-runs
-            git commit -m "chore: autonomous SignalAI run ${{ steps.run.outputs.run_id }}"
+            git add public state atlas-runs
+            git commit -m "chore: bounded Molecular Atlas update"
             git push origin HEAD:main
-          else
-            echo "No material change beyond volatile timestamps; skipping commit."
+          fi
+      - name: Advance the fictional clinic demonstration on demand
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_clinic_simulation }}
+        shell: bash
+        run: python -m signalai clinic-simulate
+      - name: Persist validated simulation stage
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_clinic_simulation && success() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if python -m signalai should-commit; then
+            git add public state simulation-runs
+            git commit -m "chore: on-demand clinic simulation"
+            git push origin HEAD:main
           fi

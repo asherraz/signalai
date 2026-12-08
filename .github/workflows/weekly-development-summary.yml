@@ -1,0 +1,43 @@
+name: Weekly SignalAI development summary
+
+on:
+  schedule:
+    - cron: "31 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signalai-generated-state-main
+  cancel-in-progress: false
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install SignalAI
+        run: python -m pip install -e .
+      - name: Generate summary from recorded operations
+        run: python -m signalai weekly-summary
+      - name: Commit a changed weekly summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -n "$(git status --porcelain -- reports)"; then
+            git config user.name "signalai-bot"
+            git config user.email "signalai-bot@users.noreply.github.com"
+            git add reports/development-summary-*.json
+            git commit -m "chore: weekly SignalAI development summary"
+            git push origin HEAD:main
+          else
+            echo "No recorded weekly change; no summary commit required."
+          fi

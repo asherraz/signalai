@@ -81,7 +81,11 @@ from signalai.schemas.molecular_atlas import (
     AtlasAccessLevel, AtlasContributionField, AtlasCoverage, AtlasCoverageItem, AtlasLayer,
     AtlasReviewPackage, AtlasReviewStatus, AtlasSourceKind, MolecularAtlasSource,
     MolecularAtlasWorkspace, PublicAtlasCandidateRecord, PublicAtlasDiscovery,
-    PublicMolecularAtlas,
+    PublicMolecularAtlas, EvidenceQualificationStatus, InsightConfidence,
+    InsightReviewStatus, InsightRevision, InsightRevisionType, KnowledgeNodeType,
+    KnowledgeRelationship, PublicScientificDiscovery, PublicScientificInsight,
+    PublicScientificIntelligence, ScientificDomain, ScientificInsight,
+    SupportingObservation, TargetedResearchQuery, TargetedQueryStatus,
 )
 from signalai.schemas.design_lab import (
     AttributeGroup, AttributeRole, CausalChain, CausalEdge, CausalNode,
@@ -149,6 +153,13 @@ from signalai.schemas.live import (
     NoMaterialChangeDetermination,
     ReviewerConclusion,
     ReviewerRole,
+)
+from signalai.schemas.development_ops import (
+    DevelopmentActionSelection, DevelopmentActionType, DevelopmentCheck,
+    DevelopmentCheckOutcome, DevelopmentOperationsState, DevelopmentOwnerType,
+    DevelopmentSchedulingPolicy, DevelopmentWorkItem, DevelopmentWorkStatus,
+    EvidenceGap, EvidenceGapResolutionType, EvidenceGapStatus,
+    PublicDevelopmentAction, PublicDevelopmentOperations,
 )
 from signalai.schemas.public import (
     PublicChange,

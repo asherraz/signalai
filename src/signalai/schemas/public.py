@@ -15,6 +15,7 @@ from signalai.schemas.public_strategy import PublicProductStrategy
 from signalai.schemas.clinical_network_recruitment import ClinicalNetworkPublicProjection
 from signalai.schemas.clinic_simulation import PublicClinicSimulation
 from signalai.schemas.molecular_atlas import PublicMolecularAtlas
+from signalai.schemas.development_ops import PublicDevelopmentOperations
 
 from signalai.schemas.models import (
     Claim,
@@ -124,6 +125,9 @@ class PublicSignalState(SignalModel):
         default=None, alias="clinicalNetworkOpportunity"
     )
     molecular_atlas: PublicMolecularAtlas | None = Field(default=None, alias="molecularAtlas")
+    development_operations: PublicDevelopmentOperations | None = Field(
+        default=None, alias="developmentOperations"
+    )
 
     @model_validator(mode="after")
     def migrate_legacy_board(self):
@@ -266,6 +270,7 @@ class PublicSignalState(SignalModel):
         product_strategy: PublicProductStrategy | None = None,
         clinical_network_opportunity: ClinicalNetworkPublicProjection | None = None,
         molecular_atlas: PublicMolecularAtlas | None = None,
+        development_operations: PublicDevelopmentOperations | None = None,
         generated_at: datetime | None = None,
     ) -> PublicSignalState:
         public = cls(
@@ -313,6 +318,7 @@ class PublicSignalState(SignalModel):
             productStrategy=product_strategy,
             clinicalNetworkOpportunity=clinical_network_opportunity,
             molecularAtlas=molecular_atlas,
+            developmentOperations=development_operations,
         )
         from signalai.flagship_export import export_flagship_program
 

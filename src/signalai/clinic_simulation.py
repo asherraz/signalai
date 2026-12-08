@@ -113,4 +113,5 @@ def export_clinic_simulation(state: ClinicSimulationState) -> PublicClinicSimula
         disclaimer=state.disclaimer, clinicName=state.clinic_name, protocol=state.protocol,
         participants=state.participants, latestDay=state.days[-1] if state.days else None,
         recentDays=list(reversed(state.days[-14:])), totalSimulatedDays=len(state.days), updatedAt=state.updated_at,
+        scheduleStatus="on_demand",
     )
