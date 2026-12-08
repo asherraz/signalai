@@ -1,7 +1,7 @@
 {
   "program_id": "SGL-001",
   "version": "1.0",
-  "updated_at": "2026-12-08T05:33:15.034989Z",
+  "updated_at": "2026-12-08T16:49:43.834142Z",
   "evidence_gaps": [
     {
       "gap_id": "gap-potency-identity-characterization",
@@ -15,7 +15,7 @@
       ],
       "resolution_type": "laboratory_experiment",
       "priority": "quality_blocking",
-      "status": "actionable",
+      "status": "blocked_on_external_input",
       "owner_type": "laboratory",
       "dependency_ids": [
         "ev-misev2023-quality-framework"
@@ -30,7 +30,7 @@
         "Evidence is reviewed before any scientific-state mutation."
       ],
       "created_at": "2026-09-15T18:23:22.166639Z",
-      "updated_at": "2026-12-08T05:12:08.450432Z",
+      "updated_at": "2026-12-08T16:49:43.834142Z",
       "last_reviewed_at": "2026-12-07T17:10:55.625248Z",
       "resolved_at": null,
       "originating_review_id": "signalrb-run-20260915T182041Z-37610c33c578",
@@ -130,7 +130,7 @@
         "A potency method and prespecified interpretation criteria are documented.",
         "Evidence is reviewed before any scientific-state mutation."
       ],
-      "status": "ready",
+      "status": "awaiting_human_review",
       "priority": "quality_blocking",
       "human_approval_required": true,
       "source_references": [
@@ -207,10 +207,27 @@
         "signalrb-run-20261207T170941Z-dcb2c158b23e"
       ],
       "created_at": "2026-12-08T05:12:08.450432Z",
-      "updated_at": "2026-12-08T05:12:08.450432Z"
+      "updated_at": "2026-12-08T16:49:43.834142Z"
     }
   ],
-  "recent_checks": [],
+  "recent_checks": [
+    {
+      "check_id": "run-20261208T164943Z-5a4919a669c3",
+      "program_id": "SGL-001",
+      "checked_at": "2026-12-08T16:49:43.834142Z",
+      "action": {
+        "action_type": "identify_evidence_requirements",
+        "reason": "A persistent evidence-gap work item is ready and can advance without repeating a full review panel.",
+        "matter_id": "matter-potency-identity-characterization",
+        "gap_id": "gap-potency-identity-characterization",
+        "task_id": "task-potency-identity-evidence-requirements"
+      },
+      "outcome": "external_dependency",
+      "summary": "Prepared the bounded evidence requirement for human/external execution; no scientific state changed.",
+      "material_change": false,
+      "live_run_id": null
+    }
+  ],
   "policy": {
     "hypothesis_generation": "on_demand",
     "clinical_simulation": "on_demand",
