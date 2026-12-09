@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from os import environ
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -284,6 +285,11 @@ class DevelopmentOrchestrator:
         store.write_json("03-updated-operations.json", operations)
         publish_json(self.root / "state/development-operations.json", operations)
         publish_json(self.root / "state/development-docket.json", docket)
+        from signalai.therapeutic_frontiers import allocate_portfolio_research_if_due
+        allocate_portfolio_research_if_due(
+            self.root, now=now,
+            flagship_allocation=float(environ.get("SIGNALAI_FLAGSHIP_RESEARCH_ALLOCATION", "0.7")),
+        )
         publish_current_public_state(self.root, generated_at=now)
         store.write_json("99-development-complete.json", {"check_id": active_id, "status": "succeeded"})
         return check

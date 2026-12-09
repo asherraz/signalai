@@ -105,6 +105,14 @@ from signalai.schemas.product_strategy import (
     StrategySpecialistAssessment, TherapeuticObjective,
 )
 from signalai.schemas.public_flagship import PublicFlagshipProgram, PublicDevelopmentGate, PublicPivotCriterion
+from signalai.schemas.therapeutic_frontiers import (
+    ComparativeFrontierAssessment, FrontierCriterion, FrontierCriterionAssessment,
+    KnowledgeConfidence, KnowledgeDomain, KnowledgeFinding, KnowledgeRevision,
+    KnowledgeStatementType, LearningEventType, PortfolioResearchAllocation,
+    PublicTherapeuticFrontiers, QualificationStatus, QualitativeAssessment,
+    ResearchDirection, ResearchDirectionLifecycle, ScientificKnowledgeProfile,
+    ScientificLearningEvent, TherapeuticFrontiersWorkspace, RetrospectiveInventorySummary,
+)
 
 from signalai.schemas.models import (
     AgentRun,
@@ -505,4 +513,23 @@ __all__ = [
     "RecruitmentOrganizationType",
     "RecruitmentProfessionalRole",
     "RecruitmentReviewStage",
+    "ComparativeFrontierAssessment",
+    "FrontierCriterion",
+    "FrontierCriterionAssessment",
+    "KnowledgeConfidence",
+    "KnowledgeDomain",
+    "KnowledgeFinding",
+    "KnowledgeRevision",
+    "KnowledgeStatementType",
+    "LearningEventType",
+    "PortfolioResearchAllocation",
+    "PublicTherapeuticFrontiers",
+    "QualificationStatus",
+    "QualitativeAssessment",
+    "ResearchDirection",
+    "ResearchDirectionLifecycle",
+    "ScientificKnowledgeProfile",
+    "ScientificLearningEvent",
+    "TherapeuticFrontiersWorkspace",
+    "RetrospectiveInventorySummary",
 ]

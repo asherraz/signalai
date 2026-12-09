@@ -43,6 +43,10 @@ from signalai.storage import publish_json
 from signalai.workspace_export import export_workspace, validate_workspace_references
 from signalai.development_export import export_development_operations
 from signalai.schemas.development_ops import DevelopmentOperationsState
+from signalai.schemas.therapeutic_frontiers import TherapeuticFrontiersWorkspace
+from signalai.therapeutic_frontiers import (
+    export_frontiers, initial_frontiers, validate_frontier_references,
+)
 
 
 def build_current_public_state(
@@ -161,6 +165,22 @@ def build_current_public_state(
         else initial_molecular_atlas(now=generated_at)
     )
     molecular_atlas = export_molecular_atlas(atlas_workspace)
+    frontiers_path = root / "state" / "therapeutic-frontiers.json"
+    frontier_prerequisites = [operations_path, design_path, atlas_path, strategy_path]
+    frontiers_workspace = (
+        TherapeuticFrontiersWorkspace.model_validate_json(frontiers_path.read_text(encoding="utf-8"))
+        if frontiers_path.exists()
+        else initial_frontiers(root, now=generated_at)
+        if all(path.exists() for path in frontier_prerequisites)
+        else None
+    )
+    if frontiers_workspace is not None and development_operations is not None and design_workspace is not None:
+        validate_frontier_references(
+            frontiers_workspace, scientific, atlas_workspace, strategy_workspace,
+            DevelopmentOperationsState.model_validate_json(operations_path.read_text(encoding="utf-8")),
+            design_workspace,
+        )
+    therapeutic_frontiers = export_frontiers(frontiers_workspace) if frontiers_workspace else None
     simulation_path = root / "state" / "clinic-simulation.json"
     clinic_simulation = (
         export_clinic_simulation(
@@ -207,6 +227,7 @@ def build_current_public_state(
         live_intelligence=live_intelligence,
         clinic_simulation=clinic_simulation,
         development_operations=development_operations,
+        therapeutic_frontiers=therapeutic_frontiers,
     )
     if history and history.runs:
         public = public.model_copy(update={"signal_rb": export_signalrb(root, scientific, history)})

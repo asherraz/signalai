@@ -16,6 +16,7 @@ from signalai.schemas.clinical_network_recruitment import ClinicalNetworkPublicP
 from signalai.schemas.clinic_simulation import PublicClinicSimulation
 from signalai.schemas.molecular_atlas import PublicMolecularAtlas
 from signalai.schemas.development_ops import PublicDevelopmentOperations
+from signalai.schemas.therapeutic_frontiers import PublicTherapeuticFrontiers
 
 from signalai.schemas.models import (
     Claim,
@@ -127,6 +128,9 @@ class PublicSignalState(SignalModel):
     molecular_atlas: PublicMolecularAtlas | None = Field(default=None, alias="molecularAtlas")
     development_operations: PublicDevelopmentOperations | None = Field(
         default=None, alias="developmentOperations"
+    )
+    therapeutic_frontiers: PublicTherapeuticFrontiers | None = Field(
+        default=None, alias="therapeuticFrontiers"
     )
 
     @model_validator(mode="after")
@@ -244,6 +248,28 @@ class PublicSignalState(SignalModel):
             refs.update(eid for item in strategy.score_change_history for eid in item.evidence_ids)
             if refs - allowed_evidence:
                 raise ValueError("public product strategy references unknown canonical evidence")
+        if self.therapeutic_frontiers:
+            frontiers = self.therapeutic_frontiers
+            if self.product_strategy and frontiers.therapeutic_objective_id != self.product_strategy.therapeutic_objective.objective_id:
+                raise ValueError("therapeutic frontiers must reference the canonical therapeutic objective")
+            if frontiers.operator_selected_flagship_program_id != self.program.program_id:
+                raise ValueError("therapeutic frontiers must preserve the operator-selected flagship")
+            allowed_sources = {item.evidence_id for item in self.evidence}
+            if self.molecular_atlas:
+                allowed_sources.update(item.source_id for item in self.molecular_atlas.candidate_records)
+                if self.molecular_atlas.scientific_intelligence:
+                    allowed_sources.update(item.insight_id for item in self.molecular_atlas.scientific_intelligence.scientific_insights)
+            refs = set()
+            for profile in frontiers.knowledge_profiles:
+                refs.update(profile.supporting_source_ids); refs.update(profile.limiting_source_ids)
+                refs.update(source for finding in profile.findings for source in finding.source_ids)
+                refs.update(source for revision in profile.revisions for source in revision.source_ids)
+            for direction in frontiers.research_directions:
+                refs.update(direction.supporting_source_ids); refs.update(direction.limiting_source_ids)
+            refs.update(source for assessment in frontiers.comparative_assessments for item in assessment.criteria for source in item.source_ids)
+            refs.update(source for event in frontiers.material_learning_events for source in event.supporting_source_ids)
+            if refs - allowed_sources:
+                raise ValueError("public therapeutic frontiers reference unknown scientific sources")
         return self
 
     @classmethod
@@ -271,6 +297,7 @@ class PublicSignalState(SignalModel):
         clinical_network_opportunity: ClinicalNetworkPublicProjection | None = None,
         molecular_atlas: PublicMolecularAtlas | None = None,
         development_operations: PublicDevelopmentOperations | None = None,
+        therapeutic_frontiers: PublicTherapeuticFrontiers | None = None,
         generated_at: datetime | None = None,
     ) -> PublicSignalState:
         public = cls(
@@ -319,6 +346,7 @@ class PublicSignalState(SignalModel):
             clinicalNetworkOpportunity=clinical_network_opportunity,
             molecularAtlas=molecular_atlas,
             developmentOperations=development_operations,
+            therapeuticFrontiers=therapeutic_frontiers,
         )
         from signalai.flagship_export import export_flagship_program
 

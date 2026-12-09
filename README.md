@@ -388,6 +388,14 @@ create source-grounded Scientific Insights, targeted gap queries, and stable
 knowledge relationships. Metadata-only records remain visible in the discovery
 feed but cannot produce a scientific finding or insight.
 
+`python -m signalai therapeutic-frontiers` builds the persistent retrospective
+knowledge profiles and qualitative therapeutic research portfolio from existing
+canonical Evidence, Atlas insights, Design Lab records, SignalRB history,
+development gaps, and Product Strategy. It does not call a model, execute a
+proposed experiment, approve a scientific claim, create a therapeutic program,
+or replace the operator-selected SGL-001 flagship. The sanitized public result
+is exported as `therapeuticFrontiers`.
+
 ## Data conventions
 
 - Canonical machine state is JSON validated by Pydantic.

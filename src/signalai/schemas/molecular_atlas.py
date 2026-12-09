@@ -236,8 +236,10 @@ class KnowledgeRelationship(SignalModel):
 class TargetedResearchQuery(SignalModel):
     query_id: Identifier
     program_id: Identifier
-    matter_id: Identifier
-    gap_id: Identifier
+    matter_id: Identifier | None = None
+    gap_id: Identifier | None = None
+    direction_id: Identifier | None = None
+    research_question: str | None = None
     query: NonEmptyText
     rationale: NonEmptyText
     status: TargetedQueryStatus = TargetedQueryStatus.ACTIVE

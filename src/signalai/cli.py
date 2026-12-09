@@ -22,6 +22,7 @@ from signalai.product_strategy import ProductStrategyOrchestrator
 from signalai.molecular_atlas import approve_source, run_discovery, run_processing
 from signalai.development_summary import write_weekly_development_summary
 from signalai.scientific_intelligence import run_scientific_synthesis
+from signalai.therapeutic_frontiers import initialize_and_publish_frontiers
 from signalai.schemas import (
     DevelopmentAgenda,
     SignalState,
@@ -113,6 +114,17 @@ def molecular_atlas_synthesize_main() -> None:
     print(
         f"Scientific synthesis: {len(workspace.scientific_insights)} insights, "
         f"{len(workspace.targeted_queries)} targeted queries"
+    )
+
+
+def therapeutic_frontiers_main() -> None:
+    root = Path.cwd()
+    workspace = initialize_and_publish_frontiers(root)
+    publish_current_public_state(root)
+    print(
+        f"Initialized {len(workspace.research_directions)} therapeutic research directions, "
+        f"{len(workspace.knowledge_profiles)} knowledge profiles, and "
+        f"{len(workspace.learning_events)} material learning events"
     )
 
 

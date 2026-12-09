@@ -38,6 +38,7 @@ EXPECTED_TOP_LEVEL_FIELDS = {
     "clinicalNetworkOpportunity",
     "molecularAtlas",
     "developmentOperations",
+    "therapeuticFrontiers",
 }
 
 
@@ -67,6 +68,8 @@ def test_generated_public_payload_matches_frontend_contract() -> None:
     assert validated.cargo is not None
     assert validated.product_strategy is not None
     assert validated.molecular_atlas is not None
+    assert validated.therapeutic_frontiers is not None
+    assert len(validated.therapeutic_frontiers.research_directions) == 6
     assert len(validated.molecular_atlas.layers) == 9
     assert "not validated" in validated.molecular_atlas.disclaimer
     assert len(validated.product_strategy.candidates) == 5

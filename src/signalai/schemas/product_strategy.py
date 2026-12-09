@@ -83,6 +83,13 @@ class TherapeuticObjective(SignalModel):
     intended_strategy: NonEmptyText
     disclaimer: NonEmptyText
     evidence_ids: list[Identifier] = Field(default_factory=list)
+    intended_biological_mechanism: str | None = None
+    active_cargo_or_modality: str | None = None
+    delivery_chassis: str | None = None
+    formulation: str | None = None
+    administration_route: str | None = None
+    intended_target_tissue: str | None = None
+    development_constraints: list[NonEmptyText] = Field(default_factory=list)
 
 
 class ArchitectureDimensionAssessment(SignalModel):

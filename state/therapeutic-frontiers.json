@@ -1,0 +1,1466 @@
+{
+  "schema_version": "1.0",
+  "objective_id": "therapeutic-objective-sgl001",
+  "operator_selected_flagship_program_id": "SGL-001",
+  "retrospective_inventory": {
+    "canonical_evidence_records": 5,
+    "molecular_atlas_sources": 157,
+    "scientific_insights": 2,
+    "design_hypotheses": 69,
+    "proposed_experiments": 69,
+    "executed_program_experiments": 0,
+    "signal_rb_reviews": 75,
+    "persistent_evidence_gaps": 1,
+    "product_strategy_candidates": 5,
+    "synthesis_boundary": "Literature, reviews, AI hypotheses and proposed experiments were inventoried separately; collection or proposal alone does not constitute program evidence or execution."
+  },
+  "lifecycle_requirements": {
+    "exploratory": [
+      "A bounded rationale and unresolved question are recorded."
+    ],
+    "under_investigation": [
+      "A decision-relevant question and targeted research plan are recorded."
+    ],
+    "research_qualified": [
+      "At least one source-grounded insight and explicit limitations have passed provenance validation."
+    ],
+    "prioritized": [
+      "Comparative review identifies decision value without failed integrity gates; human priority review is recorded."
+    ],
+    "lead_recommendation": [
+      "SignalRB comparative review and explicit human approval are required."
+    ],
+    "parked": [
+      "Reason, unresolved dependency, and reactivation condition are recorded."
+    ],
+    "rejected": [
+      "Source-grounded rationale and review record are retained."
+    ],
+    "human_approved_development_program": [
+      "Human approval, formal program charter, evidence boundaries, and development gates are recorded."
+    ]
+  },
+  "knowledge_profiles": [
+    {
+      "profile_id": "knowledge-sgl001-source_cell_biology_and_priming",
+      "program_id": "SGL-001",
+      "domain": "source_cell_biology_and_priming",
+      "current_understanding": "Source-cell state and culture conditions are plausible determinants of secretome/EV composition, but SGL-001 has no program-specific source-cell comparison.",
+      "findings": [
+        {
+          "finding_id": "finding-source-cell-atlas-3d",
+          "statement_type": "established_external_research_finding",
+          "statement": "An abstract-level external study associates 3D MSC culture with EV cargo remodeling; relevance to SGL-001 materials remains unverified.",
+          "source_ids": [
+            "atlas-source-6a876568ea4652b5"
+          ],
+          "limitations": [
+            "Abstract only; not a program experiment."
+          ],
+          "qualification_status": "research_qualified"
+        }
+      ],
+      "supporting_source_ids": [
+        "atlas-source-6a876568ea4652b5"
+      ],
+      "limiting_source_ids": [],
+      "confidence": "low",
+      "qualification_status": "exploratory",
+      "outstanding_uncertainties": [
+        "Which donor, tissue source, passage state, and priming conditions produce reproducible relevant activity?"
+      ],
+      "related_hypothesis_ids": [
+        "hypothesis-sgl001-biodistribution-gate"
+      ],
+      "related_gap_ids": [
+        "gap-potency-identity-characterization"
+      ],
+      "development_implications": [
+        "Use source-cell variables as testable product-design factors, not established release criteria."
+      ],
+      "last_material_revision_at": "2026-12-10T15:05:58.890367Z",
+      "revisions": [
+        {
+          "revision_id": "revision-sgl001-source_cell_biology_and_priming-baseline",
+          "domain": "source_cell_biology_and_priming",
+          "previous_understanding": "No persistent domain synthesis was recorded.",
+          "updated_understanding": "Source-cell state and culture conditions are plausible determinants of secretome/EV composition, but SGL-001 has no program-specific source-cell comparison.",
+          "reason": "Initial retrospective synthesis of existing canonical evidence, Atlas insights, hypotheses, and development gaps.",
+          "source_ids": [
+            "atlas-source-6a876568ea4652b5"
+          ],
+          "material": true,
+          "revised_at": "2026-12-10T15:05:58.890367Z"
+        }
+      ]
+    },
+    {
+      "profile_id": "knowledge-sgl001-vesicular_and_soluble_cargo",
+      "program_id": "SGL-001",
+      "domain": "vesicular_and_soluble_cargo",
+      "current_understanding": "The active vesicular and soluble contributors have not been selected; current evidence does not establish a defined therapeutic cargo set.",
+      "findings": [
+        {
+          "finding_id": "finding-cargo-unresolved",
+          "statement_type": "unresolved_scientific_question",
+          "statement": "It remains unresolved whether activity depends on EV-associated cargo, soluble factors, or a multi-component system.",
+          "source_ids": [],
+          "limitations": [],
+          "qualification_status": "unresolved"
+        }
+      ],
+      "supporting_source_ids": [
+        "atlas-source-6a876568ea4652b5"
+      ],
+      "limiting_source_ids": [],
+      "confidence": "low",
+      "qualification_status": "exploratory",
+      "outstanding_uncertainties": [
+        "Which measured cargo is causal, reproducible, and sufficient for the intended biology?"
+      ],
+      "related_hypothesis_ids": [
+        "hypothesis-sgl001-biodistribution-gate"
+      ],
+      "related_gap_ids": [
+        "gap-potency-identity-characterization"
+      ],
+      "development_implications": [
+        "Retain secretome and EV-enriched comparators until active contributors are experimentally discriminated."
+      ],
+      "last_material_revision_at": "2026-12-10T15:05:58.890367Z",
+      "revisions": [
+        {
+          "revision_id": "revision-sgl001-vesicular_and_soluble_cargo-baseline",
+          "domain": "vesicular_and_soluble_cargo",
+          "previous_understanding": "No persistent domain synthesis was recorded.",
+          "updated_understanding": "The active vesicular and soluble contributors have not been selected; current evidence does not establish a defined therapeutic cargo set.",
+          "reason": "Initial retrospective synthesis of existing canonical evidence, Atlas insights, hypotheses, and development gaps.",
+          "source_ids": [
+            "atlas-source-6a876568ea4652b5"
+          ],
+          "material": true,
+          "revised_at": "2026-12-10T15:05:58.890367Z"
+        }
+      ]
+    },
+    {
+      "profile_id": "knowledge-sgl001-mechanism_of_action",
+      "program_id": "SGL-001",
+      "domain": "mechanism_of_action",
+      "current_understanding": "Preclinical injury-model activity supports investigation of regenerative and anti-inflammatory signaling, but no SGL-001 mechanism is established.",
+      "findings": [
+        {
+          "finding_id": "finding-mechanism-preclinical",
+          "statement_type": "established_external_research_finding",
+          "statement": "External rodent studies report biological effects after intranasal EV-related interventions in injury contexts.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi"
+          ],
+          "limitations": [
+            "Injury models do not establish human cognition or aging efficacy."
+          ],
+          "qualification_status": "human_approved_canonical_evidence"
+        }
+      ],
+      "supporting_source_ids": [
+        "ev-zhuang-2011-intranasal-exosome",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-hermann-2023-neonatal-hi"
+      ],
+      "limiting_source_ids": [],
+      "confidence": "low",
+      "qualification_status": "exploratory",
+      "outstanding_uncertainties": [
+        "Which molecular interaction and cell response mediate a reproducible cognition-relevant effect?"
+      ],
+      "related_hypothesis_ids": [
+        "hypothesis-sgl001-biodistribution-gate"
+      ],
+      "related_gap_ids": [
+        "gap-potency-identity-characterization"
+      ],
+      "development_implications": [
+        "Mechanistic claims remain hypotheses until linked to a defined product and discriminating experiment."
+      ],
+      "last_material_revision_at": "2026-12-10T15:05:58.890367Z",
+      "revisions": [
+        {
+          "revision_id": "revision-sgl001-mechanism_of_action-baseline",
+          "domain": "mechanism_of_action",
+          "previous_understanding": "No persistent domain synthesis was recorded.",
+          "updated_understanding": "Preclinical injury-model activity supports investigation of regenerative and anti-inflammatory signaling, but no SGL-001 mechanism is established.",
+          "reason": "Initial retrospective synthesis of existing canonical evidence, Atlas insights, hypotheses, and development gaps.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi"
+          ],
+          "material": true,
+          "revised_at": "2026-12-10T15:05:58.890367Z"
+        }
+      ]
+    },
+    {
+      "profile_id": "knowledge-sgl001-potency_and_biological_activity",
+      "program_id": "SGL-001",
+      "domain": "potency_and_biological_activity",
+      "current_understanding": "A mechanism-linked, product-specific potency assay and lot-comparability package remain absent.",
+      "findings": [
+        {
+          "finding_id": "finding-potency-gap",
+          "statement_type": "unresolved_scientific_question",
+          "statement": "No recorded SGL-001 experimental dataset links identity attributes to reproducible biological activity across lots.",
+          "source_ids": [],
+          "limitations": [],
+          "qualification_status": "unresolved"
+        }
+      ],
+      "supporting_source_ids": [
+        "ev-misev2023-quality-framework"
+      ],
+      "limiting_source_ids": [],
+      "confidence": "low",
+      "qualification_status": "exploratory",
+      "outstanding_uncertainties": [
+        "Which assay is sufficiently specific, reproducible, and linked to the intended product biology?"
+      ],
+      "related_hypothesis_ids": [
+        "hypothesis-sgl001-biodistribution-gate"
+      ],
+      "related_gap_ids": [
+        "gap-potency-identity-characterization"
+      ],
+      "development_implications": [
+        "Potency/identity evidence is the current blocking development dependency."
+      ],
+      "last_material_revision_at": "2026-12-10T15:05:58.890367Z",
+      "revisions": [
+        {
+          "revision_id": "revision-sgl001-potency_and_biological_activity-baseline",
+          "domain": "potency_and_biological_activity",
+          "previous_understanding": "No persistent domain synthesis was recorded.",
+          "updated_understanding": "A mechanism-linked, product-specific potency assay and lot-comparability package remain absent.",
+          "reason": "Initial retrospective synthesis of existing canonical evidence, Atlas insights, hypotheses, and development gaps.",
+          "source_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "material": true,
+          "revised_at": "2026-12-10T15:05:58.890367Z"
+        }
+      ]
+    },
+    {
+      "profile_id": "knowledge-sgl001-intranasal_delivery_and_cns_exposure",
+      "program_id": "SGL-001",
+      "domain": "intranasal_delivery_and_cns_exposure",
+      "current_understanding": "Rodent studies support intranasal investigation, while available macaque evidence limits confidence in reproducible intact-EV CNS exposure across species.",
+      "findings": [
+        {
+          "finding_id": "finding-delivery-rodent",
+          "statement_type": "established_external_research_finding",
+          "statement": "Canonical external evidence supports intranasal biological activity or delivery observations in rodent contexts.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi"
+          ],
+          "limitations": [
+            "Rodent observations do not establish human exposure or efficacy."
+          ],
+          "qualification_status": "human_approved_canonical_evidence"
+        },
+        {
+          "finding_id": "finding-delivery-nhp",
+          "statement_type": "established_external_research_finding",
+          "statement": "A canonical macaque study reports limiting biodistribution observations relevant to cross-species translation.",
+          "source_ids": [
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "limitations": [
+            "The tested EV source, formulation, device, dose, and assays may differ from a future SGL-001 product."
+          ],
+          "qualification_status": "human_approved_canonical_evidence"
+        }
+      ],
+      "supporting_source_ids": [
+        "ev-zhuang-2011-intranasal-exosome",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-hermann-2023-neonatal-hi"
+      ],
+      "limiting_source_ids": [
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "confidence": "moderate",
+      "qualification_status": "exploratory",
+      "outstanding_uncertainties": [
+        "Can a defined intranasal product achieve reproducible target-tissue exposure in an appropriate bridging model?"
+      ],
+      "related_hypothesis_ids": [
+        "hypothesis-sgl001-biodistribution-gate"
+      ],
+      "related_gap_ids": [],
+      "development_implications": [
+        "Delivery claims require product-matched orthogonal exposure assays and cross-species controls."
+      ],
+      "last_material_revision_at": "2026-12-10T15:05:58.890367Z",
+      "revisions": [
+        {
+          "revision_id": "revision-sgl001-intranasal_delivery_and_cns_exposure-baseline",
+          "domain": "intranasal_delivery_and_cns_exposure",
+          "previous_understanding": "No persistent domain synthesis was recorded.",
+          "updated_understanding": "Rodent studies support intranasal investigation, while available macaque evidence limits confidence in reproducible intact-EV CNS exposure across species.",
+          "reason": "Initial retrospective synthesis of existing canonical evidence, Atlas insights, hypotheses, and development gaps.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "material": true,
+          "revised_at": "2026-12-10T15:05:58.890367Z"
+        }
+      ]
+    },
+    {
+      "profile_id": "knowledge-sgl001-product_definition_and_manufacturing",
+      "program_id": "SGL-001",
+      "domain": "product_definition_and_manufacturing",
+      "current_understanding": "The intended product is cell-free and intranasal, but identity, fraction boundaries, formulation, stability, and manufacturing reproducibility are not fixed.",
+      "findings": [
+        {
+          "finding_id": "finding-product-guidance",
+          "statement_type": "established_external_research_finding",
+          "statement": "Canonical EV guidance supports orthogonal characterization and transparent separation of vesicular and non-vesicular material.",
+          "source_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "limitations": [],
+          "qualification_status": "human_approved_canonical_evidence"
+        }
+      ],
+      "supporting_source_ids": [
+        "ev-misev2023-quality-framework"
+      ],
+      "limiting_source_ids": [],
+      "confidence": "low",
+      "qualification_status": "exploratory",
+      "outstanding_uncertainties": [
+        "What reproducible material definition preserves the relevant biological signal?"
+      ],
+      "related_hypothesis_ids": [
+        "hypothesis-sgl001-biodistribution-gate"
+      ],
+      "related_gap_ids": [
+        "gap-potency-identity-characterization"
+      ],
+      "development_implications": [
+        "Compare secretome-retaining and EV-enriched configurations before locking product architecture."
+      ],
+      "last_material_revision_at": "2026-12-10T15:05:58.890367Z",
+      "revisions": [
+        {
+          "revision_id": "revision-sgl001-product_definition_and_manufacturing-baseline",
+          "domain": "product_definition_and_manufacturing",
+          "previous_understanding": "No persistent domain synthesis was recorded.",
+          "updated_understanding": "The intended product is cell-free and intranasal, but identity, fraction boundaries, formulation, stability, and manufacturing reproducibility are not fixed.",
+          "reason": "Initial retrospective synthesis of existing canonical evidence, Atlas insights, hypotheses, and development gaps.",
+          "source_ids": [
+            "ev-misev2023-quality-framework"
+          ],
+          "material": true,
+          "revised_at": "2026-12-10T15:05:58.890367Z"
+        }
+      ]
+    },
+    {
+      "profile_id": "knowledge-sgl001-translational_research",
+      "program_id": "SGL-001",
+      "domain": "translational_research",
+      "current_understanding": "Current efficacy-related evidence is preclinical and dominated by injury models; relevance to brain aging, cognition, and humans remains unresolved.",
+      "findings": [
+        {
+          "finding_id": "finding-translational-limits",
+          "statement_type": "exploratory_interpretation",
+          "statement": "The assembled evidence justifies further development research but not a claim of human efficacy or clinical readiness.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "limitations": [],
+          "qualification_status": "exploratory"
+        }
+      ],
+      "supporting_source_ids": [
+        "ev-zhuang-2011-intranasal-exosome",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-hermann-2023-neonatal-hi"
+      ],
+      "limiting_source_ids": [
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "confidence": "low",
+      "qualification_status": "exploratory",
+      "outstanding_uncertainties": [
+        "Which model and endpoints can bridge regenerative signaling to cognition/aging development decisions?"
+      ],
+      "related_hypothesis_ids": [
+        "hypothesis-sgl001-biodistribution-gate"
+      ],
+      "related_gap_ids": [],
+      "development_implications": [
+        "Select models for decision value and translational relevance rather than positive-result likelihood."
+      ],
+      "last_material_revision_at": "2026-12-10T15:05:58.890367Z",
+      "revisions": [
+        {
+          "revision_id": "revision-sgl001-translational_research-baseline",
+          "domain": "translational_research",
+          "previous_understanding": "No persistent domain synthesis was recorded.",
+          "updated_understanding": "Current efficacy-related evidence is preclinical and dominated by injury models; relevance to brain aging, cognition, and humans remains unresolved.",
+          "reason": "Initial retrospective synthesis of existing canonical evidence, Atlas insights, hypotheses, and development gaps.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ],
+          "material": true,
+          "revised_at": "2026-12-10T15:05:58.890367Z"
+        }
+      ]
+    }
+  ],
+  "research_directions": [
+    {
+      "direction_id": "frontier-native-msc-secretome-ev",
+      "name": "Native MSC-derived secretome and extracellular vesicles",
+      "scientific_rationale": "Explore this architecture against the shared brain-aging/cognitive-decline therapeutic objective without assuming interchangeability or efficacy.",
+      "mechanisms_and_cargo": [
+        "Multi-component regenerative and anti-inflammatory signaling"
+      ],
+      "delivery_configurations": [
+        "Native secretome-retaining product",
+        "EV-enriched comparator"
+      ],
+      "supporting_source_ids": [
+        "ev-zhuang-2011-intranasal-exosome",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-misev2023-quality-framework",
+        "atlas-source-6a876568ea4652b5",
+        "atlas-source-3a6e0fcc5da2f145"
+      ],
+      "limiting_source_ids": [
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "knowledge_profile_ids": [
+        "knowledge-sgl001-source_cell_biology_and_priming",
+        "knowledge-sgl001-vesicular_and_soluble_cargo",
+        "knowledge-sgl001-mechanism_of_action",
+        "knowledge-sgl001-potency_and_biological_activity",
+        "knowledge-sgl001-intranasal_delivery_and_cns_exposure",
+        "knowledge-sgl001-product_definition_and_manufacturing",
+        "knowledge-sgl001-translational_research"
+      ],
+      "unresolved_questions": [
+        "What active biology is reproducible?",
+        "Can the product be defined and manufactured reproducibly?",
+        "Can the intended route reach the relevant target tissue safely?"
+      ],
+      "development_opportunities": [
+        "Resolve one high-decision-value uncertainty using source-grounded research or a human-approved experiment."
+      ],
+      "manufacturing_considerations": [
+        "Identity, purity, stability, potency, scale and comparability remain architecture-specific."
+      ],
+      "translational_considerations": [
+        "Human relevance, safety and target-tissue exposure are not established."
+      ],
+      "lifecycle_status": "under_investigation",
+      "linked_strategy_candidate_ids": [
+        "sgl001-architecture-a",
+        "sgl001-architecture-b"
+      ],
+      "signal_rb_review_id": null,
+      "approval_status": "not_required",
+      "last_materially_updated_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-primed-msc-secretome-ev",
+      "name": "Primed or conditioned MSC-derived secretome and EVs",
+      "scientific_rationale": "Explore this architecture against the shared brain-aging/cognitive-decline therapeutic objective without assuming interchangeability or efficacy.",
+      "mechanisms_and_cargo": [
+        "Cell-state-dependent alteration of secreted factors and EV cargo"
+      ],
+      "delivery_configurations": [
+        "Conditioned secretome",
+        "Conditioned EV-enriched preparation"
+      ],
+      "supporting_source_ids": [
+        "atlas-source-6a876568ea4652b5"
+      ],
+      "limiting_source_ids": [],
+      "knowledge_profile_ids": [
+        "knowledge-sgl001-source_cell_biology_and_priming",
+        "knowledge-sgl001-vesicular_and_soluble_cargo",
+        "knowledge-sgl001-mechanism_of_action",
+        "knowledge-sgl001-potency_and_biological_activity",
+        "knowledge-sgl001-intranasal_delivery_and_cns_exposure",
+        "knowledge-sgl001-product_definition_and_manufacturing",
+        "knowledge-sgl001-translational_research"
+      ],
+      "unresolved_questions": [
+        "What active biology is reproducible?",
+        "Can the product be defined and manufactured reproducibly?",
+        "Can the intended route reach the relevant target tissue safely?"
+      ],
+      "development_opportunities": [
+        "Resolve one high-decision-value uncertainty using source-grounded research or a human-approved experiment."
+      ],
+      "manufacturing_considerations": [
+        "Identity, purity, stability, potency, scale and comparability remain architecture-specific."
+      ],
+      "translational_considerations": [
+        "Human relevance, safety and target-tissue exposure are not established."
+      ],
+      "lifecycle_status": "under_investigation",
+      "linked_strategy_candidate_ids": [],
+      "signal_rb_review_id": null,
+      "approval_status": "not_required",
+      "last_materially_updated_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-engineered-ev",
+      "name": "Engineered extracellular vesicles",
+      "scientific_rationale": "Explore this architecture against the shared brain-aging/cognitive-decline therapeutic objective without assuming interchangeability or efficacy.",
+      "mechanisms_and_cargo": [
+        "Selected cargo loading and engineered targeting"
+      ],
+      "delivery_configurations": [
+        "Engineered EV chassis"
+      ],
+      "supporting_source_ids": [],
+      "limiting_source_ids": [],
+      "knowledge_profile_ids": [
+        "knowledge-sgl001-source_cell_biology_and_priming",
+        "knowledge-sgl001-vesicular_and_soluble_cargo",
+        "knowledge-sgl001-mechanism_of_action",
+        "knowledge-sgl001-potency_and_biological_activity",
+        "knowledge-sgl001-intranasal_delivery_and_cns_exposure",
+        "knowledge-sgl001-product_definition_and_manufacturing",
+        "knowledge-sgl001-translational_research"
+      ],
+      "unresolved_questions": [
+        "What active biology is reproducible?",
+        "Can the product be defined and manufactured reproducibly?",
+        "Can the intended route reach the relevant target tissue safely?"
+      ],
+      "development_opportunities": [
+        "Resolve one high-decision-value uncertainty using source-grounded research or a human-approved experiment."
+      ],
+      "manufacturing_considerations": [
+        "Identity, purity, stability, potency, scale and comparability remain architecture-specific."
+      ],
+      "translational_considerations": [
+        "Human relevance, safety and target-tissue exposure are not established."
+      ],
+      "lifecycle_status": "exploratory",
+      "linked_strategy_candidate_ids": [
+        "sgl001-architecture-d"
+      ],
+      "signal_rb_review_id": null,
+      "approval_status": "not_required",
+      "last_materially_updated_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-lipid-nanoparticle",
+      "name": "Lipid nanoparticles",
+      "scientific_rationale": "Explore this architecture against the shared brain-aging/cognitive-decline therapeutic objective without assuming interchangeability or efficacy.",
+      "mechanisms_and_cargo": [
+        "Defined molecular cargo delivery"
+      ],
+      "delivery_configurations": [
+        "Intranasal lipid nanoparticle"
+      ],
+      "supporting_source_ids": [],
+      "limiting_source_ids": [],
+      "knowledge_profile_ids": [
+        "knowledge-sgl001-source_cell_biology_and_priming",
+        "knowledge-sgl001-vesicular_and_soluble_cargo",
+        "knowledge-sgl001-mechanism_of_action",
+        "knowledge-sgl001-potency_and_biological_activity",
+        "knowledge-sgl001-intranasal_delivery_and_cns_exposure",
+        "knowledge-sgl001-product_definition_and_manufacturing",
+        "knowledge-sgl001-translational_research"
+      ],
+      "unresolved_questions": [
+        "What active biology is reproducible?",
+        "Can the product be defined and manufactured reproducibly?",
+        "Can the intended route reach the relevant target tissue safely?"
+      ],
+      "development_opportunities": [
+        "Resolve one high-decision-value uncertainty using source-grounded research or a human-approved experiment."
+      ],
+      "manufacturing_considerations": [
+        "Identity, purity, stability, potency, scale and comparability remain architecture-specific."
+      ],
+      "translational_considerations": [
+        "Human relevance, safety and target-tissue exposure are not established."
+      ],
+      "lifecycle_status": "exploratory",
+      "linked_strategy_candidate_ids": [
+        "sgl001-architecture-c"
+      ],
+      "signal_rb_review_id": null,
+      "approval_status": "not_required",
+      "last_materially_updated_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-non-lipid-delivery",
+      "name": "Non-lipid delivery systems",
+      "scientific_rationale": "Explore this architecture against the shared brain-aging/cognitive-decline therapeutic objective without assuming interchangeability or efficacy.",
+      "mechanisms_and_cargo": [
+        "Polymeric or peptide-mediated delivery of defined cargo"
+      ],
+      "delivery_configurations": [
+        "Polymeric carrier",
+        "Peptide-based carrier"
+      ],
+      "supporting_source_ids": [],
+      "limiting_source_ids": [],
+      "knowledge_profile_ids": [
+        "knowledge-sgl001-source_cell_biology_and_priming",
+        "knowledge-sgl001-vesicular_and_soluble_cargo",
+        "knowledge-sgl001-mechanism_of_action",
+        "knowledge-sgl001-potency_and_biological_activity",
+        "knowledge-sgl001-intranasal_delivery_and_cns_exposure",
+        "knowledge-sgl001-product_definition_and_manufacturing",
+        "knowledge-sgl001-translational_research"
+      ],
+      "unresolved_questions": [
+        "What active biology is reproducible?",
+        "Can the product be defined and manufactured reproducibly?",
+        "Can the intended route reach the relevant target tissue safely?"
+      ],
+      "development_opportunities": [
+        "Resolve one high-decision-value uncertainty using source-grounded research or a human-approved experiment."
+      ],
+      "manufacturing_considerations": [
+        "Identity, purity, stability, potency, scale and comparability remain architecture-specific."
+      ],
+      "translational_considerations": [
+        "Human relevance, safety and target-tissue exposure are not established."
+      ],
+      "lifecycle_status": "exploratory",
+      "linked_strategy_candidate_ids": [
+        "sgl001-architecture-e"
+      ],
+      "signal_rb_review_id": null,
+      "approval_status": "not_required",
+      "last_materially_updated_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-defined-soluble-factors",
+      "name": "Defined soluble regenerative factors or molecular cargo",
+      "scientific_rationale": "Explore this architecture against the shared brain-aging/cognitive-decline therapeutic objective without assuming interchangeability or efficacy.",
+      "mechanisms_and_cargo": [
+        "Defined factor or cargo combinations intended to reproduce a measurable regenerative signal"
+      ],
+      "delivery_configurations": [
+        "Carrier-free or separately selected delivery configuration"
+      ],
+      "supporting_source_ids": [],
+      "limiting_source_ids": [],
+      "knowledge_profile_ids": [
+        "knowledge-sgl001-source_cell_biology_and_priming",
+        "knowledge-sgl001-vesicular_and_soluble_cargo",
+        "knowledge-sgl001-mechanism_of_action",
+        "knowledge-sgl001-potency_and_biological_activity",
+        "knowledge-sgl001-intranasal_delivery_and_cns_exposure",
+        "knowledge-sgl001-product_definition_and_manufacturing",
+        "knowledge-sgl001-translational_research"
+      ],
+      "unresolved_questions": [
+        "What active biology is reproducible?",
+        "Can the product be defined and manufactured reproducibly?",
+        "Can the intended route reach the relevant target tissue safely?"
+      ],
+      "development_opportunities": [
+        "Resolve one high-decision-value uncertainty using source-grounded research or a human-approved experiment."
+      ],
+      "manufacturing_considerations": [
+        "Identity, purity, stability, potency, scale and comparability remain architecture-specific."
+      ],
+      "translational_considerations": [
+        "Human relevance, safety and target-tissue exposure are not established."
+      ],
+      "lifecycle_status": "exploratory",
+      "linked_strategy_candidate_ids": [],
+      "signal_rb_review_id": null,
+      "approval_status": "not_required",
+      "last_materially_updated_at": "2026-12-10T15:05:58.890367Z"
+    }
+  ],
+  "comparative_assessments": [
+    {
+      "direction_id": "frontier-native-msc-secretome-ev",
+      "criteria": [
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-biological_relevance",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "biological_relevance",
+          "assessment": "emerging",
+          "confidence": "low",
+          "rationale": "Existing source records provide indirect, architecture-relevant context; no direction-specific SGL-001 result is recorded.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-misev2023-quality-framework",
+            "atlas-source-6a876568ea4652b5",
+            "atlas-source-3a6e0fcc5da2f145",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ]
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-mechanistic_clarity",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "mechanistic_clarity",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-evidence_strength",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "evidence_strength",
+          "assessment": "emerging",
+          "confidence": "low",
+          "rationale": "Existing source records provide indirect, architecture-relevant context; no direction-specific SGL-001 result is recorded.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-misev2023-quality-framework",
+            "atlas-source-6a876568ea4652b5",
+            "atlas-source-3a6e0fcc5da2f145",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ]
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-cargo_suitability",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "cargo_suitability",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-delivery_feasibility",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "delivery_feasibility",
+          "assessment": "emerging",
+          "confidence": "low",
+          "rationale": "Existing source records provide indirect, architecture-relevant context; no direction-specific SGL-001 result is recorded.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-misev2023-quality-framework",
+            "atlas-source-6a876568ea4652b5",
+            "atlas-source-3a6e0fcc5da2f145",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ]
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-product_definition",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "product_definition",
+          "assessment": "emerging",
+          "confidence": "low",
+          "rationale": "Existing source records provide indirect, architecture-relevant context; no direction-specific SGL-001 result is recorded.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": [
+            "ev-zhuang-2011-intranasal-exosome",
+            "ev-kodali-2017-status-epilepticus",
+            "ev-hermann-2023-neonatal-hi",
+            "ev-misev2023-quality-framework",
+            "atlas-source-6a876568ea4652b5",
+            "atlas-source-3a6e0fcc5da2f145",
+            "ev-driedonks-2022-macaque-biodistribution"
+          ]
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-manufacturing_reproducibility",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "manufacturing_reproducibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-safety_evidence",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "safety_evidence",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-translational_readiness",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "translational_readiness",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-native-msc-secretome-ev-potential_differentiation",
+          "direction_id": "frontier-native-msc-secretome-ev",
+          "criterion": "potential_differentiation",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        }
+      ],
+      "summary": "Qualitative first pass only; unknowns are preserved and the direction is not ranked as a therapeutic program.",
+      "recommendation": "Investigate the highest-decision-value unresolved question before changing portfolio status.",
+      "human_review_required": true,
+      "signal_rb_review_id": null,
+      "assessed_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-primed-msc-secretome-ev",
+      "criteria": [
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-biological_relevance",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "biological_relevance",
+          "assessment": "emerging",
+          "confidence": "low",
+          "rationale": "Existing source records provide indirect, architecture-relevant context; no direction-specific SGL-001 result is recorded.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": [
+            "atlas-source-6a876568ea4652b5"
+          ]
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-mechanistic_clarity",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "mechanistic_clarity",
+          "assessment": "emerging",
+          "confidence": "low",
+          "rationale": "Existing source records provide indirect, architecture-relevant context; no direction-specific SGL-001 result is recorded.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": [
+            "atlas-source-6a876568ea4652b5"
+          ]
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-evidence_strength",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "evidence_strength",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-cargo_suitability",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "cargo_suitability",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-delivery_feasibility",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "delivery_feasibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-product_definition",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "product_definition",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-manufacturing_reproducibility",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "manufacturing_reproducibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-safety_evidence",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "safety_evidence",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-translational_readiness",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "translational_readiness",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-primed-msc-secretome-ev-potential_differentiation",
+          "direction_id": "frontier-primed-msc-secretome-ev",
+          "criterion": "potential_differentiation",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        }
+      ],
+      "summary": "Qualitative first pass only; unknowns are preserved and the direction is not ranked as a therapeutic program.",
+      "recommendation": "Investigate the highest-decision-value unresolved question before changing portfolio status.",
+      "human_review_required": true,
+      "signal_rb_review_id": null,
+      "assessed_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-engineered-ev",
+      "criteria": [
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-biological_relevance",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "biological_relevance",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-mechanistic_clarity",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "mechanistic_clarity",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-evidence_strength",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "evidence_strength",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-cargo_suitability",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "cargo_suitability",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-delivery_feasibility",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "delivery_feasibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-product_definition",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "product_definition",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-manufacturing_reproducibility",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "manufacturing_reproducibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-safety_evidence",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "safety_evidence",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-translational_readiness",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "translational_readiness",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-engineered-ev-potential_differentiation",
+          "direction_id": "frontier-engineered-ev",
+          "criterion": "potential_differentiation",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        }
+      ],
+      "summary": "Qualitative first pass only; unknowns are preserved and the direction is not ranked as a therapeutic program.",
+      "recommendation": "Investigate the highest-decision-value unresolved question before changing portfolio status.",
+      "human_review_required": true,
+      "signal_rb_review_id": null,
+      "assessed_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-lipid-nanoparticle",
+      "criteria": [
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-biological_relevance",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "biological_relevance",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-mechanistic_clarity",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "mechanistic_clarity",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-evidence_strength",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "evidence_strength",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-cargo_suitability",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "cargo_suitability",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-delivery_feasibility",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "delivery_feasibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-product_definition",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "product_definition",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-manufacturing_reproducibility",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "manufacturing_reproducibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-safety_evidence",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "safety_evidence",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-translational_readiness",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "translational_readiness",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-lipid-nanoparticle-potential_differentiation",
+          "direction_id": "frontier-lipid-nanoparticle",
+          "criterion": "potential_differentiation",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        }
+      ],
+      "summary": "Qualitative first pass only; unknowns are preserved and the direction is not ranked as a therapeutic program.",
+      "recommendation": "Investigate the highest-decision-value unresolved question before changing portfolio status.",
+      "human_review_required": true,
+      "signal_rb_review_id": null,
+      "assessed_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-non-lipid-delivery",
+      "criteria": [
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-biological_relevance",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "biological_relevance",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-mechanistic_clarity",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "mechanistic_clarity",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-evidence_strength",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "evidence_strength",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-cargo_suitability",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "cargo_suitability",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-delivery_feasibility",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "delivery_feasibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-product_definition",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "product_definition",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-manufacturing_reproducibility",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "manufacturing_reproducibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-safety_evidence",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "safety_evidence",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-translational_readiness",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "translational_readiness",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-non-lipid-delivery-potential_differentiation",
+          "direction_id": "frontier-non-lipid-delivery",
+          "criterion": "potential_differentiation",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        }
+      ],
+      "summary": "Qualitative first pass only; unknowns are preserved and the direction is not ranked as a therapeutic program.",
+      "recommendation": "Investigate the highest-decision-value unresolved question before changing portfolio status.",
+      "human_review_required": true,
+      "signal_rb_review_id": null,
+      "assessed_at": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "direction_id": "frontier-defined-soluble-factors",
+      "criteria": [
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-biological_relevance",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "biological_relevance",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-mechanistic_clarity",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "mechanistic_clarity",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-evidence_strength",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "evidence_strength",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-cargo_suitability",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "cargo_suitability",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-delivery_feasibility",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "delivery_feasibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-product_definition",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "product_definition",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-manufacturing_reproducibility",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "manufacturing_reproducibility",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-safety_evidence",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "safety_evidence",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-translational_readiness",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "translational_readiness",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        },
+        {
+          "assessment_id": "frontier-assessment-frontier-defined-soluble-factors-potential_differentiation",
+          "direction_id": "frontier-defined-soluble-factors",
+          "criterion": "potential_differentiation",
+          "assessment": "unknown",
+          "confidence": "unknown",
+          "rationale": "The current repository does not contain enough direction-specific evidence for a comparative assessment.",
+          "uncertainty": "No comparative program experiment has been executed and no probability of success is inferred.",
+          "source_ids": []
+        }
+      ],
+      "summary": "Qualitative first pass only; unknowns are preserved and the direction is not ranked as a therapeutic program.",
+      "recommendation": "Investigate the highest-decision-value unresolved question before changing portfolio status.",
+      "human_review_required": true,
+      "signal_rb_review_id": null,
+      "assessed_at": "2026-12-10T15:05:58.890367Z"
+    }
+  ],
+  "learning_events": [
+    {
+      "event_id": "learning-sgl001-cross-species-delivery-baseline",
+      "event_type": "existing_understanding_challenged",
+      "what_changed": "The retrospective baseline records both supportive rodent context and limiting macaque biodistribution evidence.",
+      "previous_understanding": "Intranasal EV delivery was represented mainly by supportive preclinical context.",
+      "updated_understanding": "Cross-species intact-EV CNS exposure remains a material unresolved translational risk.",
+      "supporting_source_ids": [
+        "ev-zhuang-2011-intranasal-exosome",
+        "ev-kodali-2017-status-epilepticus",
+        "ev-hermann-2023-neonatal-hi",
+        "ev-driedonks-2022-macaque-biodistribution"
+      ],
+      "limitations": [
+        "This is a synthesis of external studies, not an SGL-001 experiment."
+      ],
+      "direction_id": "frontier-native-msc-secretome-ev",
+      "development_implication": "Require product-matched exposure assays and bridging controls before increasing delivery confidence.",
+      "review_status": "human_approved_canonical_evidence",
+      "approval_status": "not_required",
+      "signal_rb_review_id": null,
+      "material": true,
+      "event_date": "2026-12-10T15:05:58.890367Z"
+    },
+    {
+      "event_id": "learning-sgl001-atlas-3d-culture-baseline",
+      "event_type": "scientific_finding_synthesized",
+      "what_changed": "An abstract-level Atlas source was synthesized as a research-qualified observation about 3D culture and EV cargo remodeling.",
+      "previous_understanding": "No persistent source-grounded Atlas insight was connected to the source-cell/product question.",
+      "updated_understanding": "3D culture is a research direction worth testing, but its relevance to SGL-001 materials remains unverified.",
+      "supporting_source_ids": [
+        "atlas-source-6a876568ea4652b5"
+      ],
+      "limitations": [
+        "Abstract only; not canonical Evidence and not program-specific."
+      ],
+      "direction_id": "frontier-primed-msc-secretome-ev",
+      "development_implication": "Use as a targeted research lead, not a product-state mutation.",
+      "review_status": "research_qualified",
+      "approval_status": "not_required",
+      "signal_rb_review_id": null,
+      "material": true,
+      "event_date": "2026-12-10T15:05:58.890367Z"
+    }
+  ],
+  "research_allocations": [
+    {
+      "allocation_id": "allocation-sgl001-retrospective-baseline",
+      "selected_direction_id": "frontier-native-msc-secretome-ev",
+      "selected_question": "What product-specific identity and potency evidence is required to compare native secretome-retaining and EV-enriched configurations?",
+      "rationale": "The operator-selected flagship retains primary attention because its unresolved potency/identity dependency blocks interpretable product and delivery work.",
+      "related_gap_ids": [
+        "gap-potency-identity-characterization"
+      ],
+      "selected_at": "2026-12-10T15:05:58.890367Z",
+      "cooldown_until": "2026-12-17T15:05:58.890367Z"
+    }
+  ],
+  "input_fingerprint": "436e295f7fd258f19467008d6614c1a09941e53437fd24d588c23cff17dc7e92",
+  "updated_at": "2026-12-10T15:05:58.890367Z"
+}

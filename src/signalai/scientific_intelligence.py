@@ -212,7 +212,8 @@ def run_scientific_synthesis(
     ]
     workspace = workspace.model_copy(update={"sources": normalized_sources})
 
-    queries = {item.gap_id: item for item in workspace.targeted_queries}
+    queries = {item.gap_id: item for item in workspace.targeted_queries if item.gap_id}
+    direction_queries = [item for item in workspace.targeted_queries if not item.gap_id]
     for gap in operations.evidence_gaps:
         if gap.status is EvidenceGapStatus.RESOLVED:
             continue
@@ -225,6 +226,8 @@ def run_scientific_synthesis(
             queries[gap.gap_id] = TargetedResearchQuery(
                 query_id=f"atlas-query-{digest}", program_id=gap.program_id,
                 matter_id=gap.matter_id, gap_id=gap.gap_id,
+                direction_id="frontier-native-msc-secretome-ev",
+                research_question=gap.description,
                 query=_query_text(gap, matter),
                 rationale="Targeted monitoring for the recorded evidence gap; retrieval does not resolve or reopen the matter by itself.",
                 created_at=timestamp, updated_at=timestamp,
@@ -364,7 +367,7 @@ def run_scientific_synthesis(
         "scientific_insights": list(insights.values()),
         "insight_revisions": revisions,
         "knowledge_relationships": list(relationships.values()),
-        "targeted_queries": list(queries.values()),
+        "targeted_queries": [*queries.values(), *direction_queries],
         "updated_at": timestamp,
     })
     publish_json(atlas_path, updated)
